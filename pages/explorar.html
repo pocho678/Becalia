@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Explorar | Becalia</title>
+
+<!-- CSS COMPARTIDOS -->
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+<!-- JAVASCRIPT -->
+<script src="../js/data.js" defer></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/guardadas.js" defer></script>
+<script src="../js/filtros.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+<!-- MENÚ LATERAL -->
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+<img src="../assets/images/gatito-sidebar.png"
+        alt=""
+        class="logo-img">
+
+<span>Becalia</span>
+<span class="logo-estrella">✦</span>
+</div>
+
+<nav class="sidebar-nav"
+    aria-label="Navegación principal">
+
+<a href="../index.html"
+    class="nav-item">
+    <span aria-hidden="true">⌂</span>
+    Inicio
+</a>
+
+<a href="explorar.html"
+    class="nav-item active"
+    aria-current="page">
+    <span aria-hidden="true">⌕</span>
+    Explorar
+</a>
+
+<a href="comparar.html"
+    class="nav-item">
+    <span aria-hidden="true">⇄</span>
+    Comparar
+</a>
+
+<a href="guardadas.html"
+    class="nav-item">
+    <span aria-hidden="true">♡</span>
+    Guardadas
+</a>
+
+<a href="preparacion.html"
+    class="nav-item">
+    <span aria-hidden="true">✓</span>
+    Mi preparación
+</a>
+
+<a href="calendario.html"
+    class="nav-item">
+    <span aria-hidden="true">▣</span>
+    Calendario
+</a>
+
+<a href="avisos.html"
+    class="nav-item">
+    <span aria-hidden="true">♧</span>
+    Avisos
+</a>
+
+</nav>
+
+<!-- CONFIGURACIÓN ABAJO -->
+<div class="sidebar-bottom">
+
+<button type="button"
+        class="btn-configuracion"
+        id="btnConfiguracion"
+        aria-expanded="false"
+        aria-controls="opcionesCuenta">
+
+    <span aria-hidden="true">⚙</span>
+    <span>Configuración</span>
+</button>
+
+<div class="opciones-cuenta"
+        id="opcionesCuenta"
+        hidden>
+
+    <p class="configuracion-titulo">
+        Configuración
+    </p>
+
+    <p class="configuracion-pendiente">
+        Próximamente podrás personalizar
+        tu experiencia en Becalia.
+    </p>
+
+</div>
+</div>
+
+</aside>
+
+<!-- CONTENIDO -->
+<main class="main-content">
+
+<!-- INICIAR SESIÓN Y CREAR CUENTA -->
+<header class="topbar">
+
+<button type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menú"
+        aria-controls="sidebar"
+        aria-expanded="false">
+    ☰
+</button>
+
+<div class="topbar-cuenta">
+
+    <span class="estado-cuenta">Invitado</span>
+
+    <button type="button"
+            class="btn-iniciar-sesion">
+        Iniciar sesión
+    </button>
+
+    <button type="button"
+            class="btn-crear-cuenta">
+        Crear cuenta
+    </button>
+
+</div>
+</header>
+
+<div class="explorar-contenido">
+
+<!-- BANNER EXPLORAR -->
+<section class="explorar-hero">
+
+    <div class="explorar-hero-contenido">
+
+        <p class="explorar-ruta">
+            <a href="../index.html">Inicio</a>
+            › Explorar
+        </p>
+
+        <h1>Explora oportunidades</h1>
+
+        <p class="explorar-descripcion">
+            Encuentra becas, intercambios y más,
+            según tus intereses.
+        </p>
+
+        <form class="explorar-buscador"
+                id="formBuscarExplorar"
+                role="search">
+
+            <label for="busquedaBecas"
+                    class="sr-only">
+                Buscar oportunidades
+            </label>
+
+            <span aria-hidden="true">⌕</span>
+
+            <input
+                type="search"
+                id="busquedaBecas"
+                placeholder="Buscar por nombre, institución o palabra clave..."
+            >
+
+            <button type="submit"
+                    aria-label="Buscar">
+                ➜
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FILTROS ACTIVOS -->
+<div class="explorar-filtros-activos">
+
+    <strong>Filtros activos:</strong>
+
+    <div id="chipsFiltros"
+            class="explorar-chips"
+            aria-live="polite">
+    </div>
+
+    <button type="button"
+            id="limpiarFiltros"
+            class="explorar-limpiar">
+        ✕ Limpiar filtros
+    </button>
+
+</div>
+
+<!-- CONTENIDO DE EXPLORAR -->
+<div class="explorar-layout">
+
+    <!-- FILTROS -->
+    <aside class="explorar-panel-filtros"
+            aria-label="Filtros de búsqueda">
+
+        <div class="explorar-panel-cabecera">
+
+            <h2>⚲ Filtros</h2>
+
+            <button type="button"
+                    id="restablecerFiltros">
+                ↻ Restablecer
+            </button>
+        </div>
+
+        
+<!-- FILTROS DE BECALIA -->
+<form id="formFiltros">
+
+    <!-- NIVEL ACADÉMICO -->
+    <fieldset class="explorar-grupo">
+
+        <legend>Nivel académico</legend>
+
+        <label>
+            <input type="checkbox"
+                name="nivel"
+                value="Secundaria">
+            Secundaria
+        </label>
+
+        <label>
+            <input type="checkbox"
+                name="nivel"
+                value="Pregrado">
+            Pregrado
+        </label>
+
+        <label>
+            <input type="checkbox"
+                name="nivel"
+                value="Posgrado">
+            Posgrado
+        </label>
+
+    </fieldset>
+
+    <!-- ÁREA DE ESTUDIO -->
+    <fieldset class="explorar-grupo">
+
+        <legend>Área de estudio</legend>
+
+        <label for="filtroArea" class="sr-only">
+            Selecciona un área de estudio
+        </label>
+
+        <select id="filtroArea"
+                name="area"
+                class="explorar-select">
+
+            <option value="">Todas las áreas</option>
+
+            <option value="Ingeniería y tecnología">
+                Ingeniería y tecnología
+            </option>
+
+            <option value="Ciencias de la salud">
+                Ciencias de la salud
+            </option>
+
+            <option value="Ciencias sociales">
+                Ciencias sociales
+            </option>
+
+            <option value="Humanidades">
+                Humanidades
+            </option>
+
+            <option value="Ciencias naturales">
+                Ciencias naturales
+            </option>
+
+            <option value="Arte y diseño">
+                Arte y diseño
+            </option>
+
+        </select>
+
+    </fieldset>
+
+    <!-- PAÍS DE DESTINO -->
+    <fieldset class="explorar-grupo">
+
+        <legend>País de destino</legend>
+
+        <label>
+            <input type="checkbox"
+                name="pais"
+                value="Perú">
+            Perú
+        </label>
+
+        <label>
+            <input type="checkbox"
+                name="pais"
+                value="Japón">
+            Japón
+        </label>
+
+        <label>
+            <input type="checkbox"
+                name="pais"
+                value="España">
+            España
+        </label>
+
+        <label>
+            <input type="checkbox"
+                name="pais"
+                value="Canadá">
+            Canadá
+        </label>
+
+        <label>
+            <input type="checkbox"
+                name="pais"
+                value="Europa">
+            Europa
+        </label>
+
+        <label>
+            <input type="checkbox"
+                name="pais"
+                value="América Latina">
+            América Latina
+        </label>
+
+    </fieldset>
+
+    <!-- FILTROS AVANZADOS -->
+    <details class="explorar-avanzados">
+
+        <summary>Más filtros</summary>
+
+        <!-- MODALIDAD -->
+        <fieldset class="explorar-grupo">
+
+            <legend>Modalidad de estudio</legend>
+
+            <label>
+                <input type="checkbox"
+                    name="modalidad"
+                    value="Presencial">
+                Presencial
+            </label>
+
+            <label>
+                <input type="checkbox"
+                    name="modalidad"
+                    value="Virtual">
+                Virtual
+            </label>
+
+            <label>
+                <input type="checkbox"
+                    name="modalidad"
+                    value="Semipresencial">
+                Semipresencial
+            </label>
+
+        </fieldset>
+
+        <!-- TIPO DE APOYO -->
+        <fieldset class="explorar-grupo">
+
+            <legend>Tipo de apoyo</legend>
+
+            <label>
+                <input type="checkbox"
+                    name="apoyo"
+                    value="Matrícula">
+                Matrícula
+            </label>
+
+            <label>
+                <input type="checkbox"
+                    name="apoyo"
+                    value="Alojamiento">
+                Alojamiento
+            </label>
+
+            <label>
+                <input type="checkbox"
+                    name="apoyo"
+                    value="Manutención">
+                Manutención
+            </label>
+
+            <label>
+                <input type="checkbox"
+                    name="apoyo"
+                    value="Pasajes">
+                Pasajes
+            </label>
+
+            <label>
+                <input type="checkbox"
+                    name="apoyo"
+                    value="Seguro médico">
+                Seguro médico
+            </label>
+
+        </fieldset>
+
+        <!-- FECHA LÍMITE -->
+        <fieldset class="explorar-grupo">
+
+            <legend>Fecha límite de postulación</legend>
+
+            <label for="filtroPlazo" class="sr-only">
+                Intervalo de fecha límite
+            </label>
+
+            <select id="filtroPlazo"
+                    name="plazo"
+                    class="explorar-select">
+
+                <option value="">Cualquier fecha</option>
+
+                <option value="7">
+                    Próximos 7 días
+                </option>
+
+                <option value="30">
+                    Próximos 30 días
+                </option>
+
+                <option value="personalizado">
+                    Intervalo personalizado
+                </option>
+
+            </select>
+
+            <div id="intervaloPersonalizado"
+                class="explorar-intervalo"
+                hidden>
+
+                <label for="fechaDesde">
+                    Desde
+                </label>
+
+                <input type="date"
+                    id="fechaDesde"
+                    name="fechaDesde">
+
+                <label for="fechaHasta">
+                    Hasta
+                </label>
+
+                <input type="date"
+                    id="fechaHasta"
+                    name="fechaHasta">
+
+            </div>
+
+        </fieldset>
+
+        <!-- ESTADO DE CONVOCATORIA -->
+        <fieldset class="explorar-grupo">
+
+            <legend>Estado de convocatoria</legend>
+
+            <label>
+                <input type="radio"
+                    name="estado"
+                    value="abierta">
+                Abierta
+            </label>
+
+            <label>
+                <input type="radio"
+                    name="estado"
+                    value="proxima">
+                Próxima
+            </label>
+
+            <label>
+                <input type="radio"
+                    name="estado"
+                    value="cerrada">
+                Cerrada
+            </label>
+
+            <label>
+                <input type="radio"
+                    name="estado"
+                    value="sin-confirmar">
+                Sin estado confirmado
+            </label>
+
+        </fieldset>
+
+    </details>
+
+    <button type="submit"
+            class="explorar-aplicar">
+        Aplicar filtros
+    </button>
+
+</form>
+
+    </aside>
+
+    <!-- RESULTADOS -->
+    <section class="explorar-resultados">
+
+        <div class="explorar-resultados-cabecera">
+
+            <h2 id="cantidadResultados"
+                aria-live="polite">
+                0 oportunidades encontradas
+            </h2>
+
+            <label class="explorar-ordenar"
+                    for="ordenarBecas">
+
+                <span>Ordenar:</span>
+
+                
+        <select id="ordenarBecas">
+
+            <option value="fecha-asc">
+                Cierre más próximo
+            </option>
+
+            <option value="fecha-desc">
+                Cierre más lejano
+            </option>
+
+            <option value="nombre-asc">
+                Nombre A-Z
+            </option>
+
+            <option value="nombre-desc">
+                Nombre Z-A
+            </option>
+
+        </select>
+
+            </label>
+        </div>
+
+        <div id="resultadosGrid"
+                class="explorar-resultados-grid">
+        </div>
+
+    <!-- PAGINACIÓN DE BECAS -->
+    <nav class="explorar-paginacion"
+        id="paginacionBecas"
+        aria-label="Páginas de oportunidades">
+
+        <button type="button"
+                id="paginaAnterior">
+            ← Anterior
+        </button>
+
+        <span id="indicadorPagina"
+            aria-live="polite">
+            Página 1 de 1
+        </span>
+
+        <button type="button"
+                id="paginaSiguiente">
+            Siguiente →
+        </button>
+
+    </nav>
+
+
+        <div id="sinResultados"
+                class="explorar-sin-resultados"
+                hidden>
+
+            <h3>
+                No encontramos oportunidades
+            </h3>
+
+            <p>
+                Prueba otra búsqueda o cambia
+                los filtros seleccionados.
+            </p>
+
+            <button type="button"
+                    id="botonVerTodas"
+                    class="explorar-aplicar">
+                Ver todas
+            </button>
+        </div>
+
+        <p class="explorar-nota">
+            Catálogo demostrativo. Verifica
+            fechas y requisitos oficiales antes
+            de postular.
+        </p>
+
+    </section>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>

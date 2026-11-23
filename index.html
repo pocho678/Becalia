@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#5979CB">
+
+<meta name="description"
+content="Becalia: descubre, compara y organiza oportunidades de becas nacionales e internacionales.">
+
+<title>Inicio | Becalia</title>
+
+<!-- ESTILOS -->
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<!-- DATOS Y FUNCIONALIDADES -->
+<script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/guardadas.js" defer></script>
+<script src="js/becas.js" defer></script>
+<script src="js/preparacion.js" defer></script>
+<script src="js/calendario.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+<!-- =====================================
+MENÚ LATERAL
+====================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+<!-- LOGO -->
+<div class="logo">
+
+<img
+src="assets/images/gatito-sidebar.png"
+alt=""
+class="logo-img"
+>
+
+<span>Becalia</span>
+
+<span class="logo-estrella"
+    aria-hidden="true">✦</span>
+
+</div>
+
+<!-- NAVEGACIÓN PRINCIPAL -->
+<nav class="sidebar-nav"
+aria-label="Navegación principal">
+
+<a href="index.html"
+class="nav-item active"
+aria-current="page">
+
+<span aria-hidden="true">⌂</span>
+Inicio
+
+</a>
+
+<a href="pages/explorar.html"
+class="nav-item">
+
+<span aria-hidden="true">⌕</span>
+Explorar
+
+</a>
+
+<a href="pages/comparar.html"
+class="nav-item">
+
+<span aria-hidden="true">⇄</span>
+Comparar
+
+</a>
+
+<a href="pages/guardadas.html"
+class="nav-item">
+
+<span aria-hidden="true">♡</span>
+Guardadas
+
+</a>
+
+<a href="pages/preparacion.html"
+class="nav-item">
+
+<span aria-hidden="true">✓</span>
+Mi preparación
+
+</a>
+
+<a href="pages/calendario.html"
+class="nav-item">
+
+<span aria-hidden="true">▣</span>
+Calendario
+
+</a>
+
+<a href="pages/avisos.html"
+class="nav-item">
+
+<span aria-hidden="true">♧</span>
+Avisos
+
+</a>
+
+</nav>
+
+<!-- =================================
+CONFIGURACIÓN ABAJO DEL SIDEBAR
+================================== -->
+
+<div class="sidebar-bottom">
+
+<button
+type="button"
+class="btn-configuracion"
+id="btnConfiguracion"
+aria-label="Mostrar opciones de configuración"
+aria-expanded="false"
+aria-controls="opcionesCuenta">
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+
+    <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+
+    <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l-2.12 2.12-1.88-.34L14 20.3h-4l-.74-1.64-1.88.34-2.12-2.12L5.6 15 4 14v-4l1.6-1-.34-1.88L7.38 5l1.88.34L10 3.7h4l.74 1.64L16.62 5l2.12 2.12L18.4 9 20 10v4z"/>
+
+</svg>
+
+<span>Configuración</span>
+
+</button>
+
+<!-- OPCIONES DE CONFIGURACIÓN -->
+<div
+id="opcionesCuenta"
+class="opciones-cuenta"
+hidden>
+
+<p class="configuracion-titulo">
+    Configuración
+</p>
+
+<p class="configuracion-pendiente">
+    Próximamente podrás personalizar
+    tu experiencia en Becalia.
+</p>
+
+</div>
+
+</div>
+
+</aside>
+
+<!-- =====================================
+CONTENIDO PRINCIPAL
+====================================== -->
+
+<main class="main-content">
+
+<!-- =================================
+BARRA SUPERIOR
+================================== -->
+
+<header class="topbar">
+
+<!-- BOTÓN DE MENÚ MÓVIL -->
+<button
+type="button"
+class="menu-toggle"
+id="menuToggle"
+aria-label="Abrir menú"
+aria-controls="sidebar"
+aria-expanded="false">
+
+☰
+
+</button>
+
+<!-- INICIO DE SESIÓN Y REGISTRO -->
+<div class="topbar-cuenta">
+
+<span class="estado-cuenta">
+    Invitado
+</span>
+
+<button
+    type="button"
+    class="btn-iniciar-sesion">
+
+    Iniciar sesión
+
+</button>
+
+<button
+    type="button"
+    class="btn-crear-cuenta">
+
+    Crear cuenta
+
+</button>
+
+</div>
+
+</header>
+
+<!-- =================================
+DISTRIBUCIÓN DEL DASHBOARD
+================================== -->
+
+<div class="dashboard-grid">
+
+<!-- =================================
+    1. BANNER PRINCIPAL
+================================== -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+    <p class="saludo">
+        Hola, X
+    </p>
+
+    <h1>
+        ¿Qué oportunidad<br>
+        descubriremos hoy?
+    </h1>
+
+    <!-- BUSCADOR -->
+    <form
+        class="hero-search"
+        id="buscarForm"
+        role="search">
+
+        <label
+            for="buscarInput"
+            class="sr-only">
+
+            Buscar becas u oportunidades
+
+        </label>
+
+        <input
+            type="search"
+            id="buscarInput"
+            name="q"
+            placeholder="Buscar becas u oportunidades..."
+            autocomplete="off"
+        >
+
+        <button
+            type="submit"
+            aria-label="Buscar oportunidades">
+
+            ➜
+
+        </button>
+
+    </form>
+
+</div>
+
+</section>
+
+<!-- =================================
+    2. PRÓXIMAS FECHAS
+================================== -->
+
+<section class="panel proximas-fechas">
+
+<h2>
+    ▣ Próximas fechas
+</h2>
+
+<!-- ESTADO VACÍO -->
+<div
+    class="preparacion-vacia"
+    id="fechasVacias">
+
+    <div
+        class="icono-vacio"
+        aria-hidden="true">
+
+        ▣
+
+    </div>
+
+    <h3>
+        Sin fechas registradas
+    </h3>
+
+    <p>
+        Cuando organices tus postulaciones,
+        aquí podrás consultar tus próximas
+        fechas importantes.
+    </p>
+
+    <a
+        href="pages/calendario.html"
+        class="btn-beca">
+
+        Ir al calendario
+
+    </a>
+
+</div>
+
+<!-- FECHAS GENERADAS POR JS -->
+<div
+    id="listaProximasFechas"
+    aria-live="polite"
+    hidden>
+</div>
+
+</section>
+
+<!-- =================================
+    3. TARJETAS DE RESUMEN
+================================== -->
+
+<section
+class="resumen"
+aria-label="Resumen personal de Becalia">
+
+<!-- GUARDADAS -->
+<a
+    href="pages/guardadas.html"
+    class="resumen-card">
+
+    <span
+        class="resumen-icon"
+        aria-hidden="true">
+
+        ▤
+
+    </span>
+
+    <div>
+
+        <h3>
+            Oportunidades guardadas
+        </h3>
+
+        <p>
+            <strong id="totalGuardadas">0</strong>
+            guardadas
+        </p>
+
+    </div>
+
+    <span
+        class="flecha"
+        aria-hidden="true">
+
+        ➜
+
+    </span>
+
+</a>
+
+<!-- POSTULACIONES -->
+<a
+    href="pages/preparacion.html"
+    class="resumen-card">
+
+    <span
+        class="resumen-icon"
+        aria-hidden="true">
+
+        ▧
+
+    </span>
+
+    <div>
+
+        <h3>
+            Postulaciones
+        </h3>
+
+        <p>
+            <strong id="totalPostulaciones">0</strong>
+            en preparación
+        </p>
+
+    </div>
+
+    <span
+        class="flecha"
+        aria-hidden="true">
+
+        ➜
+
+    </span>
+
+</a>
+
+<!-- PRÓXIMA FECHA -->
+<a
+    href="pages/calendario.html"
+    class="resumen-card">
+
+    <span
+        class="resumen-icon"
+        aria-hidden="true">
+
+        ▣
+
+    </span>
+
+    <div>
+
+        <h3>
+            Próxima fecha
+        </h3>
+
+        <p id="proximaFecha">
+            Sin fechas registradas
+        </p>
+
+    </div>
+
+    <span
+        class="flecha"
+        aria-hidden="true">
+
+        ➜
+
+    </span>
+
+</a>
+
+</section>
+
+<!-- =================================
+    4. BECAS PARA EXPLORAR
+================================== -->
+
+<section class="recomendadas">
+
+<h2>
+    ✦ Explora estas oportunidades
+</h2>
+
+<!--
+    becas.js inserta las tarjetas
+    utilizando data.js
+-->
+
+<div
+    class="becas-grid"
+    id="becasGrid"
+    aria-label="Oportunidades de becas">
+</div>
+
+<p class="sr-only">
+    Las oportunidades mostradas son
+    demostrativas. Comprueba siempre
+    la información en fuentes oficiales.
+</p>
+
+</section>
+
+<!-- =================================
+    5. MI PREPARACIÓN
+================================== -->
+
+<section class="panel preparacion-panel">
+
+<div class="panel-header">
+
+    <h2>
+        ✓ Mi preparación
+    </h2>
+
+    <a href="pages/preparacion.html">
+        Ver todo →
+    </a>
+
+</div>
+
+<!-- SIN POSTULACIONES -->
+<div
+    class="preparacion-vacia"
+    id="preparacionVacia">
+
+    <div
+        class="icono-vacio"
+        aria-hidden="true">
+
+        ▤
+
+    </div>
+
+    <h3>
+        Aún no tienes postulaciones
+    </h3>
+
+    <p>
+        Explora las becas disponibles
+        y comienza a organizar tu
+        primera postulación.
+    </p>
+
+    <a
+        href="pages/explorar.html"
+        class="btn-beca">
+
+        Explorar becas
+
+    </a>
+
+</div>
+
+<!-- DATOS GENERADOS POR JS -->
+<div
+    id="preparacionContenido"
+    aria-live="polite"
+    hidden>
+</div>
+
+</section>
+
+<!-- =================================
+    6. BANNER INFERIOR
+================================== -->
+
+<section class="banner-inferior">
+
+<div>
+
+    <h2>
+        Explora, planifica<br>
+        y alcanza tus sueños
+    </h2>
+
+    <p>
+        Encuentra becas, organiza tu preparación
+        y no te pierdas ninguna fecha importante.
+    </p>
+
+</div>
+
+<a
+    href="pages/explorar.html"
+    class="btn-explorar">
+
+    Explorar becas →
+
+</a>
+
+</section>
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>
