@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5979CB">
+
+    <title>Mis avisos | Becalia</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/avisos.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/avisos.js" defer></script>
+</head>
+
+<body>
+<div class="app-layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <img src="../assets/images/gatito-sidebar.png"
+                 alt="" class="logo-img">
+            <span>Becalia</span>
+            <span class="logo-estrella"
+                  aria-hidden="true">✦</span>
+        </div>
+
+        <nav class="sidebar-nav"
+             aria-label="Navegación principal">
+
+            <a href="../index.html" class="nav-item">
+                <span aria-hidden="true">⌂</span>
+                Inicio
+            </a>
+
+            <a href="explorar.html" class="nav-item">
+                <span aria-hidden="true">⌕</span>
+                Explorar
+            </a>
+
+            <a href="comparar.html" class="nav-item">
+                <span aria-hidden="true">⇄</span>
+                Comparar
+            </a>
+
+            <a href="guardadas.html" class="nav-item">
+                <span aria-hidden="true">♡</span>
+                Guardadas
+            </a>
+
+            <a href="preparacion.html" class="nav-item">
+                <span aria-hidden="true">✓</span>
+                Mi preparación
+            </a>
+
+            <a href="calendario.html" class="nav-item">
+                <span aria-hidden="true">▣</span>
+                Calendario
+            </a>
+
+            <a href="avisos.html"
+               class="nav-item active"
+               aria-current="page">
+                <span aria-hidden="true">♧</span>
+                Avisos
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button"
+                    class="btn-configuracion"
+                    id="btnConfiguracion"
+                    aria-label="Mostrar opciones de configuración"
+                    aria-controls="opcionesCuenta"
+                    aria-expanded="false">
+                <span aria-hidden="true">⚙</span>
+                <span>Configuración</span>
+            </button>
+
+            <div id="opcionesCuenta"
+                 class="opciones-cuenta" hidden>
+                <p class="configuracion-titulo">
+                    Configuración
+                </p>
+                <p class="configuracion-pendiente">
+                    Personaliza tu experiencia en Becalia.
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Abrir menú"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-cuenta">
+                <span class="estado-cuenta">Invitado</span>
+
+                
+        <a href="cuenta.html?modo=login"
+        class="btn-iniciar-sesion">
+            Iniciar sesión
+        </a>
+
+        <a href="cuenta.html?modo=registro"
+        class="btn-crear-cuenta">
+            Crear cuenta
+        </a>
+
+            </div>
+        </header>
+
+        <div class="avisos-contenido">
+
+            <!-- BANNER -->
+            <section class="avisos-hero">
+                <div class="avisos-hero-texto">
+                    <span class="avisos-kicker">
+                        ✦ TODO AL DÍA
+                    </span>
+
+                    <h1>Mis avisos</h1>
+
+                    <p>
+                        Mantente al tanto de tus becas,
+                        postulaciones y fechas importantes.
+                    </p>
+                </div>
+
+                <div class="avisos-hero-deco"
+                     aria-hidden="true">
+                    <span>✦</span>
+                    <span>♧</span>
+                    <span>✧</span>
+                </div>
+            </section>
+
+            <!-- RESUMEN -->
+            <section class="avisos-estadisticas"
+                     aria-label="Resumen de avisos">
+
+                <article class="avisos-estadistica">
+                    <span class="avisos-estadistica-icono"
+                          aria-hidden="true">♧</span>
+                    <div>
+                        <strong id="avisosTotal">0</strong>
+                        <small>Avisos</small>
+                    </div>
+                </article>
+
+                <article class="avisos-estadistica">
+                    <span class="avisos-estadistica-icono"
+                          aria-hidden="true">●</span>
+                    <div>
+                        <strong id="avisosNoLeidos">0</strong>
+                        <small>Sin leer</small>
+                    </div>
+                </article>
+
+                <article class="avisos-estadistica">
+                    <span class="avisos-estadistica-icono"
+                          aria-hidden="true">◷</span>
+                    <div>
+                        <strong id="avisosUrgentes">0</strong>
+                        <small>Próximos vencimientos</small>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ENCABEZADO -->
+            <div class="avisos-encabezado">
+                <div>
+                    <span class="avisos-etiqueta">
+                        CENTRO DE NOTIFICACIONES
+                    </span>
+
+                    <h2>Tus novedades</h2>
+
+                    <p>
+                        Consulta tus avisos y organiza
+                        tus próximos pasos.
+                    </p>
+                </div>
+
+                <button type="button"
+                        id="avisosMarcarTodos"
+                        class="avisos-boton-secundario">
+                    ✓ Marcar todos como leídos
+                </button>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="avisos-filtros"
+                 role="group"
+                 aria-label="Filtrar avisos">
+
+                <button type="button"
+                        class="avisos-filtro active"
+                        data-filtro="todos"
+                        aria-pressed="true">
+                    Todos
+                    <span id="avisosFiltroTodos">0</span>
+                </button>
+
+                <button type="button"
+                        class="avisos-filtro"
+                        data-filtro="no-leidos"
+                        aria-pressed="false">
+                    Sin leer
+                    <span id="avisosFiltroNoLeidos">0</span>
+                </button>
+
+                <button type="button"
+                        class="avisos-filtro"
+                        data-filtro="fecha"
+                        aria-pressed="false">
+                    Fechas
+                </button>
+
+                <button type="button"
+                        class="avisos-filtro"
+                        data-filtro="postulacion"
+                        aria-pressed="false">
+                    Postulaciones
+                </button>
+            </div>
+
+            <!-- AVISOS DINÁMICOS -->
+            <section aria-label="Listado de notificaciones">
+
+                <div id="avisosLista"
+                     class="avisos-lista"
+                     aria-live="polite"></div>
+
+                <!-- ESTADO VACÍO -->
+                <div id="avisosVacio"
+                     class="avisos-vacio" hidden>
+
+                    <div class="avisos-vacio-icono"
+                         aria-hidden="true">
+                        ♧
+                    </div>
+
+                    <h3>Todo está al día</h3>
+
+                    <p>
+                        Cuando tengas actividades próximas
+                        o novedades sobre tus postulaciones,
+                        las encontrarás aquí.
+                    </p>
+
+                    <a href="calendario.html"
+                       class="avisos-boton">
+                        Ir a mi calendario →
+                    </a>
+                </div>
+
+                <!-- SIN RESULTADOS POR FILTRO -->
+                <div id="avisosSinResultados"
+                     class="avisos-vacio" hidden>
+
+                    <div class="avisos-vacio-icono"
+                         aria-hidden="true">
+                        ✓
+                    </div>
+
+                    <h3>No hay avisos en esta sección</h3>
+
+                    <p>
+                        Puedes consultar otra categoría
+                        para ver tus novedades.
+                    </p>
+
+                    <button type="button"
+                            id="avisosVerTodos"
+                            class="avisos-boton">
+                        Ver todos los avisos
+                    </button>
+                </div>
+            </section>
+
+            <!-- ACCESOS DIRECTOS -->
+            <section class="avisos-accesos"
+                     aria-label="Accesos rápidos">
+
+                <a href="calendario.html"
+                   class="avisos-acceso">
+                    <span aria-hidden="true">▣</span>
+                    <div>
+                        <strong>Mi calendario</strong>
+                        <small>Revisar recordatorios</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                </a>
+
+                <a href="preparacion.html"
+                   class="avisos-acceso">
+                    <span aria-hidden="true">✓</span>
+                    <div>
+                        <strong>Mi preparación</strong>
+                        <small>Seguir postulaciones</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                </a>
+
+                <a href="guardadas.html"
+                   class="avisos-acceso">
+                    <span aria-hidden="true">♡</span>
+                    <div>
+                        <strong>Mis guardadas</strong>
+                        <small>Revisar oportunidades</small>
+                    </div>
+                    <b aria-hidden="true">→</b>
+                </a>
+            </section>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>

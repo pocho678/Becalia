@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de oportunidad | Becalia</title>
+
+   
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/detalle.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/guardadas.js" defer></script>
+    <script src="../js/detalle.js" defer></script>
+</head>
+
+<body>
+<div class="app-layout">
+
+    <!-- SIDEBAR EXISTENTE -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <img src="../assets/images/gatito-sidebar.png"
+                 alt="" class="logo-img">
+            <span>Becalia</span>
+            <span class="logo-estrella">✦</span>
+        </div>
+
+        <nav class="sidebar-nav"
+             aria-label="Navegación principal">
+
+            <a href="../index.html" class="nav-item">
+                <span aria-hidden="true">⌂</span>Inicio
+            </a>
+
+            <a href="explorar.html" class="nav-item active"
+               aria-current="page">
+                <span aria-hidden="true">⌕</span>Explorar
+            </a>
+
+            <a href="comparar.html" class="nav-item">
+                <span aria-hidden="true">⇄</span>Comparar
+            </a>
+
+            <a href="guardadas.html" class="nav-item">
+                <span aria-hidden="true">♡</span>Guardadas
+            </a>
+
+            <a href="preparacion.html" class="nav-item">
+                <span aria-hidden="true">✓</span>Mi preparación
+            </a>
+
+            <a href="calendario.html" class="nav-item">
+                <span aria-hidden="true">▣</span>Calendario
+            </a>
+
+            <a href="avisos.html" class="nav-item">
+                <span aria-hidden="true">♧</span>Avisos
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button"
+                    class="btn-configuracion"
+                    id="btnConfiguracion"
+                    aria-expanded="false"
+                    aria-controls="opcionesCuenta">
+                <span aria-hidden="true">⚙</span>
+                <span>Configuración</span>
+            </button>
+
+            <div class="opciones-cuenta"
+                 id="opcionesCuenta" hidden>
+                <p class="configuracion-titulo">
+                    Configuración
+                </p>
+                <p class="configuracion-pendiente">
+                    Próximamente podrás personalizar
+                    tu experiencia en Becalia.
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Abrir menú"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-cuenta">
+                <span class="estado-cuenta">Invitado</span>
+
+            <a href="cuenta.html?modo=login"
+            class="btn-iniciar-sesion">
+                Iniciar sesión
+            </a>
+
+            <a href="cuenta.html?modo=registro"
+            class="btn-crear-cuenta">
+                Crear cuenta
+            </a>
+
+            </div>
+        </header>
+
+        <!-- DETALLE -->
+        <div class="detalle-contenido"
+             id="detalleContenido" hidden>
+
+            <!-- BANNER -->
+            <section class="detalle-portada">
+                <div class="detalle-portada-info">
+                    <span class="detalle-kicker-claro">
+                        ✦ UNA OPORTUNIDAD PARA TI
+                    </span>
+
+                    <h1 id="detalleNombre"></h1>
+
+                    <p id="detalleInstitucion"
+                       class="detalle-institucion"></p>
+
+                    <span class="detalle-estado"
+                          id="detalleEstado"></span>
+                </div>
+
+                <div class="detalle-portada-lado">
+                    <div class="detalle-cierre">
+                        <small>FECHA DE CIERRE</small>
+                        <strong id="detalleFechaHero"></strong>
+                    </div>
+
+                    <button type="button"
+                            id="detalleGuardar"
+                            class="guardar-btn detalle-guardar"
+                            aria-pressed="false">
+                        ♡
+                    </button>
+                </div>
+
+                <span class="detalle-deco detalle-deco-1"
+                      aria-hidden="true">✦</span>
+                <span class="detalle-deco detalle-deco-2"
+                      aria-hidden="true">✧</span>
+            </section>
+
+            <!-- NAVEGACIÓN ENTRE SECCIONES -->
+            <nav class="detalle-tabs"
+                 aria-label="Información de la beca">
+
+                <button type="button"
+                        class="detalle-tab active"
+                        data-panel="resumen"
+                        aria-current="true">
+                    Resumen
+                </button>
+
+                <button type="button"
+                        class="detalle-tab"
+                        data-panel="requisitos">
+                    Requisitos
+                </button>
+
+                <button type="button"
+                        class="detalle-tab"
+                        data-panel="beneficios">
+                    Beneficios
+                </button>
+
+                <button type="button"
+                        class="detalle-tab"
+                        data-panel="gastos">
+                    Gastos
+                </button>
+
+                <button type="button"
+                        class="detalle-tab"
+                        data-panel="documentos">
+                    Documentos
+                </button>
+
+                <button type="button"
+                        class="detalle-tab"
+                        data-panel="fechas">
+                    Fechas
+                </button>
+            </nav>
+
+            <!-- RESUMEN -->
+            <section class="detalle-panel"
+                     id="panel-resumen">
+
+                <div class="detalle-encabezado">
+                    <span class="detalle-seccion-label">
+                        VISTA GENERAL
+                    </span>
+                    <h2>Conoce esta oportunidad ✦</h2>
+                    <p id="detalleDescripcion"></p>
+                </div>
+
+                <div class="detalle-metricas">
+                    <article class="detalle-metrica">
+                        <span class="detalle-metrica-icono"
+                              aria-hidden="true">🎓</span>
+                        <div>
+                            <small>Nivel académico</small>
+                            <strong id="detalleNivel"></strong>
+                        </div>
+                    </article>
+
+                    <article class="detalle-metrica">
+                        <span class="detalle-metrica-icono"
+                              aria-hidden="true">⌖</span>
+                        <div>
+                            <small>Destino</small>
+                            <strong id="detallePais"></strong>
+                        </div>
+                    </article>
+
+                    <article class="detalle-metrica">
+                        <span class="detalle-metrica-icono"
+                              aria-hidden="true">▣</span>
+                        <div>
+                            <small>Modalidad</small>
+                            <strong id="detalleModalidad"></strong>
+                        </div>
+                    </article>
+
+                    <article class="detalle-metrica">
+                        <span class="detalle-metrica-icono"
+                              aria-hidden="true">◷</span>
+                        <div>
+                            <small>Duración</small>
+                            <strong id="detalleDuracion"></strong>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="detalle-resumen-inferior">
+                    <article class="detalle-resumen-destacado">
+                        <span class="detalle-resumen-icono"
+                              aria-hidden="true">✦</span>
+                        <div>
+                            <h3>¿Qué hace especial a esta beca?</h3>
+                            <p id="detalleDestacado"></p>
+                        </div>
+                    </article>
+
+                    <article class="detalle-resumen-pasos">
+                        <h3>¿Por dónde empezar?</h3>
+                        <p>
+                            Consulta los requisitos, revisa
+                            los documentos y organiza tus fechas.
+                        </p>
+                        <button type="button"
+                                class="detalle-btn"
+                                data-ir="requisitos">
+                            Revisar requisitos →
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- REQUISITOS -->
+            <section class="detalle-panel"
+                     id="panel-requisitos" hidden>
+
+                <div class="detalle-encabezado">
+                    <span class="detalle-seccion-label">
+                        PERFIL DEL POSTULANTE
+                    </span>
+                    <h2>¿Qué necesitas para postular?</h2>
+                    <p>
+                        Revisa las condiciones académicas
+                        y personales de esta oportunidad.
+                    </p>
+                </div>
+
+                <div class="detalle-requisitos-grid">
+
+                    <article class="detalle-requisito-card">
+                        <div class="detalle-requisito-cabecera">
+                            <span class="detalle-numero">01</span>
+                            <div>
+                                <h3>Formación académica</h3>
+                                <p>Estudios y conocimientos</p>
+                            </div>
+                        </div>
+
+                        <ul class="detalle-lista"
+                            id="detalleRequisitosAcademicos"></ul>
+                    </article>
+
+                    <article class="detalle-requisito-card">
+                        <div class="detalle-requisito-cabecera">
+                            <span class="detalle-numero">02</span>
+                            <div>
+                                <h3>Condiciones de postulación</h3>
+                                <p>Aspectos adicionales</p>
+                            </div>
+                        </div>
+
+                        <ul class="detalle-lista"
+                            id="detalleRequisitosAdicionales"></ul>
+                    </article>
+                </div>
+
+                <div class="detalle-mensaje">
+                    <span aria-hidden="true">✦</span>
+                    <p>
+                        Tener tus certificados y constancias
+                        organizados te ayudará durante la postulación.
+                    </p>
+                </div>
+            </section>
+
+            <!-- BENEFICIOS -->
+            <section class="detalle-panel"
+                     id="panel-beneficios" hidden>
+
+                <div class="detalle-encabezado">
+                    <span class="detalle-seccion-label">
+                        APOYO PARA TUS ESTUDIOS
+                    </span>
+                    <h2>¿Qué beneficios ofrece?</h2>
+                    <p>
+                        Explora los apoyos económicos
+                        y académicos de esta beca.
+                    </p>
+                </div>
+
+                <div class="detalle-beneficios-grid"
+                     id="detalleBeneficiosGrid"></div>
+            </section>
+
+            <!-- GASTOS -->
+            <section class="detalle-panel"
+                     id="panel-gastos" hidden>
+
+                <div class="detalle-encabezado">
+                    <span class="detalle-seccion-label">
+                        PLANIFICACIÓN ECONÓMICA
+                    </span>
+                    <h2>Organiza tu presupuesto</h2>
+                    <p>
+                        Ten presentes estos gastos
+                        al preparar tu postulación.
+                    </p>
+                </div>
+
+                <div class="detalle-gastos-grid"
+                     id="detalleGastosGrid"></div>
+            </section>
+
+            <!-- DOCUMENTOS -->
+            <section class="detalle-panel"
+                     id="panel-documentos" hidden>
+
+                <div class="detalle-encabezado">
+                    <span class="detalle-seccion-label">
+                        PREPARA TU POSTULACIÓN
+                    </span>
+                    <h2>Mi lista de documentos</h2>
+                    <p>
+                        Marca los documentos que ya tienes listos.
+                    </p>
+                </div>
+
+                <div class="detalle-documentos-grid">
+
+                    <article class="detalle-documentos-card">
+                        <div class="detalle-progreso-header">
+                            <div>
+                                <strong>Tu progreso</strong>
+                                <span id="documentosContador">
+                                    0 documentos listos
+                                </span>
+                            </div>
+                            <strong id="documentosPorcentaje">0%</strong>
+                        </div>
+
+                        <div class="detalle-progreso"
+                             role="progressbar"
+                             id="documentosProgreso"
+                             aria-label="Progreso de documentos"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuenow="0">
+                            <div id="documentosBarra"></div>
+                        </div>
+
+                        <div class="detalle-documentos-lista"
+                             id="detalleDocumentosLista"></div>
+                    </article>
+
+                    <!-- ESPACIO PARA GATITO -->
+                    <aside class="detalle-gatito"
+                           id="detalleGatito">
+
+                        <div class="detalle-gatito-imagen"
+                             id="detalleGatitoImagen"
+                             aria-hidden="true">
+                            ♡
+                        </div>
+
+                        <h3 id="detalleGatitoTitulo">
+                            ¡Tú puedes!
+                        </h3>
+
+                        <p id="detalleGatitoMensaje">
+                            Cada documento listo
+                            es un paso más hacia tu meta.
+                        </p>
+
+                        <span class="detalle-gatito-estado"
+                              id="detalleGatitoEstado">
+                            En preparación
+                        </span>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- FECHAS -->
+            <section class="detalle-panel"
+                     id="panel-fechas" hidden>
+
+                <div class="detalle-encabezado">
+                    <span class="detalle-seccion-label">
+                        CALENDARIO DE POSTULACIÓN
+                    </span>
+                    <h2>Fechas importantes</h2>
+                    <p>
+                        Organiza tus actividades
+                        según las etapas de la convocatoria.
+                    </p>
+                </div>
+
+                <div class="detalle-linea-tiempo">
+                    <article class="detalle-etapa">
+                        <span class="detalle-etapa-numero">01</span>
+                        <div>
+                            <small>Apertura</small>
+                            <h3 id="fechaTabApertura"></h3>
+                            <p>Inicio de las inscripciones.</p>
+                        </div>
+                    </article>
+
+                    <article class="detalle-etapa">
+                        <span class="detalle-etapa-numero">02</span>
+                        <div>
+                            <small>Cierre</small>
+                            <h3 id="fechaTabCierre"></h3>
+                            <p>Último día para enviar tu solicitud.</p>
+                        </div>
+                    </article>
+
+                    <article class="detalle-etapa">
+                        <span class="detalle-etapa-numero">03</span>
+                        <div>
+                            <small>Resultados</small>
+                            <h3 id="fechaTabResultados"></h3>
+                            <p>Publicación de seleccionados.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ID NO ENCONTRADO -->
+        <section class="detalle-sin-beca"
+                 id="detalleNoEncontrada" hidden>
+            <h1>No encontramos esta oportunidad</h1>
+            <p>Selecciona una beca del catálogo.</p>
+            <a href="explorar.html"
+               class="detalle-btn">
+                Volver a Explorar
+            </a>
+        </section>
+
+    </main>
+</div>
+</body>
+</html>

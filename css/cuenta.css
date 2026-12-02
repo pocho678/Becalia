@@ -1,0 +1,671 @@
+
+/* =========================================
+   BECALIA - INICIAR SESIÓN Y CREAR CUENTA
+   Paleta oficial de Becalia
+========================================= */
+
+.cuenta-pagina {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #FFF4E8;
+    color: #4E2333;
+    font-family: "Nunito", sans-serif;
+}
+
+.cuenta-pagina *,
+.cuenta-pagina *::before,
+.cuenta-pagina *::after {
+    box-sizing: border-box;
+}
+
+.cuenta-pagina [hidden] {
+    display: none !important;
+}
+
+.cuenta-pagina button,
+.cuenta-pagina input {
+    font-family: inherit;
+}
+
+/* =========================================
+   DISTRIBUCIÓN PRINCIPAL
+========================================= */
+
+.cuenta-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================================
+   PANEL IZQUIERDO - AZUL
+========================================= */
+
+.cuenta-presentacion {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 100vh;
+    overflow: hidden;
+
+    padding: 42px 55px;
+
+    background: linear-gradient(
+        145deg,
+        #5979CB 0%,
+        #6D8CD9 55%,
+        #90ACE7 100%
+    );
+
+    color: #FFFFFF;
+}
+
+/* LOGO */
+
+.cuenta-logo {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    width: fit-content;
+
+    color: #FFFFFF;
+    font-size: 27px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.cuenta-logo img {
+    display: block;
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* CONTENIDO DEL PANEL */
+
+.cuenta-presentacion-contenido {
+    position: relative;
+    z-index: 2;
+
+    max-width: 530px;
+    margin: auto 0;
+
+    padding: 70px 0;
+}
+
+.cuenta-kicker {
+    display: block;
+    margin-bottom: 20px;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.cuenta-presentacion h1 {
+    margin: 0 0 22px;
+
+    color: #FFFFFF;
+    font-size: clamp(36px, 4vw, 57px);
+    font-weight: 900;
+    line-height: 1.13;
+    letter-spacing: -1px;
+}
+
+.cuenta-presentacion p {
+    max-width: 440px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, .95);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.75;
+}
+
+/* ELEMENTOS DECORATIVOS */
+
+.cuenta-decoracion {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cuenta-decoracion span {
+    position: absolute;
+    color: rgba(255, 255, 255, .16);
+    line-height: 1;
+}
+
+.cuenta-decoracion span:nth-child(1) {
+    top: 6%;
+    right: -25px;
+    font-size: 180px;
+}
+
+.cuenta-decoracion span:nth-child(2) {
+    left: 7%;
+    bottom: -50px;
+    font-size: 150px;
+}
+
+.cuenta-decoracion span:nth-child(3) {
+    right: 8%;
+    bottom: 12%;
+    font-size: 120px;
+}
+
+/* =========================================
+   PANEL DERECHO - FORMULARIOS
+========================================= */
+
+.cuenta-formulario-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    min-height: 100vh;
+
+    padding: 33px 42px;
+
+    background: #FFF4E8;
+}
+
+/* VOLVER A INICIO */
+
+.cuenta-volver {
+    align-self: flex-end;
+    color: #5979CB;
+
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.cuenta-volver:hover {
+    color: #3E5EB2;
+    text-decoration: underline;
+}
+
+/* CAJA DEL FORMULARIO */
+
+.cuenta-formulario-caja {
+    width: 100%;
+    max-width: 440px;
+
+    margin: auto 0;
+    padding: 30px 0;
+}
+
+.cuenta-etiqueta {
+    display: block;
+    margin-bottom: 12px;
+
+    color: #5979CB;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+}
+
+.cuenta-formulario-caja h2 {
+    margin: 0 0 10px;
+
+    color: #4E2333;
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.cuenta-subtitulo {
+    margin-bottom: 25px;
+
+    color: #87636F;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PESTAÑAS
+========================================= */
+
+.cuenta-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+
+    padding: 6px;
+    margin-bottom: 25px;
+
+    background: #E5EDFF;
+    border-radius: 16px;
+}
+
+.cuenta-tab {
+    min-height: 44px;
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+    color: #5979CB;
+
+    font-size: 13px;
+    font-weight: 900;
+
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.cuenta-tab:hover {
+    background: rgba(255, 255, 255, .65);
+}
+
+.cuenta-tab.active {
+    background: #FFFFFF;
+    color: #405EAE;
+
+    box-shadow: 0 3px 10px rgba(43, 72, 137, .10);
+}
+
+/* =========================================
+   FORMULARIOS Y CAMPOS
+========================================= */
+
+.cuenta-formulario {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+}
+
+.cuenta-formulario label {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #4E2333;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.cuenta-formulario input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+
+    padding: 12px 15px;
+    margin: 0 0 5px;
+
+    border: 1px solid #DCE4F5;
+    border-radius: 13px;
+
+    outline: none;
+    background: #FFFDF8;
+
+    color: #4E2333;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: border-color .2s ease,
+                box-shadow .2s ease;
+}
+
+.cuenta-formulario input::placeholder {
+    color: #B19DA6;
+    font-weight: 600;
+}
+
+.cuenta-formulario input:hover {
+    border-color: #B5C7EF;
+}
+
+.cuenta-formulario input:focus {
+    border-color: #5979CB;
+    box-shadow: 0 0 0 3px rgba(89, 121, 203, .16);
+}
+
+.cuenta-formulario input:focus-visible {
+    outline: 2px solid #5979CB;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.cuenta-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 49px;
+
+    padding: 12px 19px;
+    margin-top: 11px;
+
+    border: none;
+    border-radius: 13px;
+
+    background: #5979CB;
+    color: #FFFFFF !important;
+
+    font-size: 14px;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: background .2s ease,
+                transform .2s ease;
+}
+
+.cuenta-boton:hover {
+    background: #405EAE;
+    transform: translateY(-1px);
+}
+
+.cuenta-boton:active {
+    transform: translateY(0);
+}
+
+.cuenta-boton:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ENLACES SECUNDARIOS */
+
+.cuenta-enlace,
+.cuenta-salir {
+    justify-self: center;
+
+    padding: 10px 12px;
+    margin-top: 6px;
+
+    border: none;
+    background: transparent;
+
+    color: #5979CB;
+    font-size: 12px;
+    font-weight: 900;
+
+    cursor: pointer;
+}
+
+.cuenta-enlace:hover,
+.cuenta-salir:hover {
+    color: #405EAE;
+    text-decoration: underline;
+}
+
+/* =========================================
+   MENSAJES
+========================================= */
+
+.cuenta-mensaje {
+    margin-top: 17px;
+    padding: 13px 15px;
+
+    border: 1px solid #DCE5FA;
+    border-radius: 13px;
+
+    background: #EAF0FF;
+    color: #405EAE;
+
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.cuenta-mensaje:empty {
+    display: none;
+}
+
+.cuenta-mensaje.error {
+    border-color: #F1CDD8;
+    background: #FCE9EB;
+    color: #9A3451;
+}
+
+.cuenta-mensaje.exito {
+    border-color: #BDE4CC;
+    background: #E5F6ED;
+    color: #28734E;
+}
+
+/* =========================================
+   CUENTA CON SESIÓN INICIADA
+========================================= */
+
+.cuenta-activa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 25px 0;
+
+    text-align: center;
+}
+
+.cuenta-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 85px;
+    height: 85px;
+
+    border-radius: 25px;
+    background: #E5EDFF;
+
+    color: #5979CB;
+    font-size: 43px;
+    font-weight: 900;
+}
+
+.cuenta-activa h3 {
+    margin: 0;
+
+    color: #4E2333;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.cuenta-activa p {
+    color: #87636F;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.cuenta-pagina button:focus-visible,
+.cuenta-pagina a:focus-visible {
+    outline: 3px solid #304FAD;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .cuenta-presentacion {
+        padding: 35px;
+    }
+
+    .cuenta-presentacion h1 {
+        font-size: 37px;
+    }
+
+    .cuenta-formulario-panel {
+        padding: 30px 25px;
+    }
+
+    .cuenta-formulario-caja {
+        max-width: 410px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - MÓVIL
+========================================= */
+
+@media (max-width: 760px) {
+
+    .cuenta-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cuenta-presentacion {
+        min-height: 215px;
+        padding: 22px 25px;
+    }
+
+    .cuenta-logo {
+        font-size: 22px;
+    }
+
+    .cuenta-logo img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .cuenta-presentacion-contenido {
+        max-width: 100%;
+        margin: 0;
+        padding: 23px 0 5px;
+    }
+
+    .cuenta-kicker {
+        margin-bottom: 9px;
+        font-size: 10px;
+    }
+
+    .cuenta-presentacion h1 {
+        max-width: 540px;
+        margin-bottom: 9px;
+        font-size: 28px;
+        letter-spacing: -.3px;
+    }
+
+    .cuenta-presentacion p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .cuenta-decoracion {
+        opacity: .35;
+    }
+
+    .cuenta-formulario-panel {
+        min-height: 0;
+        padding: 20px 25px 40px;
+    }
+
+    .cuenta-formulario-caja {
+        max-width: 480px;
+        margin: 0;
+        padding: 24px 0;
+    }
+
+    .cuenta-volver {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - MÓVIL PEQUEÑO
+========================================= */
+
+@media (max-width: 480px) {
+
+    .cuenta-presentacion {
+        min-height: 200px;
+        padding: 20px;
+    }
+
+    .cuenta-presentacion h1 {
+        font-size: 25px;
+    }
+
+    .cuenta-logo {
+        font-size: 20px;
+    }
+
+    .cuenta-formulario-panel {
+        padding: 18px 19px 35px;
+    }
+
+    .cuenta-formulario-caja {
+        padding-top: 23px;
+    }
+
+    .cuenta-formulario-caja h2 {
+        font-size: 26px;
+    }
+
+    .cuenta-subtitulo {
+        font-size: 13px;
+    }
+
+    .cuenta-tabs {
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .cuenta-tab {
+        font-size: 12px;
+    }
+
+    .cuenta-formulario input {
+        min-height: 46px;
+    }
+
+    .cuenta-boton {
+        min-height: 46px;
+    }
+}
+
+/* =========================================
+   MÓVILES MUY PEQUEÑOS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .cuenta-presentacion h1 {
+        font-size: 23px;
+    }
+
+    .cuenta-formulario-panel {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .cuenta-formulario-caja h2 {
+        font-size: 23px;
+    }
+}

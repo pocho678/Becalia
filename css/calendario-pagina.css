@@ -1,0 +1,725 @@
+
+/* =========================================
+   BECALIA - MI CALENDARIO
+   Diseño principal
+========================================= */
+
+.cal-contenido {
+    --cal-azul: #5979CB;
+    --cal-oscuro: #405EAE;
+    --cal-claro: #EAF0FF;
+    --cal-blanco: #FFFDF8;
+
+    width: 100%;
+    max-width: 1320px;
+    min-width: 0;
+    margin: 0 auto 45px;
+    font-family: "Nunito", sans-serif;
+    color: #4E2333;
+}
+
+.cal-contenido *,
+.cal-dialogo * {
+    box-sizing: border-box;
+}
+
+.cal-contenido button,
+.cal-dialogo button,
+.cal-dialogo input,
+.cal-dialogo select,
+.cal-dialogo textarea {
+    font: inherit;
+}
+
+/* BANNER */
+
+.cal-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 178px;
+    padding: 28px 35px;
+    border-radius: 25px;
+    background: linear-gradient(110deg, #5979CB, #7798DE);
+    color: white;
+}
+
+.cal-hero-texto {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.cal-kicker {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 11px;
+    letter-spacing: .09em;
+    font-weight: 900;
+}
+
+.cal-hero h1 {
+    margin-bottom: 9px;
+    font-size: clamp(29px, 3vw, 40px);
+    line-height: 1.15;
+    font-weight: 900;
+}
+
+.cal-hero p {
+    max-width: 460px;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.55;
+}
+
+.cal-hero-deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.cal-hero-deco span {
+    position: absolute;
+    color: rgba(255,255,255,.19);
+}
+
+.cal-hero-deco span:nth-child(1) {
+    top: -28px;
+    right: 26%;
+    font-size: 95px;
+}
+
+.cal-hero-deco span:nth-child(2) {
+    top: -30px;
+    right: 9%;
+    font-size: 190px;
+}
+
+.cal-hero-deco span:nth-child(3) {
+    bottom: -56px;
+    right: 35%;
+    font-size: 100px;
+}
+
+/* ESTADÍSTICAS */
+
+.cal-estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 19px 0 27px;
+}
+
+.cal-estadistica {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 17px 19px;
+    border-radius: 19px;
+    background: #FFFDF8;
+    box-shadow: 0 5px 17px rgba(72,43,62,.055);
+}
+
+.cal-estadistica-icono {
+    display: grid;
+    place-items: center;
+    flex: 0 0 45px;
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    background: #EAF0FF;
+    color: #5979CB;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.cal-estadistica strong {
+    display: block;
+    font-size: 25px;
+    font-weight: 900;
+    color: #405EAE;
+}
+
+.cal-estadistica small {
+    font-size: 12px;
+    font-weight: 800;
+    color: #87636F;
+}
+
+/* TÍTULOS */
+
+.cal-titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 19px;
+}
+
+.cal-etiqueta {
+    display: block;
+    margin-bottom: 7px;
+    color: #5979CB;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .08em;
+}
+
+.cal-titulo-seccion h2 {
+    font-size: clamp(23px, 2.4vw, 29px);
+    font-weight: 900;
+    margin-bottom: 7px;
+}
+
+.cal-titulo-seccion p {
+    font-size: 13px;
+    color: #87636F;
+}
+
+.cal-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 11px 19px;
+    border: 0;
+    border-radius: 99px;
+    background: #5979CB;
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.cal-boton:hover {
+    background: #405EAE;
+}
+
+.cal-boton-ancho {
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* DISTRIBUCIÓN */
+
+.cal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(260px, .85fr);
+    gap: 19px;
+    align-items: start;
+}
+
+.cal-tarjeta {
+    min-width: 0;
+    padding: 23px;
+    border-radius: 23px;
+    background: #FFFDF8;
+    box-shadow: 0 5px 18px rgba(72,43,62,.055);
+}
+
+/* NAVEGACIÓN MENSUAL */
+
+.cal-controles,
+.cal-cambiar-mes {
+    display: flex;
+    align-items: center;
+}
+
+.cal-controles {
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 21px;
+}
+
+.cal-cambiar-mes {
+    gap: 13px;
+    min-width: 0;
+}
+
+.cal-cambiar-mes h3 {
+    min-width: 170px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: capitalize;
+}
+
+.cal-cambiar-mes button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #DBE5FA;
+    border-radius: 11px;
+    background: #EAF0FF;
+    color: #405EAE;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.cal-cambiar-mes button:hover {
+    background: #D9E5FF;
+}
+
+.cal-hoy {
+    padding: 8px 15px;
+    border: 1px solid #C9D7F3;
+    border-radius: 99px;
+    background: white;
+    color: #405EAE;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* CUADRÍCULA */
+
+.cal-semana,
+.cal-dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.cal-semana {
+    margin-bottom: 8px;
+}
+
+.cal-semana span {
+    padding: 6px 0;
+    text-align: center;
+    font-size: 11px;
+    color: #8F7994;
+    font-weight: 900;
+}
+
+.cal-dia,
+.cal-dia-vacio {
+    min-width: 0;
+    min-height: 81px;
+}
+
+.cal-dia {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 9px;
+    padding: 11px;
+    border: 1px solid #EDF0F7;
+    border-radius: 13px;
+    background: #F8F9FE;
+    text-align: left;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+
+.cal-dia:hover {
+    background: #EAF0FF;
+    border-color: #B6C9F0;
+}
+
+.cal-numero-dia {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.cal-dia.hoy .cal-numero-dia {
+    background: #5979CB;
+    color: #fff;
+}
+
+.cal-dia.seleccionado {
+    border: 2px solid #5979CB;
+    background: #EDF3FF;
+    padding: 10px;
+}
+
+.cal-dia.seleccionado:not(.hoy) .cal-numero-dia {
+    color: #405EAE;
+}
+
+.cal-indicadores {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-height: 7px;
+}
+
+.cal-punto {
+    display: inline-block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5979CB;
+}
+
+.cal-punto.cierre {
+    background: #EDA950;
+}
+
+.cal-punto.completado {
+    background: #3CB28C;
+}
+
+.cal-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #E9EDF7;
+}
+
+.cal-leyenda span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: #87636F;
+    font-weight: 800;
+}
+
+/* PANEL LATERAL */
+
+.cal-panel {
+    display: grid;
+    gap: 17px;
+    min-width: 0;
+}
+
+.cal-dia-panel,
+.cal-proximas-panel {
+    min-width: 0;
+    padding: 21px;
+    border-radius: 23px;
+    background: #FFFDF8;
+    box-shadow: 0 5px 18px rgba(72,43,62,.055);
+}
+
+.cal-dia-panel h3 {
+    margin-bottom: 7px;
+    font-size: 19px;
+    font-weight: 900;
+    text-transform: capitalize;
+    line-height: 1.3;
+}
+
+.cal-dia-panel > p {
+    color: #87636F;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cal-eventos-dia {
+    display: grid;
+    gap: 11px;
+    margin-top: 18px;
+}
+
+.cal-dia-sin-eventos {
+    padding: 23px 14px;
+    border-radius: 15px;
+    background: #F3F6FF;
+    text-align: center;
+}
+
+.cal-dia-sin-eventos span {
+    font-size: 34px;
+    color: #5979CB;
+}
+
+.cal-dia-sin-eventos p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #7382A7;
+    margin-top: 6px;
+}
+
+/* EVENTO INDIVIDUAL */
+
+.cal-evento {
+    display: grid;
+    gap: 9px;
+    padding: 14px;
+    border: 1px solid #E5EBFA;
+    border-radius: 15px;
+    background: #F4F7FF;
+}
+
+.cal-evento.automatico {
+    background: #FFF6E8;
+    border-color: #F5E4C6;
+}
+
+.cal-evento.completado {
+    background: #EAF8F0;
+    border-color: #C9E9D8;
+}
+
+.cal-evento-tipo {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 99px;
+    background: #DFE9FF;
+    color: #405EAE;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.cal-evento.automatico .cal-evento-tipo {
+    background: #FFE6C0;
+    color: #99621D;
+}
+
+.cal-evento.completado .cal-evento-tipo {
+    background: #D2EFDF;
+    color: #377B5B;
+}
+
+.cal-evento h4 {
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 900;
+}
+
+.cal-evento.completado h4 {
+    text-decoration: line-through;
+}
+
+.cal-evento-beca,
+.cal-evento-notas {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #7281A1;
+}
+
+.cal-evento-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cal-accion,
+.cal-enlace-evento {
+    padding: 7px 10px;
+    border: 1px solid #CEDCF8;
+    border-radius: 99px;
+    background: white;
+    color: #405EAE;
+    font-size: 10px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.cal-accion-borrar {
+    color: #A65B6D;
+    border-color: #F0D6DD;
+}
+
+/* PRÓXIMAS FECHAS */
+
+.cal-proximas-panel {
+    background: #EAF0FF;
+}
+
+.cal-panel-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.cal-panel-cabecera > span {
+    color: #5979CB;
+    font-size: 22px;
+}
+
+.cal-panel-cabecera h3 {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.cal-lista-proximas {
+    display: grid;
+    gap: 9px;
+}
+
+.cal-proxima {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    width: 100%;
+    border: 1px solid #DDE6F8;
+    border-radius: 13px;
+    background: #FFFDF8;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cal-proxima:hover {
+    border-color: #97B1E8;
+}
+
+.cal-proxima-fecha {
+    flex: 0 0 57px;
+    width: 57px;
+    padding: 8px 5px;
+    border-radius: 11px;
+    background: #E9EFFF;
+    color: #405EAE;
+    font-size: 11px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.cal-proxima-texto {
+    min-width: 0;
+}
+
+.cal-proxima-texto strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 900;
+}
+
+.cal-proxima-texto small {
+    color: #8A7B91;
+    font-size: 10px;
+}
+
+.cal-proximas-vacio {
+    font-size: 12px;
+    color: #6A7FAE;
+    line-height: 1.5;
+}
+
+/* VENTANA DE ACTIVIDADES */
+
+.cal-dialogo {
+    width: min(470px, calc(100% - 28px));
+    max-height: min(90dvh, 760px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: #FFFDF8;
+    box-shadow: 0 20px 65px rgba(38, 45, 93, .22);
+    color: #4E2333;
+    font-family: "Nunito", sans-serif;
+    overflow-y: auto;
+}
+
+.cal-dialogo::backdrop {
+    background: rgba(32, 38, 73, .42);
+}
+
+.cal-formulario {
+    display: grid;
+    gap: 11px;
+    padding: 27px;
+}
+
+.cal-dialogo-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 9px;
+}
+
+.cal-dialogo-cabecera h2 {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.cal-cerrar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    border: 0;
+    border-radius: 12px;
+    background: #EAF0FF;
+    color: #405EAE;
+    font-size: 25px;
+}
+
+.cal-formulario label {
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.cal-formulario input,
+.cal-formulario select,
+.cal-formulario textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #DCE5F7;
+    border-radius: 12px;
+    background: #F9FBFF;
+    color: #4E2333;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.cal-formulario textarea {
+    resize: vertical;
+}
+
+.cal-form-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.cal-form-fila > div {
+    display: grid;
+    gap: 10px;
+}
+
+.cal-dialogo-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.cal-boton-secundario {
+    min-height: 43px;
+    padding: 11px 17px;
+    border: 1px solid #D4DFF5;
+    border-radius: 99px;
+    background: white;
+    color: #405EAE;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* SCROLL VERTICAL OCULTO, DESPLAZAMIENTO ACTIVO */
+
+html:has(.cal-contenido),
+body:has(.cal-contenido) {
+    scrollbar-width: none;
+}
+
+html:has(.cal-contenido)::-webkit-scrollbar,
+body:has(.cal-contenido)::-webkit-scrollbar {
+    display: none;
+}

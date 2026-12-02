@@ -901,3 +901,1241 @@ AJUSTE MÁS EQUILIBRADO
         background-position: 62% center;
     }
 }
+
+
+/* =========================================
+   BECALIA - RESPONSIVE DE DETALLE
+========================================= */
+
+/* TABLET */
+@media (max-width: 1100px) {
+
+    .detalle-metricas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detalle-documentos-grid {
+        grid-template-columns: minmax(0, 1fr) 230px;
+    }
+
+    .detalle-beneficios-grid,
+    .detalle-gastos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detalle-linea-tiempo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TABLET PEQUEÑA */
+@media (max-width: 760px) {
+
+    .detalle-portada {
+        min-height: 205px;
+        padding: 23px;
+    }
+
+    .detalle-portada-info {
+        max-width: 68%;
+    }
+
+    .detalle-portada h1 {
+        font-size: clamp(27px, 5vw, 35px);
+    }
+
+    .detalle-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 6px;
+    }
+
+    .detalle-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .detalle-tab {
+        flex: 0 0 auto;
+    }
+
+    .detalle-requisitos-grid,
+    .detalle-resumen-inferior {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detalle-documentos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detalle-gatito {
+        min-height: 250px;
+    }
+
+    .detalle-linea-tiempo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 520px) {
+
+    .detalle-portada {
+        display: block;
+        min-height: 0;
+        padding: 23px 20px;
+    }
+
+    .detalle-portada-info {
+        max-width: 100%;
+    }
+
+    .detalle-portada h1 {
+        font-size: 29px;
+    }
+
+    .detalle-portada-lado {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+        margin-top: 20px;
+    }
+
+    .detalle-cierre {
+        order: 2;
+        text-align: right;
+    }
+
+    .detalle-cierre strong {
+        font-size: 13px;
+    }
+
+    .detalle-contenido .detalle-guardar {
+        order: 1;
+        min-width: 0;
+        min-height: 40px;
+        padding: 9px 14px;
+    }
+
+    .detalle-metricas,
+    .detalle-requisitos-grid,
+    .detalle-resumen-inferior,
+    .detalle-beneficios-grid,
+    .detalle-gastos-grid,
+    .detalle-documentos-grid,
+    .detalle-linea-tiempo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detalle-encabezado h2 {
+        font-size: 25px;
+    }
+
+    .detalle-metrica {
+        padding: 15px;
+    }
+
+    .detalle-requisito-card,
+    .detalle-documentos-card {
+        padding: 19px;
+    }
+
+    .detalle-resumen-destacado,
+    .detalle-resumen-pasos {
+        padding: 19px;
+    }
+
+    .detalle-gatito {
+        min-height: 250px;
+        padding: 24px;
+    }
+
+    .detalle-gatito-imagen {
+        width: 125px;
+        height: 125px;
+    }
+
+    .detalle-etapa {
+        padding: 19px;
+    }
+}
+
+/* MÓVIL MUY PEQUEÑO */
+@media (max-width: 380px) {
+
+    .detalle-portada h1 {
+        font-size: 25px;
+    }
+
+    .detalle-institucion {
+        font-size: 11px;
+    }
+
+    .detalle-cierre strong {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   BECALIA - RESPONSIVE DE COMPARAR
+========================================= */
+
+/* TABLET */
+@media (max-width: 1100px) {
+
+    .comparar-selectores {
+        gap: 10px;
+    }
+
+    .comparar-selector {
+        padding: 14px;
+    }
+
+    .comparar-tabla {
+        grid-template-columns:
+            145px
+            repeat(
+                var(--cantidad-becas),
+                minmax(195px, 1fr)
+            );
+        min-width: max-content;
+    }
+
+    .comparar-tabla-scroll {
+        overflow-x: auto;
+    }
+
+    .comparar-indicacion-movil {
+        display: block;
+    }
+}
+
+/* TABLET PEQUEÑA */
+@media (max-width: 760px) {
+
+    .comparar-hero {
+        min-height: 180px;
+        padding: 25px;
+    }
+
+    .comparar-hero h1 {
+        font-size: 29px;
+    }
+
+    .comparar-hero-deco {
+        opacity: .45;
+    }
+
+    .comparar-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .comparar-selectores {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .comparar-selector {
+        padding: 15px;
+    }
+
+    .comparar-selector label {
+        margin-bottom: 9px;
+    }
+
+    .comparar-tabla-scroll {
+        border-radius: 17px;
+    }
+
+    .comparar-tabla {
+        grid-template-columns:
+            132px
+            repeat(
+                var(--cantidad-becas),
+                210px
+            );
+    }
+
+    .comparar-tabla-celda {
+        padding: 14px 12px;
+        font-size: 12px;
+    }
+
+    .comparar-beca-cabecera {
+        padding: 15px 12px;
+    }
+
+    .comparar-beca-cabecera h3 {
+        font-size: 15px;
+    }
+
+    .comparar-ayuda {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 520px) {
+
+    .comparar-hero {
+        min-height: 180px;
+        padding: 23px 19px;
+    }
+
+    .comparar-hero h1 {
+        font-size: 26px;
+    }
+
+    .comparar-hero p {
+        font-size: 12px;
+    }
+
+    .comparar-hero-deco {
+        opacity: .25;
+    }
+
+    .comparar-encabezado {
+        margin-top: 24px;
+    }
+
+    .comparar-encabezado h2,
+    .comparar-seccion-titulo h2 {
+        font-size: 23px;
+    }
+
+    .comparar-selectores {
+        gap: 9px;
+    }
+
+    .comparar-info {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .comparar-info p {
+        font-size: 11px;
+    }
+
+    .comparar-tabla {
+        grid-template-columns:
+            112px
+            repeat(
+                var(--cantidad-becas),
+                190px
+            );
+    }
+
+    .comparar-tabla-celda {
+        padding: 12px 9px;
+    }
+
+    .comparar-tabla-celda.etiqueta {
+        font-size: 11px;
+    }
+
+    .comparar-beca-cabecera h3 {
+        font-size: 14px;
+    }
+
+    .comparar-si,
+    .comparar-no {
+        font-size: 10px;
+        padding: 5px 7px;
+    }
+
+    .comparar-ayuda a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+
+/* =========================================
+   BECALIA - RESPONSIVE DE GUARDADAS
+========================================= */
+
+/* TABLET */
+@media (max-width: 1100px) {
+
+    .guardadas-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .guardadas-hero {
+        min-height: 180px;
+    }
+
+    .guardadas-comparacion {
+        align-items: flex-start;
+    }
+
+    .guardadas-comparacion-acciones {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+}
+
+/* TABLET PEQUEÑA */
+@media (max-width: 760px) {
+
+    .guardadas-hero {
+        min-height: 175px;
+        padding: 24px;
+    }
+
+    .guardadas-hero h1 {
+        font-size: 29px;
+    }
+
+    .guardadas-hero p {
+        font-size: 12px;
+    }
+
+    .guardadas-hero-dibujo {
+        opacity: .45;
+    }
+
+    .guardadas-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .guardadas-herramientas {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .guardadas-ordenar {
+        justify-content: space-between;
+    }
+
+    .guardadas-ordenar select {
+        flex: 1;
+        max-width: 240px;
+    }
+
+    .guardadas-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .guardadas-tarjeta-cuerpo {
+        padding: 15px;
+    }
+
+    .guardadas-comparacion {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .guardadas-comparacion-acciones {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 520px) {
+
+    .guardadas-hero {
+        min-height: 170px;
+        padding: 23px 20px;
+    }
+
+    .guardadas-hero h1 {
+        font-size: 27px;
+    }
+
+    .guardadas-hero-texto {
+        max-width: 100%;
+    }
+
+    .guardadas-hero-dibujo {
+        opacity: .2;
+    }
+
+    .guardadas-encabezado {
+        margin-top: 23px;
+    }
+
+    .guardadas-encabezado h2 {
+        font-size: 23px;
+    }
+
+    .guardadas-explorar {
+        width: 100%;
+    }
+
+    .guardadas-resumen {
+        padding: 13px;
+    }
+
+    .guardadas-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .guardadas-tarjeta-imagen {
+        height: 145px;
+    }
+
+    .guardadas-tarjeta-cuerpo {
+        padding: 18px;
+    }
+
+    .guardadas-vacio {
+        padding: 40px 20px;
+    }
+
+    .guardadas-vacio h2 {
+        font-size: 19px;
+    }
+
+    .guardadas-comparacion {
+        padding: 18px;
+    }
+
+    .guardadas-comparacion-acciones {
+        align-items: stretch;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .guardadas-comparacion-acciones .guardadas-boton {
+        width: 100%;
+    }
+}
+
+/* MÓVIL PEQUEÑO */
+@media (max-width: 380px) {
+
+    .guardadas-hero h1 {
+        font-size: 24px;
+    }
+
+    .guardadas-ordenar select {
+        max-width: 185px;
+    }
+
+    .guardadas-tarjeta h3 {
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   BECALIA - RESPONSIVE MI PREPARACIÓN
+========================================= */
+
+/* TABLET */
+@media (max-width: 1100px) {
+
+    .preparar-estadisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .preparar-agregar {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .preparar-formulario {
+        max-width: 600px;
+    }
+
+    .preparar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .preparar-tarjeta {
+        padding: 18px;
+    }
+
+    .preparar-imagen-vacia {
+        width: 82px;
+        height: 82px;
+        flex-basis: 82px;
+    }
+
+    .preparar-tarjeta-informacion h3 {
+        font-size: 16px;
+    }
+}
+
+/* TABLET PEQUEÑA */
+@media (max-width: 760px) {
+
+    .preparar-hero {
+        min-height: 175px;
+        padding: 25px;
+    }
+
+    .preparar-hero h1 {
+        font-size: 30px;
+    }
+
+    .preparar-hero p {
+        font-size: 12px;
+    }
+
+    .preparar-hero-decoracion {
+        opacity: .5;
+    }
+
+    .preparar-estadisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .preparar-estadistica {
+        padding: 14px;
+    }
+
+    .preparar-agregar {
+        padding: 21px;
+    }
+
+    .preparar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preparar-imagen-vacia {
+        width: 105px;
+        height: 105px;
+        flex-basis: 105px;
+    }
+
+    .preparar-tarjeta-informacion h3 {
+        font-size: 19px;
+    }
+
+    .preparar-filtros {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 6px;
+    }
+
+    .preparar-filtros::-webkit-scrollbar {
+        display: none;
+    }
+
+    .preparar-filtro {
+        flex: 0 0 auto;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 520px) {
+
+    .preparar-hero {
+        min-height: 165px;
+        padding: 23px 20px;
+    }
+
+    .preparar-hero h1 {
+        font-size: 27px;
+    }
+
+    .preparar-hero-decoracion {
+        opacity: .25;
+    }
+
+    .preparar-estadisticas {
+        gap: 9px;
+        margin: 16px 0 20px;
+    }
+
+    .preparar-estadistica {
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .preparar-estadistica-icono {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 19px;
+    }
+
+    .preparar-estadistica strong {
+        font-size: 21px;
+    }
+
+    .preparar-estadistica p {
+        font-size: 10px;
+    }
+
+    .preparar-agregar {
+        padding: 19px;
+        margin-bottom: 23px;
+    }
+
+    .preparar-formulario {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .preparar-formulario select {
+        width: 100%;
+        flex: none;
+    }
+
+    .preparar-formulario .preparar-boton {
+        width: 100%;
+    }
+
+    .preparar-tarjeta {
+        padding: 16px;
+    }
+
+    .preparar-tarjeta-cabecera {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .preparar-imagen-vacia {
+        width: 82px;
+        height: 82px;
+        flex-basis: 82px;
+        border-radius: 15px;
+    }
+
+    .preparar-tarjeta-informacion h3 {
+        font-size: 17px;
+    }
+
+    .preparar-documentos {
+        padding: 14px;
+    }
+
+    .preparar-tarjeta-acciones {
+        gap: 8px;
+    }
+
+    .preparar-tarjeta-acciones
+    .preparar-enlace,
+    .preparar-tarjeta-acciones
+    .preparar-boton,
+    .preparar-tarjeta-acciones
+    .preparar-boton-secundario {
+        flex: 1 1 auto;
+    }
+
+    .preparar-timeline-titulo {
+        font-size: 14px;
+    }
+
+    .preparar-etapa-informacion strong {
+        font-size: 11px;
+    }
+
+    .preparar-etapa-informacion small {
+        font-size: 9px;
+    }
+}
+
+/* MÓVIL MUY PEQUEÑO */
+@media (max-width: 380px) {
+
+    .preparar-hero h1 {
+        font-size: 25px;
+    }
+
+    .preparar-estadistica {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .preparar-imagen-vacia {
+        width: 72px;
+        height: 72px;
+        flex-basis: 72px;
+    }
+
+    .preparar-tarjeta-informacion h3 {
+        font-size: 15px;
+    }
+
+    .preparar-etapa-informacion strong {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   BECALIA - RESPONSIVE DE CALENDARIO
+========================================= */
+
+/* TABLET */
+@media (max-width: 1100px) {
+
+    .cal-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cal-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cal-dia,
+    .cal-dia-vacio {
+        min-height: 72px;
+    }
+}
+
+/* TABLET PEQUEÑA */
+@media (max-width: 760px) {
+
+    .cal-hero {
+        min-height: 175px;
+        padding: 24px;
+    }
+
+    .cal-hero h1 {
+        font-size: 30px;
+    }
+
+    .cal-hero-deco {
+        opacity: .4;
+    }
+
+    .cal-estadisticas {
+        gap: 10px;
+    }
+
+    .cal-estadistica {
+        padding: 13px;
+    }
+
+    .cal-estadistica-icono {
+        flex-basis: 37px;
+        width: 37px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .cal-tarjeta {
+        padding: 17px;
+    }
+
+    .cal-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cal-dia,
+    .cal-dia-vacio {
+        min-height: 65px;
+    }
+
+    .cal-cambiar-mes h3 {
+        font-size: 18px;
+        min-width: 145px;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 520px) {
+
+    .cal-hero {
+        min-height: 165px;
+        padding: 22px 20px;
+    }
+
+    .cal-hero h1 {
+        font-size: 27px;
+    }
+
+    .cal-hero p {
+        font-size: 12px;
+    }
+
+    .cal-hero-deco {
+        opacity: .2;
+    }
+
+    .cal-estadisticas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        margin: 15px 0 22px;
+    }
+
+    .cal-estadistica {
+        display: block;
+        padding: 12px 8px;
+        text-align: center;
+    }
+
+    .cal-estadistica-icono {
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 7px;
+        font-size: 18px;
+    }
+
+    .cal-estadistica strong {
+        font-size: 21px;
+    }
+
+    .cal-estadistica small {
+        font-size: 10px;
+        line-height: 1.2;
+    }
+
+    .cal-titulo-seccion {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .cal-titulo-seccion h2 {
+        font-size: 24px;
+    }
+
+    .cal-titulo-seccion > .cal-boton {
+        width: 100%;
+    }
+
+    .cal-tarjeta {
+        padding: 11px;
+        border-radius: 17px;
+    }
+
+    .cal-controles {
+        gap: 6px;
+    }
+
+    .cal-cambiar-mes {
+        gap: 5px;
+    }
+
+    .cal-cambiar-mes h3 {
+        min-width: 0;
+        width: 145px;
+        font-size: 15px;
+    }
+
+    .cal-cambiar-mes button {
+        flex-basis: 29px;
+        width: 29px;
+        height: 29px;
+        font-size: 22px;
+    }
+
+    .cal-hoy {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .cal-semana,
+    .cal-dias {
+        gap: 3px;
+    }
+
+    .cal-semana span {
+        font-size: 9px;
+    }
+
+    .cal-dia,
+    .cal-dia-vacio {
+        min-height: 52px;
+    }
+
+    .cal-dia {
+        padding: 5px;
+        border-radius: 9px;
+    }
+
+    .cal-dia.seleccionado {
+        padding: 4px;
+    }
+
+    .cal-numero-dia {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+
+    .cal-indicadores {
+        gap: 2px;
+    }
+
+    .cal-punto {
+        width: 5px;
+        height: 5px;
+        flex-basis: 5px;
+    }
+
+    .cal-leyenda {
+        gap: 10px;
+    }
+
+    .cal-leyenda span {
+        font-size: 10px;
+    }
+
+    .cal-dia-panel,
+    .cal-proximas-panel {
+        padding: 18px;
+    }
+
+    .cal-formulario {
+        padding: 20px;
+    }
+
+    .cal-form-fila {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* MÓVIL MUY PEQUEÑO */
+@media (max-width: 380px) {
+
+    .cal-cambiar-mes h3 {
+        width: 125px;
+        font-size: 13px;
+    }
+
+    .cal-estadistica small {
+        font-size: 9px;
+    }
+
+    .cal-dia,
+    .cal-dia-vacio {
+        min-height: 46px;
+    }
+}
+
+/* =========================================
+   BECALIA - RESPONSIVE DE AVISOS
+========================================= */
+
+/* TABLET */
+@media (max-width: 1100px) {
+
+    .avisos-estadisticas {
+        gap: 11px;
+    }
+
+    .avisos-estadistica {
+        padding: 14px;
+    }
+
+    .avisos-accesos {
+        gap: 11px;
+    }
+
+    .avisos-acceso {
+        padding: 13px;
+    }
+}
+
+/* TABLET PEQUEÑA */
+@media (max-width: 760px) {
+
+    .avisos-hero {
+        min-height: 175px;
+        padding: 24px;
+    }
+
+    .avisos-hero h1 {
+        font-size: 29px;
+    }
+
+    .avisos-hero p {
+        font-size: 12px;
+    }
+
+    .avisos-hero-deco {
+        opacity: .4;
+    }
+
+    .avisos-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .avisos-filtros {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 6px;
+    }
+
+    .avisos-filtros::-webkit-scrollbar {
+        display: none;
+    }
+
+    .avisos-filtro {
+        flex: 0 0 auto;
+    }
+
+    .avisos-accesos {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .aviso-tarjeta {
+        grid-template-columns:
+            45px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .aviso-icono {
+        width: 45px;
+        height: 45px;
+    }
+
+    .aviso-acciones {
+        grid-column: 2;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+    }
+}
+
+/* MÓVIL */
+@media (max-width: 520px) {
+
+    .avisos-hero {
+        min-height: 165px;
+        padding: 23px 20px;
+    }
+
+    .avisos-hero h1 {
+        font-size: 27px;
+    }
+
+    .avisos-hero-deco {
+        opacity: .2;
+    }
+
+    .avisos-estadisticas {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin: 16px 0 23px;
+    }
+
+    .avisos-estadistica {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+        padding: 12px 6px;
+    }
+
+    .avisos-estadistica-icono {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        font-size: 18px;
+    }
+
+    .avisos-estadistica strong {
+        font-size: 21px;
+    }
+
+    .avisos-estadistica small {
+        font-size: 10px;
+        line-height: 1.25;
+    }
+
+    .avisos-encabezado h2 {
+        font-size: 24px;
+    }
+
+    .avisos-encabezado
+    .avisos-boton-secundario {
+        width: 100%;
+    }
+
+    .avisos-filtros {
+        gap: 7px;
+    }
+
+    .avisos-filtro {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .aviso-tarjeta {
+        padding: 14px;
+        gap: 11px;
+        border-radius: 17px;
+        grid-template-columns:
+            39px minmax(0, 1fr);
+    }
+
+    .aviso-icono {
+        width: 39px;
+        height: 39px;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .aviso-cuerpo h3 {
+        font-size: 14px;
+    }
+
+    .aviso-cuerpo p {
+        font-size: 12px;
+    }
+
+    .aviso-acciones {
+        gap: 7px;
+    }
+
+    .aviso-accion {
+        font-size: 10px;
+    }
+
+    .avisos-vacio {
+        padding: 40px 18px;
+    }
+
+    .avisos-vacio h3 {
+        font-size: 19px;
+    }
+
+    .avisos-accesos {
+        grid-template-columns:
+            minmax(0, 1fr);
+        gap: 10px;
+    }
+}
+
+/* MÓVIL PEQUEÑO */
+@media (max-width: 380px) {
+
+    .avisos-hero h1 {
+        font-size: 25px;
+    }
+
+    .avisos-estadistica small {
+        font-size: 9px;
+    }
+
+    .aviso-meta {
+        gap: 5px;
+    }
+}

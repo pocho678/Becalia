@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mi preparación | Becalia</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/preparacion.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/preparacion.js" defer></script>
+</head>
+
+<body>
+<div class="app-layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <img
+                src="../assets/images/gatito-sidebar.png"
+                alt=""
+                class="logo-img"
+            >
+            <span>Becalia</span>
+            <span class="logo-estrella"
+                  aria-hidden="true">✦</span>
+        </div>
+
+        <nav class="sidebar-nav"
+             aria-label="Navegación principal">
+
+            <a href="../index.html" class="nav-item">
+                <span aria-hidden="true">⌂</span>
+                Inicio
+            </a>
+
+            <a href="explorar.html" class="nav-item">
+                <span aria-hidden="true">⌕</span>
+                Explorar
+            </a>
+
+            <a href="comparar.html" class="nav-item">
+                <span aria-hidden="true">⇄</span>
+                Comparar
+            </a>
+
+            <a href="guardadas.html" class="nav-item">
+                <span aria-hidden="true">♡</span>
+                Guardadas
+            </a>
+
+            <a href="preparacion.html"
+               class="nav-item active"
+               aria-current="page">
+                <span aria-hidden="true">✓</span>
+                Mi preparación
+            </a>
+
+            <a href="calendario.html" class="nav-item">
+                <span aria-hidden="true">▣</span>
+                Calendario
+            </a>
+
+            <a href="avisos.html" class="nav-item">
+                <span aria-hidden="true">♧</span>
+                Avisos
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button
+                type="button"
+                class="btn-configuracion"
+                id="btnConfiguracion"
+                aria-expanded="false"
+                aria-controls="opcionesCuenta"
+            >
+                <span aria-hidden="true">⚙</span>
+                <span>Configuración</span>
+            </button>
+
+            <div id="opcionesCuenta"
+                 class="opciones-cuenta" hidden>
+                <p class="configuracion-titulo">
+                    Configuración
+                </p>
+                <p class="configuracion-pendiente">
+                    Personaliza tu experiencia en Becalia.
+                </p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Abrir menú"
+                aria-controls="sidebar"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <div class="topbar-cuenta">
+                <span class="estado-cuenta">Invitado</span>
+
+                
+            <a href="cuenta.html?modo=login"
+            class="btn-iniciar-sesion">
+                Iniciar sesión
+            </a>
+
+            <a href="cuenta.html?modo=registro"
+            class="btn-crear-cuenta">
+                Crear cuenta
+            </a>
+
+            </div>
+        </header>
+
+        <div class="preparar-contenido">
+
+            <!-- BANNER -->
+            <section class="preparar-hero">
+                <div class="preparar-hero-texto">
+                    <span class="preparar-kicker">
+                        ✦ CADA PASO CUENTA
+                    </span>
+
+                    <h1>Mi preparación</h1>
+
+                    <p>
+                        Organiza tus postulaciones, sigue
+                        tus avances y alcanza tus metas.
+                    </p>
+                </div>
+
+                <div class="preparar-hero-decoracion"
+                     aria-hidden="true">
+                    <span>✦</span>
+                    <span>✓</span>
+                    <span>✧</span>
+                </div>
+            </section>
+
+            <!-- ESTADÍSTICAS -->
+            <section class="preparar-estadisticas"
+                     aria-label="Resumen de postulaciones">
+
+                <article class="preparar-estadistica">
+                    <span class="preparar-estadistica-icono"
+                          aria-hidden="true">▣</span>
+                    <div>
+                        <strong id="prepTotal">0</strong>
+                        <p>Postulaciones</p>
+                    </div>
+                </article>
+
+                <article class="preparar-estadistica">
+                    <span class="preparar-estadistica-icono"
+                          aria-hidden="true">◷</span>
+                    <div>
+                        <strong id="prepPreparando">0</strong>
+                        <p>En preparación</p>
+                    </div>
+                </article>
+
+                <article class="preparar-estadistica">
+                    <span class="preparar-estadistica-icono"
+                          aria-hidden="true">↗</span>
+                    <div>
+                        <strong id="prepEnviadas">0</strong>
+                        <p>Enviadas</p>
+                    </div>
+                </article>
+
+                <article class="preparar-estadistica">
+                    <span class="preparar-estadistica-icono"
+                          aria-hidden="true">✦</span>
+                    <div>
+                        <strong id="prepFinalizadas">0</strong>
+                        <p>Con resultado</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- AGREGAR POSTULACIÓN -->
+            <section class="preparar-agregar"
+                     aria-labelledby="prepAgregarTitulo">
+
+                <div class="preparar-agregar-texto">
+                    <span class="preparar-etiqueta">
+                        ORGANIZA TUS OPORTUNIDADES
+                    </span>
+
+                    <h2 id="prepAgregarTitulo">
+                        Empezar una postulación
+                    </h2>
+
+                    <p>
+                        Elige una beca para llevar
+                        el seguimiento de tu proceso.
+                    </p>
+                </div>
+
+                <form id="prepFormulario"
+                      class="preparar-formulario">
+
+                    <label for="prepElegirBeca"
+                           class="sr-only">
+                        Seleccionar beca
+                    </label>
+
+                    <select id="prepElegirBeca" required>
+                        <option value="">
+                            Selecciona una beca
+                        </option>
+                    </select>
+
+                    <button type="submit"
+                            class="preparar-boton">
+                        + Añadir
+                    </button>
+                </form>
+
+                <p id="prepAviso"
+                   class="preparar-aviso"
+                   role="status"
+                   aria-live="polite"></p>
+            </section>
+
+            <!-- MIS POSTULACIONES -->
+            <section class="preparar-listado"
+                     aria-labelledby="prepListadoTitulo">
+
+                <div class="preparar-listado-cabecera">
+                    <div>
+                        <span class="preparar-etiqueta">
+                            MIS OPORTUNIDADES
+                        </span>
+
+                        <h2 id="prepListadoTitulo">
+                            Seguimiento de postulaciones
+                        </h2>
+
+                        <p>
+                            Consulta el estado de cada
+                            proceso y continúa donde lo dejaste.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FILTROS -->
+                <div class="preparar-filtros"
+                     role="group"
+                     aria-label="Filtrar postulaciones">
+
+                    <button type="button"
+                            class="preparar-filtro active"
+                            data-filtro="todas"
+                            aria-pressed="true">
+                        Todas
+                    </button>
+
+                    <button type="button"
+                            class="preparar-filtro"
+                            data-filtro="preparando"
+                            aria-pressed="false">
+                        En preparación
+                    </button>
+
+                    <button type="button"
+                            class="preparar-filtro"
+                            data-filtro="enviada"
+                            aria-pressed="false">
+                        Enviadas
+                    </button>
+
+                    <button type="button"
+                            class="preparar-filtro"
+                            data-filtro="resultado"
+                            aria-pressed="false">
+                        Con resultado
+                    </button>
+                </div>
+
+                <!-- TARJETAS -->
+                <div id="prepGrid"
+                     class="preparar-grid"
+                     aria-live="polite"></div>
+
+                <!-- SIN POSTULACIONES -->
+                <div id="prepVacio"
+                     class="preparar-vacio" hidden>
+                    <div class="preparar-vacio-icono"
+                         aria-hidden="true">✦</div>
+
+                    <h3>
+                        Tu próxima oportunidad comienza aquí
+                    </h3>
+
+                    <p>
+                        Selecciona una beca arriba para
+                        organizar tu primera postulación.
+                    </p>
+
+                    <a href="explorar.html"
+                       class="preparar-boton">
+                        Explorar oportunidades →
+                    </a>
+                </div>
+
+                <!-- SIN RESULTADOS EN FILTRO -->
+                <div id="prepSinResultados"
+                     class="preparar-vacio" hidden>
+                    <div class="preparar-vacio-icono"
+                         aria-hidden="true">⌕</div>
+
+                    <h3>No hay postulaciones en esta sección</h3>
+
+                    <p>
+                        Selecciona otro estado para
+                        consultar tus oportunidades.
+                    </p>
+
+                    <button type="button"
+                            id="prepVerTodas"
+                            class="preparar-boton">
+                        Ver todas
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>

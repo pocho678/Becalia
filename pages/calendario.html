@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5979CB">
+
+    <title>Mi calendario | Becalia</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/calendario-pagina.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/calendario.js" defer></script>
+</head>
+
+<body>
+<div class="app-layout">
+
+    <!-- NAVEGACIÓN GENERAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <img src="../assets/images/gatito-sidebar.png"
+                 alt="" class="logo-img">
+            <span>Becalia</span>
+            <span class="logo-estrella" aria-hidden="true">✦</span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+
+            <a href="../index.html" class="nav-item">
+                <span aria-hidden="true">⌂</span>Inicio
+            </a>
+
+            <a href="explorar.html" class="nav-item">
+                <span aria-hidden="true">⌕</span>Explorar
+            </a>
+
+            <a href="comparar.html" class="nav-item">
+                <span aria-hidden="true">⇄</span>Comparar
+            </a>
+
+            <a href="guardadas.html" class="nav-item">
+                <span aria-hidden="true">♡</span>Guardadas
+            </a>
+
+            <a href="preparacion.html" class="nav-item">
+                <span aria-hidden="true">✓</span>Mi preparación
+            </a>
+
+            <a href="calendario.html"
+               class="nav-item active" aria-current="page">
+                <span aria-hidden="true">▣</span>Calendario
+            </a>
+
+            <a href="avisos.html" class="nav-item">
+                <span aria-hidden="true">♧</span>Avisos
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button" class="btn-configuracion"
+                    id="btnConfiguracion"
+                    aria-label="Mostrar opciones de configuración"
+                    aria-expanded="false"
+                    aria-controls="opcionesCuenta">
+                <span aria-hidden="true">⚙</span>
+                <span>Configuración</span>
+            </button>
+
+            <div id="opcionesCuenta" class="opciones-cuenta" hidden>
+                <p class="configuracion-titulo">Configuración</p>
+                <p class="configuracion-pendiente">
+                    Personaliza tu experiencia en Becalia.
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button" class="menu-toggle"
+                    id="menuToggle" aria-label="Abrir menú"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-cuenta">
+                <span class="estado-cuenta">Invitado</span>
+               
+        <a href="cuenta.html?modo=login"
+        class="btn-iniciar-sesion">
+            Iniciar sesión
+        </a>
+
+        <a href="cuenta.html?modo=registro"
+        class="btn-crear-cuenta">
+            Crear cuenta
+        </a>
+
+            </div>
+        </header>
+
+        <div class="cal-contenido">
+
+            <!-- BANNER -->
+            <section class="cal-hero">
+                <div class="cal-hero-texto">
+                    <span class="cal-kicker">✦ ORGANIZA TUS METAS</span>
+                    <h1>Mi calendario</h1>
+                    <p>
+                        Planifica tus postulaciones y mantén
+                        tus fechas importantes en un solo lugar.
+                    </p>
+                </div>
+                <div class="cal-hero-deco" aria-hidden="true">
+                    <span>✦</span>
+                    <span>▦</span>
+                    <span>✧</span>
+                </div>
+            </section>
+
+            <!-- RESUMEN -->
+            <section class="cal-estadisticas"
+                     aria-label="Resumen del calendario">
+
+                <article class="cal-estadistica">
+                    <span class="cal-estadistica-icono"
+                          aria-hidden="true">▣</span>
+                    <div>
+                        <strong id="calTotal">0</strong>
+                        <small>Mis recordatorios</small>
+                    </div>
+                </article>
+
+                <article class="cal-estadistica">
+                    <span class="cal-estadistica-icono"
+                          aria-hidden="true">◷</span>
+                    <div>
+                        <strong id="calProximos">0</strong>
+                        <small>Próximos</small>
+                    </div>
+                </article>
+
+                <article class="cal-estadistica">
+                    <span class="cal-estadistica-icono"
+                          aria-hidden="true">✓</span>
+                    <div>
+                        <strong id="calCompletados">0</strong>
+                        <small>Completados</small>
+                    </div>
+                </article>
+            </section>
+
+            <!-- CABECERA -->
+            <div class="cal-titulo-seccion">
+                <div>
+                    <span class="cal-etiqueta">MI PLANIFICACIÓN</span>
+                    <h2>Organiza tu mes</h2>
+                    <p>
+                        Selecciona un día para revisar o agregar actividades.
+                    </p>
+                </div>
+
+                <button type="button" class="cal-boton"
+                        id="calNuevaActividad">
+                    + Nueva actividad
+                </button>
+            </div>
+
+            <div class="cal-layout">
+
+                <!-- CALENDARIO -->
+                <section class="cal-tarjeta"
+                         aria-label="Calendario mensual">
+
+                    <div class="cal-controles">
+                        <div class="cal-cambiar-mes">
+                            <button type="button" id="calAnterior"
+                                    aria-label="Mes anterior">
+                                ‹
+                            </button>
+
+                            <h3 id="calMesTitulo" aria-live="polite"></h3>
+
+                            <button type="button" id="calSiguiente"
+                                    aria-label="Mes siguiente">
+                                ›
+                            </button>
+                        </div>
+
+                        <button type="button" id="calHoy"
+                                class="cal-hoy">
+                            Hoy
+                        </button>
+                    </div>
+
+                    <div class="cal-semana" aria-hidden="true">
+                        <span>Lun</span><span>Mar</span>
+                        <span>Mié</span><span>Jue</span>
+                        <span>Vie</span><span>Sáb</span>
+                        <span>Dom</span>
+                    </div>
+
+                    <div class="cal-dias" id="calDias"
+                         aria-label="Días del mes"></div>
+
+                    <div class="cal-leyenda">
+                        <span><i class="cal-punto personal"></i>
+                            Mis actividades</span>
+                        <span><i class="cal-punto cierre"></i>
+                            Cierre de beca</span>
+                        <span><i class="cal-punto completado"></i>
+                            Completada</span>
+                    </div>
+                </section>
+
+                <!-- PANEL LATERAL -->
+                <aside class="cal-panel">
+                    <section class="cal-dia-panel">
+                        <span class="cal-etiqueta">DÍA SELECCIONADO</span>
+                        <h3 id="calDiaTitulo"></h3>
+                        <p id="calDiaSubtitulo"></p>
+
+                        <div id="calEventosDia"
+                             class="cal-eventos-dia"
+                             aria-live="polite"></div>
+
+                        <button type="button"
+                                class="cal-boton cal-boton-ancho"
+                                id="calAgregarDia">
+                            + Agregar recordatorio
+                        </button>
+                    </section>
+
+                    <section class="cal-proximas-panel">
+                        <div class="cal-panel-cabecera">
+                            <span aria-hidden="true">✦</span>
+                            <h3>Próximas fechas</h3>
+                        </div>
+
+                        <div id="calListaProximas"
+                             class="cal-lista-proximas"></div>
+                    </section>
+                </aside>
+            </div>
+        </div>
+
+        <!-- VENTANA PARA AGREGAR O EDITAR -->
+        <dialog id="calDialogo" class="cal-dialogo"
+                aria-labelledby="calDialogoTitulo">
+
+            <form id="calFormulario" class="cal-formulario">
+                <div class="cal-dialogo-cabecera">
+                    <div>
+                        <span class="cal-etiqueta">MI ORGANIZACIÓN</span>
+                        <h2 id="calDialogoTitulo">Nueva actividad</h2>
+                    </div>
+
+                    <button type="button" id="calCerrar"
+                            class="cal-cerrar"
+                            aria-label="Cerrar ventana">
+                        ×
+                    </button>
+                </div>
+
+                <input type="hidden" id="calEditarId">
+
+                <label for="calNombre">Nombre de la actividad</label>
+                <input id="calNombre" type="text" required
+                       maxlength="90"
+                       placeholder="Ej. Preparar carta de motivación">
+
+                <div class="cal-form-fila">
+                    <div>
+                        <label for="calFecha">Fecha</label>
+                        <input id="calFecha" type="date" required>
+                    </div>
+
+                    <div>
+                        <label for="calTipo">Categoría</label>
+                        <select id="calTipo">
+                            <option value="documento">Documentos</option>
+                            <option value="postulacion">Postulación</option>
+                            <option value="entrevista">Entrevista</option>
+                            <option value="personal">Otro recordatorio</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="calBeca">Beca relacionada (opcional)</label>
+                <select id="calBeca">
+                    <option value="">Ninguna</option>
+                </select>
+
+                <label for="calNotas">Notas (opcional)</label>
+                <textarea id="calNotas" rows="3"
+                          maxlength="350"
+                          placeholder="Anota los detalles que necesites recordar"></textarea>
+
+                <div class="cal-dialogo-acciones">
+                    <button type="button" id="calCancelar"
+                            class="cal-boton-secundario">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="cal-boton">
+                        Guardar actividad
+                    </button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+</div>
+</body>
+</html>

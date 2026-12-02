@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Comparar oportunidades | Becalia</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/comparar.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/comparar.js" defer></script>
+</head>
+
+<body>
+<div class="app-layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <img src="../assets/images/gatito-sidebar.png"
+                 alt="" class="logo-img">
+            <span>Becalia</span>
+            <span class="logo-estrella"
+                  aria-hidden="true">✦</span>
+        </div>
+
+        <nav class="sidebar-nav"
+             aria-label="Navegación principal">
+
+            <a href="../index.html" class="nav-item">
+                <span aria-hidden="true">⌂</span>
+                Inicio
+            </a>
+
+            <a href="explorar.html" class="nav-item">
+                <span aria-hidden="true">⌕</span>
+                Explorar
+            </a>
+
+            <a href="comparar.html"
+               class="nav-item active"
+               aria-current="page">
+                <span aria-hidden="true">⇄</span>
+                Comparar
+            </a>
+
+            <a href="guardadas.html" class="nav-item">
+                <span aria-hidden="true">♡</span>
+                Guardadas
+            </a>
+
+            <a href="preparacion.html" class="nav-item">
+                <span aria-hidden="true">✓</span>
+                Mi preparación
+            </a>
+
+            <a href="calendario.html" class="nav-item">
+                <span aria-hidden="true">▣</span>
+                Calendario
+            </a>
+
+            <a href="avisos.html" class="nav-item">
+                <span aria-hidden="true">♧</span>
+                Avisos
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button"
+                    class="btn-configuracion"
+                    id="btnConfiguracion"
+                    aria-expanded="false"
+                    aria-controls="opcionesCuenta">
+                <span aria-hidden="true">⚙</span>
+                <span>Configuración</span>
+            </button>
+
+            <div class="opciones-cuenta"
+                 id="opcionesCuenta" hidden>
+                <p class="configuracion-titulo">
+                    Configuración
+                </p>
+                <p class="configuracion-pendiente">
+                    Próximamente podrás personalizar
+                    tu experiencia en Becalia.
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Abrir menú"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-cuenta">
+                <span class="estado-cuenta">Invitado</span>
+
+                
+        <a href="cuenta.html?modo=login"
+        class="btn-iniciar-sesion">
+            Iniciar sesión
+        </a>
+
+        <a href="cuenta.html?modo=registro"
+        class="btn-crear-cuenta">
+            Crear cuenta
+        </a>
+
+            </div>
+        </header>
+
+        <div class="comparar-contenido">
+
+            <!-- PRESENTACIÓN -->
+            <section class="comparar-hero">
+                <div class="comparar-hero-texto">
+                    <span class="comparar-kicker">
+                        ✦ ENCUENTRA TU MEJOR OPCIÓN
+                    </span>
+
+                    <h1>Compara tus oportunidades</h1>
+
+                    <p>
+                        Pon las becas lado a lado y descubre
+                        cuál se adapta mejor a tus objetivos.
+                    </p>
+                </div>
+
+                <div class="comparar-hero-deco"
+                     aria-hidden="true">
+                    <span>✦</span>
+                    <span>⇄</span>
+                    <span>✧</span>
+                </div>
+            </section>
+
+            <!-- CABECERA -->
+            <div class="comparar-encabezado">
+                <div>
+                    <span class="comparar-etiqueta">
+                        TU COMPARACIÓN
+                    </span>
+
+                    <h2>Elige hasta 3 becas</h2>
+
+                    <p>
+                        Cambia las oportunidades cuando quieras.
+                    </p>
+                </div>
+
+                <button type="button"
+                        id="compararLimpiar"
+                        class="comparar-limpiar">
+                    ↻ Reiniciar comparación
+                </button>
+            </div>
+
+            <!-- SELECTORES -->
+            <section class="comparar-selectores"
+                     aria-label="Seleccionar oportunidades">
+
+                <article class="comparar-selector">
+                    <label for="compararBeca1">
+                        <span class="comparar-selector-numero">01</span>
+                        Primera oportunidad
+                    </label>
+
+                    <select id="compararBeca1"
+                            class="comparar-select">
+                    </select>
+                </article>
+
+                <article class="comparar-selector">
+                    <label for="compararBeca2">
+                        <span class="comparar-selector-numero">02</span>
+                        Segunda oportunidad
+                    </label>
+
+                    <select id="compararBeca2"
+                            class="comparar-select">
+                    </select>
+                </article>
+
+                <article class="comparar-selector">
+                    <label for="compararBeca3">
+                        <span class="comparar-selector-numero">03</span>
+                        Tercera oportunidad
+                    </label>
+
+                    <select id="compararBeca3"
+                            class="comparar-select">
+                    </select>
+                </article>
+            </section>
+
+            <!-- INFORMACIÓN DE LA COMPARACIÓN -->
+            <div class="comparar-info">
+                <span aria-hidden="true">✦</span>
+
+                <p id="compararMensaje" aria-live="polite">
+                    Selecciona las becas que deseas comparar.
+                </p>
+
+                <span id="compararContador"
+                      class="comparar-contador">
+                    0 de 3
+                </span>
+            </div>
+
+            <!-- COMPARACIÓN DINÁMICA -->
+            <section class="comparar-seccion"
+                     aria-labelledby="compararTablaTitulo">
+
+                <div class="comparar-seccion-titulo">
+                    <div>
+                        <span class="comparar-etiqueta">
+                            COMPARACIÓN DETALLADA
+                        </span>
+
+                        <h2 id="compararTablaTitulo">
+                            Revisa las diferencias
+                        </h2>
+                    </div>
+                </div>
+
+                <p class="comparar-indicacion-movil">
+                    Desliza la comparación hacia los lados
+                    para consultar todas las oportunidades.
+                </p>
+
+                <div id="compararScroll"
+                     class="comparar-tabla-scroll"
+                     tabindex="0"
+                     role="region"
+                     aria-label="Tabla comparativa de becas">
+
+                    <div id="compararTabla"
+                         class="comparar-tabla">
+                    </div>
+                </div>
+
+                <div id="compararVacio"
+                     class="comparar-vacio" hidden>
+                    <span aria-hidden="true">⇄</span>
+                    <h3>Tu comparación está vacía</h3>
+                    <p>
+                        Selecciona una oportunidad en los
+                        campos superiores para comenzar.
+                    </p>
+                </div>
+            </section>
+
+            <!-- AYUDA -->
+            <div class="comparar-ayuda">
+                <span aria-hidden="true">✦</span>
+                <div>
+                    <strong>¿No sabes cuál elegir?</strong>
+                    <p>
+                        Revisa primero el nivel académico,
+                        los beneficios y los gastos.
+                        Después consulta los requisitos
+                        completos de la beca.
+                    </p>
+                </div>
+                <a href="explorar.html">
+                    Explorar becas →
+                </a>
+            </div>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mis guardadas | Becalia</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/guardadas.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/guardadas.js" defer></script>
+    <script src="../js/guardadas-pagina.js" defer></script>
+</head>
+
+<body>
+<div class="app-layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <img src="../assets/images/gatito-sidebar.png"
+                 alt="" class="logo-img">
+            <span>Becalia</span>
+            <span class="logo-estrella"
+                  aria-hidden="true">✦</span>
+        </div>
+
+        <nav class="sidebar-nav"
+             aria-label="Navegación principal">
+
+            <a href="../index.html" class="nav-item">
+                <span aria-hidden="true">⌂</span>Inicio
+            </a>
+
+            <a href="explorar.html" class="nav-item">
+                <span aria-hidden="true">⌕</span>Explorar
+            </a>
+
+            <a href="comparar.html" class="nav-item">
+                <span aria-hidden="true">⇄</span>Comparar
+            </a>
+
+            <a href="guardadas.html"
+               class="nav-item active"
+               aria-current="page">
+                <span aria-hidden="true">♡</span>Guardadas
+            </a>
+
+            <a href="preparacion.html" class="nav-item">
+                <span aria-hidden="true">✓</span>Mi preparación
+            </a>
+
+            <a href="calendario.html" class="nav-item">
+                <span aria-hidden="true">▣</span>Calendario
+            </a>
+
+            <a href="avisos.html" class="nav-item">
+                <span aria-hidden="true">♧</span>Avisos
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button"
+                    class="btn-configuracion"
+                    id="btnConfiguracion"
+                    aria-expanded="false"
+                    aria-controls="opcionesCuenta">
+                <span aria-hidden="true">⚙</span>
+                <span>Configuración</span>
+            </button>
+
+            <div id="opcionesCuenta"
+                 class="opciones-cuenta" hidden>
+                <p class="configuracion-titulo">
+                    Configuración
+                </p>
+                <p class="configuracion-pendiente">
+                    Próximamente podrás personalizar
+                    tu experiencia en Becalia.
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Abrir menú"
+                    aria-controls="sidebar"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-cuenta">
+                <span class="estado-cuenta">Invitado</span>
+
+                
+            <a href="cuenta.html?modo=login"
+            class="btn-iniciar-sesion">
+                Iniciar sesión
+            </a>
+
+            <a href="cuenta.html?modo=registro"
+            class="btn-crear-cuenta">
+                Crear cuenta
+            </a>
+
+            </div>
+        </header>
+
+        <div class="guardadas-contenido">
+
+            <!-- BANNER PRINCIPAL -->
+            <section class="guardadas-hero">
+                <div class="guardadas-hero-texto">
+                    <span class="guardadas-kicker">
+                        ✦ TUS OPORTUNIDADES FAVORITAS
+                    </span>
+
+                    <h1>Mis becas guardadas</h1>
+
+                    <p>
+                        Reúne las oportunidades que te
+                        interesan y encuéntralas fácilmente.
+                    </p>
+                </div>
+
+                <div class="guardadas-hero-dibujo"
+                     aria-hidden="true">
+                    <span>♡</span>
+                    <span>✦</span>
+                    <span>✧</span>
+                </div>
+            </section>
+
+            <!-- ENCABEZADO -->
+            <div class="guardadas-encabezado">
+                <div>
+                    <span class="guardadas-etiqueta">
+                        TU COLECCIÓN
+                    </span>
+
+                    <h2>Oportunidades que te interesan</h2>
+
+                    <p id="guardadasSubtitulo"
+                       aria-live="polite">
+                        Aquí aparecerán tus becas favoritas.
+                    </p>
+                </div>
+
+                <a href="explorar.html"
+                   class="guardadas-explorar">
+                    + Explorar becas
+                </a>
+            </div>
+
+            <!-- HERRAMIENTAS -->
+            <div class="guardadas-herramientas">
+
+                <div class="guardadas-buscador">
+                    <label for="buscarGuardadas"
+                           class="sr-only">
+                        Buscar entre mis becas guardadas
+                    </label>
+
+                    <span aria-hidden="true">⌕</span>
+
+                    <input type="search"
+                           id="buscarGuardadas"
+                           placeholder="Buscar entre mis guardadas..."
+                           autocomplete="off">
+                </div>
+
+                <label class="guardadas-ordenar"
+                       for="ordenarGuardadas">
+                    <span>Ordenar</span>
+
+                    <select id="ordenarGuardadas">
+                        <option value="recientes">
+                            Más recientes
+                        </option>
+                        <option value="nombre">
+                            Nombre A–Z
+                        </option>
+                        <option value="fecha">
+                            Fecha de cierre
+                        </option>
+                    </select>
+                </label>
+            </div>
+
+            <!-- CONTADOR -->
+            <div class="guardadas-resumen">
+                <div class="guardadas-resumen-icono"
+                     aria-hidden="true">♡</div>
+
+                <div>
+                    <strong id="guardadasTotal">
+                        0 oportunidades guardadas
+                    </strong>
+
+                    <p>
+                        Tus becas favoritas, en un solo lugar.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TARJETAS DINÁMICAS -->
+            <section aria-label="Listado de becas guardadas">
+
+                <div id="guardadasGrid"
+                     class="guardadas-grid"></div>
+
+                <!-- CUANDO NO HAY GUARDADAS -->
+                <div id="guardadasVacio"
+                     class="guardadas-vacio" hidden>
+
+                    <div class="guardadas-vacio-ilustracion"
+                         aria-hidden="true">
+                        ♡
+                        <span>✦</span>
+                    </div>
+
+                    <h2>Aún no tienes becas guardadas</h2>
+
+                    <p>
+                        Explora las oportunidades disponibles
+                        y guarda las que más te interesen.
+                    </p>
+
+                    <a href="explorar.html"
+                       class="guardadas-boton">
+                        Descubrir oportunidades →
+                    </a>
+                </div>
+
+                <!-- SIN RESULTADOS DE BÚSQUEDA -->
+                <div id="guardadasSinResultados"
+                     class="guardadas-vacio" hidden>
+
+                    <div class="guardadas-vacio-ilustracion"
+                         aria-hidden="true">⌕</div>
+
+                    <h2>No encontramos coincidencias</h2>
+
+                    <p>
+                        Prueba con otro nombre,
+                        país o institución.
+                    </p>
+
+                    <button type="button"
+                            id="guardadasLimpiarBusqueda"
+                            class="guardadas-boton">
+                        Limpiar búsqueda
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANEL DE COMPARACIÓN -->
+            <section class="guardadas-comparacion"
+                     id="guardadasComparacion"
+                     aria-label="Comparar oportunidades">
+
+                <div class="guardadas-comparacion-texto">
+                    <span class="guardadas-comparacion-icono"
+                          aria-hidden="true">⇄</span>
+
+                    <div>
+                        <h2>¿Cuál beca te conviene más?</h2>
+                        <p>
+                            Selecciona entre 2 y 3 de tus
+                            guardadas para compararlas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="guardadas-comparacion-acciones">
+                    <span id="guardadasSeleccionadas"
+                          aria-live="polite">
+                        0 de 3 seleccionadas
+                    </span>
+
+                    <button type="button"
+                            id="guardadasCompararBoton"
+                            class="guardadas-boton"
+                            disabled>
+                        Comparar seleccionadas →
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+</body>
+</html>
