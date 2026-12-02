@@ -18,6 +18,7 @@ content="Becalia: descubre, compara y organiza oportunidades de becas nacionales
 <!-- ESTILOS -->
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/imagenes-responsive.css">
 
 <!-- DATOS Y FUNCIONALIDADES -->
 <script src="js/data.js" defer></script>
@@ -201,24 +202,8 @@ aria-expanded="false">
 
 <!-- INICIO DE SESIÓN Y REGISTRO -->
 <div class="topbar-cuenta">
-
-<span class="estado-cuenta">
-    Invitado
-</span>
-
-
-<a href="pages/cuenta.html?modo=login"
-   class="btn-iniciar-sesion">
-    Iniciar sesión
-</a>
-
-<a href="pages/cuenta.html?modo=registro"
-   class="btn-crear-cuenta">
-    Crear cuenta
-</a>
-
-
-</div>
+                <span class="estado-cuenta" id="nombreUsuario" data-usuario-nombre>Estudiante Becalia</span>
+            </div>
 
 </header>
 
@@ -279,6 +264,8 @@ DISTRIBUCIÓN DEL DASHBOARD
 
 </div>
 
+
+    <img class="becalia-ilustracion" src="assets/images/hero-gatito.png" width="1916" height="821" alt="" decoding="async">
 </section>
 
 <!-- =================================
@@ -287,9 +274,16 @@ DISTRIBUCIÓN DEL DASHBOARD
 
 <section class="panel proximas-fechas">
 
-<h2>
-    ▣ Próximas fechas
+
+<h2 class="titulo-con-icono">
+    <img
+        src="assets/images/campana.png"
+        class="titulo-icon-img"
+        alt=""
+    >
+    Próximas fechas
 </h2>
+
 
 <!-- ESTADO VACÍO -->
 <div
@@ -333,120 +327,90 @@ DISTRIBUCIÓN DEL DASHBOARD
 
 </section>
 
+
 <!-- =================================
     3. TARJETAS DE RESUMEN
 ================================== -->
 
-<section
-class="resumen"
-aria-label="Resumen personal de Becalia">
+<section class="resumen"
+         aria-label="Resumen personal de Becalia">
 
-<!-- GUARDADAS -->
-<a
-    href="pages/guardadas.html"
-    class="resumen-card">
+    <!-- GUARDADAS -->
+    <a href="pages/guardadas.html"
+       class="resumen-card">
 
-    <span
-        class="resumen-icon"
-        aria-hidden="true">
+        <img
+            src="assets/images/estrella.png"
+            class="resumen-icon-img"
+            alt=""
+            aria-hidden="true"
+        >
 
-        ▤
+        <div>
+            <h3>Oportunidades guardadas</h3>
 
-    </span>
+            <p>
+                <strong id="totalGuardadas">0</strong>
+                guardadas
+            </p>
+        </div>
 
-    <div>
+        <span class="flecha" aria-hidden="true">
+            ➜
+        </span>
 
-        <h3>
-            Oportunidades guardadas
-        </h3>
+    </a>
 
-        <p>
-            <strong id="totalGuardadas">0</strong>
-            guardadas
-        </p>
+    <!-- POSTULACIONES -->
+    <a href="pages/preparacion.html"
+       class="resumen-card">
 
-    </div>
+        <img
+            src="assets/images/lapiz.png"
+            class="resumen-icon-img"
+            alt=""
+            aria-hidden="true"
+        >
 
-    <span
-        class="flecha"
-        aria-hidden="true">
+        <div>
+            <h3>Postulaciones</h3>
 
-        ➜
+            <p>
+                <strong id="totalPostulaciones">0</strong>
+                en preparación
+            </p>
+        </div>
 
-    </span>
+        <span class="flecha" aria-hidden="true">
+            ➜
+        </span>
 
-</a>
+    </a>
 
-<!-- POSTULACIONES -->
-<a
-    href="pages/preparacion.html"
-    class="resumen-card">
+    <!-- PRÓXIMA FECHA -->
+    <a href="pages/calendario.html"
+       class="resumen-card">
 
-    <span
-        class="resumen-icon"
-        aria-hidden="true">
+        <img
+            src="assets/images/tiempo.png"
+            class="resumen-icon-img"
+            alt=""
+            aria-hidden="true"
+        >
 
-        ▧
+        <div>
+            <h3>Próxima fecha</h3>
 
-    </span>
+            <p id="proximaFecha">
+                Sin fechas registradas
+            </p>
+        </div>
 
-    <div>
+        <span class="flecha" aria-hidden="true">
+            ➜
+        </span>
 
-        <h3>
-            Postulaciones
-        </h3>
-
-        <p>
-            <strong id="totalPostulaciones">0</strong>
-            en preparación
-        </p>
-
-    </div>
-
-    <span
-        class="flecha"
-        aria-hidden="true">
-
-        ➜
-
-    </span>
-
-</a>
-
-<!-- PRÓXIMA FECHA -->
-<a
-    href="pages/calendario.html"
-    class="resumen-card">
-
-    <span
-        class="resumen-icon"
-        aria-hidden="true">
-
-        ▣
-
-    </span>
-
-    <div>
-
-        <h3>
-            Próxima fecha
-        </h3>
-
-        <p id="proximaFecha">
-            Sin fechas registradas
-        </p>
-
-    </div>
-
-    <span
-        class="flecha"
-        aria-hidden="true">
-
-        ➜
-
-    </span>
-
-</a>
+    </a>
 
 </section>
 
@@ -567,6 +531,10 @@ aria-label="Resumen personal de Becalia">
 
 </a>
 
+
+    <div class="becalia-arte arte-inferior" aria-hidden="true">
+        <img class="becalia-ilustracion" src="assets/images/banner-inferior.png" width="2170" height="725" alt="" decoding="async">
+    </div>
 </section>
 
 </div>

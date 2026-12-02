@@ -31,17 +31,40 @@
 
 /* BANNER */
 
-.avisos-hero {
+.avisos-hero,
+.av-hero {
     position: relative;
     isolation: isolate;
+    overflow: hidden;
+
     display: flex;
     align-items: center;
-    overflow: hidden;
-    min-height: 180px;
-    padding: 29px 35px;
+
+    min-height: 185px;
+    padding: 30px 35px;
     border-radius: 25px;
-    background: linear-gradient(110deg, #5979CB, #7998DD);
-    color: #fff;
+
+    background-image:
+        url("../assets/images/banner-avisos.png"),
+        linear-gradient(
+            90deg,
+            #4968B5 0%,
+            #5979CB 50%,
+            #96AFE9 100%
+        );
+
+    background-size: auto 80%, cover;
+    background-position: right center, center;
+    background-repeat: no-repeat;
+
+    color: #FFFFFF;
+}
+
+.avisos-hero-deco,
+.av-hero-deco,
+.avisos-hero-dibujo,
+.av-hero-dibujo {
+    display: none;
 }
 
 .avisos-hero-texto {
@@ -196,13 +219,14 @@
 }
 
 .avisos-boton {
-    border: 1px solid #5979CB;
-    background: #5979CB;
+    border: 1px solid var(--coral);
+    background: var(--coral);
     color: white !important;
 }
 
 .avisos-boton:hover {
-    background: #405EAE;
+    background: #D52C59;
+    border-color: #D52C59;
 }
 
 .avisos-boton-secundario {

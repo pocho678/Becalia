@@ -1,0 +1,491 @@
+/* BECALIA | Imágenes adaptativas y distribución de portadas.
+   Los recursos originales se conservan; sus cajas siguen la proporción intrínseca. */
+.becalia-ilustracion {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    min-width: 0;
+    object-fit: contain;
+    flex-shrink: 0;
+    align-self: center;
+    pointer-events: none;
+}
+/* Portadas: texto e ilustración en columnas independientes, sin superposición. */
+.hero, .explorar-hero, .comparar-hero, .guardadas-hero,
+.preparar-hero, .cal-hero, .avisos-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    height: auto;
+    min-height: 185px;
+    padding: 24px 30px;
+    background: linear-gradient(90deg, #4968B5, #5979CB 55%, #96AFE9) center / cover no-repeat;
+}
+.hero { min-height: 235px; }
+.hero::before { content: none; }
+.hero-content, .explorar-hero-contenido, .comparar-hero-texto,
+.guardadas-hero-texto, .preparar-hero-texto, .cal-hero-texto, .avisos-hero-texto {
+    width: 100%; max-width: none; min-width: 0; height: auto; padding: 0;
+}
+.hero-content { gap: 14px; }
+.hero h1 { margin-top: 0; }
+.hero-search { margin-top: 0; }
+.hero > .becalia-ilustracion { max-width: 680px; justify-self: end; }
+.explorar-hero > .becalia-ilustracion,
+.comparar-hero > .becalia-ilustracion,
+.banner-inferior > .becalia-ilustracion { border-radius: 12px; }
+/* Distribución del banner inferior. */
+.banner-inferior {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, .9fr);
+    gap: 16px; align-items: center;
+    min-height: 115px; height: auto; padding: 20px 24px;
+    background-image: none; background-color: #5979CB;
+}
+.banner-inferior > div { min-width: 0; }
+.banner-inferior .btn-explorar { justify-self: start; white-space: normal; }
+/* Base de las fotografías de becas; los encuadres finales están abajo. */
+.beca-imagen, .explorar-tarjeta-imagen, .guardadas-tarjeta-imagen {
+    height: auto; aspect-ratio: 2 / 1;
+    min-width: 0; background-color: #DCE6F7;
+}
+.beca-imagen img, .explorar-tarjeta-imagen img, .guardadas-tarjeta-imagen img {
+    display: block; width: 100%; height: 100%; object-fit: contain; object-position: center;
+}
+.preparar-imagen-vacia {
+    flex: 0 0 auto; width: 148px; height: auto; aspect-ratio: 2 / 1;
+    max-width: 100%; background-size: contain;
+}
+.preparar-imagen-vacia img { width: 100%; height: 100%; object-fit: contain; }
+.preparar-tarjeta-cabecera > * { min-width: 0; }
+/* Detalle: la fecha y el título conservan contraste sobre el azul.
+   La foto tiene su propio espacio en vez de quedar detrás de los textos. */
+.detalle-portada.con-foto#bannerBeca {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    align-items: center; gap: 16px 24px; height: auto;
+    background-image: linear-gradient(90deg, #4968B5, #5979CB 60%, #7595DB);
+}
+.detalle-portada.con-foto#bannerBeca::after { content: none; }
+.detalle-portada-info { min-width: 0; max-width: 100%; grid-column: 1; grid-row: 1; }
+.detalle-portada-lado { min-width: 0; grid-column: 1; grid-row: 2; align-items: flex-start; gap: 12px; }
+.detalle-cierre { text-align: left; }
+.detalle-foto-portada {
+    display: block; width: 100%; height: auto; max-width: 100%;
+    max-height: 250px; object-fit: contain; object-position: center;
+    grid-column: 2; grid-row: 1 / span 2; border-radius: 16px;
+}
+.detalle-gatito-imagen { width: min(100%, 200px); height: auto; aspect-ratio: 1; background: transparent; border: 0; }
+.detalle-gatito-imagen img { width: 100%; height: 100%; object-fit: contain; }
+/* Cuenta: la ilustración deja de ser una capa absoluta de 120% de ancho. */
+.cuenta-presentacion { gap: 24px; min-width: 0; }
+.cuenta-presentacion::after { content: none; }
+.cuenta-presentacion-contenido { padding-bottom: 0; }
+.cuenta-presentacion .becalia-ilustracion { max-width: 620px; align-self: center; }
+.cuenta-logo { position: static; align-self: flex-start; }
+.cuenta-formulario-panel, .cuenta-formulario-caja { min-width: 0; }
+.cuenta-demo p { overflow-wrap: anywhere; }
+/* A partir de tablet, cada portada fluye de arriba abajo. */
+@media (max-width: 1050px) {
+    .hero, .explorar-hero, .comparar-hero, .guardadas-hero,
+    .preparar-hero, .cal-hero, .avisos-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 22px 24px; gap: 14px; min-height: 0;
+    }
+    .hero > .becalia-ilustracion, .becalia-ilustracion {
+        max-width: 690px; justify-self: center; margin-inline: auto;
+    }
+    .banner-inferior { grid-template-columns: minmax(0, 1fr) auto; }
+    .banner-inferior > .becalia-ilustracion { grid-column: 1 / -1; }
+    .detalle-portada.con-foto#bannerBeca { grid-template-columns: minmax(0, 1fr); padding: 22px 24px; }
+    .detalle-portada-info, .detalle-portada-lado, .detalle-foto-portada { grid-column: 1; grid-row: auto; }
+    .detalle-foto-portada { max-height: none; max-width: 690px; justify-self: center; }
+    .detalle-portada-lado { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .cuenta-presentacion { padding: 30px; }
+}
+@media (max-width: 768px) {
+    .hero, .explorar-hero, .comparar-hero, .guardadas-hero,
+    .preparar-hero, .cal-hero, .avisos-hero, .banner-inferior { padding: 18px; }
+    .banner-inferior { grid-template-columns: minmax(0, 1fr); }
+    .banner-inferior .btn-explorar { min-height: 44px; display: inline-flex; align-items: center; }
+    .beca-imagen, .explorar-tarjeta-imagen, .guardadas-tarjeta-imagen { aspect-ratio: auto; }
+    .beca-imagen img, .explorar-tarjeta-imagen img, .guardadas-tarjeta-imagen img { height: auto; }
+    .beca-imagen.sin-imagen, .explorar-tarjeta-imagen.sin-imagen, .guardadas-tarjeta-imagen.sin-imagen { min-height: 110px; }
+    .preparar-tarjeta-cabecera { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+    .preparar-imagen-vacia { width: 100%; height: auto; aspect-ratio: auto; }
+    .preparar-imagen-vacia img { height: auto; }
+    .preparar-imagen-vacia.sin-imagen { min-height: 110px; }
+    .cuenta-presentacion { min-height: 0; padding: 22px; gap: 16px; }
+    .cuenta-logo img { flex-shrink: 0; }
+    .cuenta-presentacion .becalia-ilustracion { width: 100%; }
+    .hero-search input, .explorar-buscador input { font-size: 16px; }
+    .guardar-btn, .detalle-tab, .cal-dia, .aviso-accion { touch-action: manipulation; }
+}
+@media (max-width: 380px) {
+    .hero, .explorar-hero, .comparar-hero, .guardadas-hero,
+    .preparar-hero, .cal-hero, .avisos-hero, .banner-inferior,
+    .detalle-portada.con-foto#bannerBeca { padding: 14px; }
+    .cuenta-formulario-panel { padding-inline: 12px; }
+    .cuenta-formulario-caja { padding: 20px; }
+}
+
+/* ================================================================
+   COMPOSICIÓN VISUAL: encuadres por recurso, sin alterar los PNG.
+   El marco recorta únicamente el lienzo periférico de la ilustración.
+   Cada coordenada corresponde a los píxeles del archivo original.
+================================================================ */
+.becalia-arte { position: relative; width: 100%; min-width: 0; align-self: center; overflow: hidden; }
+.becalia-arte > .becalia-ilustracion {
+    position: absolute; display: block; max-width: none; height: auto;
+    margin: 0; border-radius: 0; width: var(--arte-ancho);
+    left: var(--arte-x); top: var(--arte-y); pointer-events: none;
+}
+.arte-comparar { aspect-ratio: 1200 / 380; --arte-ancho: 181.25000%; --arte-x: -78.33333%; --arte-y: -46.84211%; }
+.arte-explorar { aspect-ratio: 1180 / 400; --arte-ancho: 184.06780%; --arte-x: -80.93220%; --arte-y: -40.50000%; }
+.arte-inferior { aspect-ratio: 1430 / 380; --arte-ancho: 151.74825%; --arte-x: -48.95105%; --arte-y: -46.84211%; }
+.arte-guardadas { aspect-ratio: 1392 / 712; --arte-ancho: 156.03448%; --arte-x: -56.03448%; --arte-y: -1.68539%; }
+.arte-calendario { aspect-ratio: 1322 / 712; --arte-ancho: 164.29652%; --arte-x: -64.29652%; --arte-y: -1.68539%; }
+.arte-preparacion { aspect-ratio: 1542 / 712; --arte-ancho: 140.85603%; --arte-x: -40.85603%; --arte-y: -1.68539%; }
+.arte-avisos { aspect-ratio: 1692 / 712; --arte-ancho: 128.36879%; --arte-x: -28.36879%; --arte-y: -1.68539%; }
+
+/* Los tres PNG opacos son fragmentos de una portada azul, no tarjetas. */
+.arte-comparar, .arte-explorar, .arte-inferior {
+    align-self: end; border-radius: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%);
+    mask-image: linear-gradient(90deg, transparent, #000 18%);
+}
+.explorar-hero { background: linear-gradient(100deg,#4968B5,#5979CB 60%,#7A9BDE); }
+.explorar-hero h1, .explorar-hero .explorar-ruta,
+.explorar-hero .explorar-ruta a, .explorar-hero .explorar-descripcion { color:#fff; }
+.comparar-hero .comparar-hero-deco { display: none; }
+/* Portadas con personaje: el encuadre se apoya en el borde inferior. */
+.guardadas-hero, .cal-hero, .preparar-hero, .avisos-hero,
+.comparar-hero, .explorar-hero {
+    grid-template-columns: minmax(0,1.12fr) minmax(0,1fr);
+    gap: 8px; padding: 0; align-items: center; min-height: 180px;
+}
+.guardadas-hero-texto, .cal-hero-texto, .preparar-hero-texto,
+.avisos-hero-texto, .comparar-hero-texto, .explorar-hero-contenido { padding: 24px 0 24px 30px; }
+.guardadas-hero .becalia-arte, .cal-hero .becalia-arte { max-width: 465px; justify-self: end; align-self: end; }
+.preparar-hero .becalia-arte { max-width: 490px; justify-self: end; align-self: end; }
+.avisos-hero .becalia-arte { max-width: 530px; justify-self: end; align-self: end; }
+.comparar-hero .becalia-arte, .explorar-hero .becalia-arte { align-self: center; max-width: 650px; justify-self: end; }
+/* Inicio: la ilustración panorámica tiene su propia franja amplia.
+   La columna del calendario no le roba ancho al dibujo. */
+.hero { grid-template-columns: minmax(0,1fr); padding: 24px 24px 0; gap: 4px; min-height: 0; }
+.hero-content { padding: 0; }
+.hero > .becalia-ilustracion { width: 100%; max-width: 780px; align-self: end; justify-self: center; margin: 0; }
+.hero h1 { font-size: clamp(24px,2.4vw,36px); }
+.banner-inferior { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0,1fr) auto; gap: 14px; padding: 24px 28px; }
+.banner-inferior > div:not(.becalia-arte), .banner-inferior > a { position: relative; z-index: 1; }
+.banner-inferior .arte-inferior { position: absolute; right: 0; bottom: 0; width: 62%; z-index: 0; opacity: .8; }
+.banner-inferior::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg,#5979CB 27%,transparent 75%); }
+/* Las tarjetas usan una franja editorial homogénea. El archivo completo
+   se conserva para la ficha de detalle y la preparación. Cada destino
+   tiene un punto focal que evita perder su motivo principal. */
+.beca-imagen, .explorar-tarjeta-imagen, .guardadas-tarjeta-imagen {
+    aspect-ratio: 2 / 1; height: auto; background: #DCE6F7;
+}
+.beca-imagen img, .explorar-tarjeta-imagen img, .guardadas-tarjeta-imagen img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+}
+.beca-imagen img[src$="beca-mext.jpg"], .explorar-tarjeta-imagen img[src$="beca-mext.jpg"], .guardadas-tarjeta-imagen img[src$="beca-mext.jpg"] { object-position: 50% 36%; }
+.beca-imagen img[src$="beca-erasmus.png"], .explorar-tarjeta-imagen img[src$="beca-erasmus.png"], .guardadas-tarjeta-imagen img[src$="beca-erasmus.png"] { object-position: 50% 40%; }
+.beca-imagen img[src$="beca-alianza.png"], .explorar-tarjeta-imagen img[src$="beca-alianza.png"], .guardadas-tarjeta-imagen img[src$="beca-alianza.png"] { object-position: 50% 61%; }
+.explorar-tarjeta-imagen img[src$="beca-canada.png"], .guardadas-tarjeta-imagen img[src$="beca-canada.png"] { object-position: 15% 50%; }
+.explorar-tarjeta-imagen img[src$="Beca-talento.png"], .guardadas-tarjeta-imagen img[src$="Beca-talento.png"] { object-position: 23% 50%; }
+.explorar-tarjeta-imagen img[src$="Beca-Horizonte.png"], .guardadas-tarjeta-imagen img[src$="Beca-Horizonte.png"] { object-position: 36% 50%; }
+.explorar-tarjeta-imagen img[src$="Beca-Fundacion.png"], .guardadas-tarjeta-imagen img[src$="Beca-Fundacion.png"],
+.explorar-tarjeta-imagen img[src$="Beca-Salud.png"], .guardadas-tarjeta-imagen img[src$="Beca-Salud.png"],
+.explorar-tarjeta-imagen img[src$="Beca-creatividad.png"], .guardadas-tarjeta-imagen img[src$="Beca-creatividad.png"] { object-position: 50% 50%; }
+.beca-card, .explorar-tarjeta, .guardadas-tarjeta { align-self: stretch; display: flex; flex-direction: column; }
+.beca-info, .explorar-tarjeta-info { display: flex; flex-direction: column; flex: 1; }
+.beca-acciones, .explorar-tarjeta-acciones { margin-top: auto; }
+.preparar-imagen-vacia { width: clamp(180px,38%,260px); height: auto; aspect-ratio: auto; background: transparent; }
+.preparar-imagen-vacia img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 12px; }
+.detalle-portada.con-foto#bannerBeca { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); padding: 20px 0 20px 28px; gap: 12px 20px; }
+.detalle-foto-portada { max-height: none; max-width: none; width: 100%; height: auto; border-radius: 16px 0 0 16px; align-self: center; -webkit-mask-image: linear-gradient(90deg,transparent,#000 8%); mask-image: linear-gradient(90deg,transparent,#000 8%); }
+.detalle-portada-lado { padding-right: 12px; }
+.detalle-gatito-imagen { width: min(100%,230px); aspect-ratio: 3 / 2; }
+.detalle-gatito-imagen img { width: 100%; height: 100%; object-fit: contain; }
+.cuenta-presentacion { justify-content: center; padding: clamp(28px,4vw,60px); }
+.cuenta-presentacion .becalia-ilustracion { width: 100%; max-width: 850px; }
+.cuenta-presentacion-contenido { max-width: none; }
+@media (min-width: 1150px) {
+    .hero { grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); padding: 22px 0 22px 24px; align-items: center; gap: 10px; min-height: 235px; }
+    .hero > .becalia-ilustracion { align-self: center; }
+}
+@media (max-width: 1050px) and (min-width: 769px) {
+    .guardadas-hero-texto, .cal-hero-texto, .preparar-hero-texto, .avisos-hero-texto,
+    .comparar-hero-texto, .explorar-hero-contenido { padding: 22px 0 22px 24px; }
+    .guardadas-hero, .cal-hero, .preparar-hero, .avisos-hero, .comparar-hero, .explorar-hero { min-height: 160px; }
+    .detalle-portada.con-foto#bannerBeca { padding-left: 24px; }
+    .detalle-portada-info { grid-row: 1; grid-column: 1; }
+    .detalle-portada-lado { grid-row: 2; grid-column: 1; }
+    .detalle-foto-portada { grid-row: 1 / span 2; grid-column: 2; }
+}
+@media (max-width: 768px) {
+    .hero { padding: 18px 16px 0; gap: 12px; }
+    .hero > .becalia-ilustracion { max-width: 620px; }
+    .guardadas-hero, .cal-hero, .preparar-hero, .avisos-hero, .comparar-hero, .explorar-hero { grid-template-columns: minmax(0,1fr); gap: 0; min-height: 0; }
+    .guardadas-hero-texto, .cal-hero-texto, .preparar-hero-texto, .avisos-hero-texto,
+    .comparar-hero-texto, .explorar-hero-contenido { padding: 20px 18px 8px; }
+    .guardadas-hero .becalia-arte, .cal-hero .becalia-arte,
+    .preparar-hero .becalia-arte, .avisos-hero .becalia-arte { justify-self: center; }
+    .comparar-hero .becalia-arte, .explorar-hero .becalia-arte { max-width: 100%; -webkit-mask-image: linear-gradient(180deg,transparent,#000 10%); mask-image: linear-gradient(180deg,transparent,#000 10%); }
+    .banner-inferior { grid-template-columns: minmax(0,1fr); padding: 20px 18px; }
+    .banner-inferior .arte-inferior { width: 100%; opacity: .6; }
+    .banner-inferior::before { background: linear-gradient(180deg,#5979CB 10%,transparent 100%); }
+    .preparar-imagen-vacia { width: 100%; }
+    .detalle-portada.con-foto#bannerBeca { grid-template-columns: minmax(0,1fr); padding: 20px 0 0; gap: 14px; }
+    .detalle-portada-info, .detalle-portada-lado { padding-inline: 18px; }
+    .detalle-foto-portada { border-radius: 0; -webkit-mask-image: none; mask-image: none; }
+    .cuenta-presentacion { padding: 24px 20px 12px; }
+}
+@media (max-width: 380px) {
+    .hero { padding-inline: 14px; }
+    .guardadas-hero-texto, .cal-hero-texto, .preparar-hero-texto,
+    .avisos-hero-texto, .comparar-hero-texto, .explorar-hero-contenido { padding-inline: 14px; }
+    .detalle-portada-info, .detalle-portada-lado { padding-inline: 14px; }
+}
+
+/* Las portadas transparentes necesitan un fondo de tamaño completo: las
+   propiedades de las antiguas capas podían dejar franjas sin pintar. */
+.guardadas-hero, .cal-hero, .preparar-hero, .avisos-hero {
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    border-radius: 25px;
+}
+/* Disimula únicamente el borde de la cinta que entra en el encuadre. */
+.arte-avisos, .arte-preparacion {
+    -webkit-mask-image: linear-gradient(90deg,transparent,#000 7%);
+    mask-image: linear-gradient(90deg,transparent,#000 7%);
+}
+/* Una única tarjeta de preparación no debe dejar media fila vacía. */
+.preparar-grid > .preparar-tarjeta:only-child { grid-column: 1 / -1; }
+@media (max-width: 768px) {
+    .beca-imagen, .explorar-tarjeta-imagen, .guardadas-tarjeta-imagen { aspect-ratio: 2 / 1; }
+    .preparar-imagen-vacia { width: 100%; max-width: 100%; }
+}
+
+/* Portada de cada beca: fotografía a sangre, sin marco ni franjas.
+   La altura depende del contenido y del viewport, no del archivo. */
+.detalle-portada.con-foto#bannerBeca {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    min-height: clamp(290px, 28vw, 390px);
+    height: auto;
+    padding: clamp(24px, 3vw, 44px);
+    background: #4968B5;
+    overflow: hidden;
+}
+.detalle-portada.con-foto#bannerBeca::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(43,65,133,.98) 0%, rgba(55,80,151,.94) 28%, rgba(55,80,151,.72) 43%, rgba(55,80,151,.12) 70%, transparent 100%);
+}
+.detalle-portada.con-foto#bannerBeca .detalle-foto-portada {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+    margin: 0;
+}
+.detalle-portada.con-foto#bannerBeca .detalle-portada-info,
+.detalle-portada.con-foto#bannerBeca .detalle-portada-lado {
+    width: 52%;
+    max-width: 680px;
+    min-width: 0;
+    padding: 0;
+    z-index: 2;
+    align-self: flex-start;
+}
+.detalle-portada.con-foto#bannerBeca .detalle-portada-lado {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px 26px;
+    flex-wrap: wrap;
+}
+.detalle-portada.con-foto#bannerBeca h1 { font-size: clamp(28px, 3.4vw, 48px); overflow-wrap: anywhere; }
+.detalle-portada.con-foto#bannerBeca .detalle-foto-portada[src$="beca-mext.jpg"] { object-position: 65% 42%; }
+.detalle-portada.con-foto#bannerBeca .detalle-foto-portada[src$="beca-erasmus.png"] { object-position: 65% 48%; }
+.detalle-portada.con-foto#bannerBeca .detalle-foto-portada[src$="beca-alianza.png"] { object-position: 65% 57%; }
+.detalle-portada.con-foto#bannerBeca .detalle-foto-portada[src$="Beca-talento.png"] { object-position: 50% 45%; }
+/* Las imágenes no participan en el cálculo intrínseco de la altura de
+   cada tarjeta. Así una imagen 3:2 y una 3:1 tienen el mismo marco. */
+.beca-card > .beca-imagen,
+.explorar-tarjeta > .explorar-tarjeta-imagen,
+.guardadas-tarjeta > .guardadas-tarjeta-imagen {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    flex: 0 0 auto;
+}
+.beca-imagen img, .explorar-tarjeta-imagen img, .guardadas-tarjeta-imagen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    border-radius: 0;
+}
+/* Tablet y celular: la foto es una franja a ancho completo; no hay
+   degradado sobre la imagen ni caja interna. */
+@media (max-width: 1024px) {
+    .detalle-portada.con-foto#bannerBeca {
+        padding: 0;
+        gap: 0;
+        min-height: 0;
+        background: linear-gradient(110deg,#4968B5,#5979CB);
+    }
+    .detalle-portada.con-foto#bannerBeca::after { content: none; }
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-info,
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-lado {
+        width: 100%;
+        max-width: none;
+        padding: 22px 24px 0;
+    }
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-lado { padding: 16px 24px 22px; }
+    .detalle-portada.con-foto#bannerBeca .detalle-foto-portada {
+        position: relative;
+        inset: auto;
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 7;
+        object-fit: cover;
+        align-self: stretch;
+    }
+}
+@media (max-width: 600px) {
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-info { padding: 20px 18px 0; }
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-lado { padding: 14px 18px 20px; gap: 12px; }
+    .detalle-portada.con-foto#bannerBeca .detalle-foto-portada { aspect-ratio: 16 / 10; }
+    .detalle-portada.con-foto#bannerBeca h1 { font-size: clamp(26px, 7vw, 35px); }
+    .detalle-portada.con-foto#bannerBeca .detalle-guardar { min-height: 44px; }
+}
+
+/* Las tres ilustraciones 3:2 necesitan un encuadre menos panorámico
+   para conservar sus monumentos. Se funden con el fondo, sin caja. */
+@media (min-width: 1025px) {
+    .detalle-portada.con-foto#bannerBeca .detalle-foto-portada:is([src$="beca-mext.jpg"], [src$="beca-erasmus.png"], [src$="beca-alianza.png"]) {
+        left: auto;
+        right: 0;
+        width: 68%;
+        object-position: center 30%;
+    }
+    .detalle-portada.con-foto#bannerBeca:is([data-beca="mext"], [data-beca="erasmus"], [data-beca="alianza"])::after {
+        background: linear-gradient(90deg,#4968B5 0%,#4968B5 31%,rgba(73,104,181,.88) 38%,rgba(73,104,181,.30) 54%,transparent 71%);
+    }
+}
+/* Priorizar la bandera en los encuadres estrechos. */
+@media (max-width: 1024px) {
+    .detalle-portada.con-foto#bannerBeca .detalle-foto-portada[src$="Beca-talento.png"] { object-position: 23% center; }
+    .detalle-portada.con-foto#bannerBeca .detalle-foto-portada[src$="beca-canada.png"] { object-position: 15% center; }
+    .detalle-portada.con-foto#bannerBeca .detalle-foto-portada[src$="Beca-Horizonte.png"] { object-position: 36% center; }
+}
+
+/* Inicio: ilustración protagonista en escritorio; móvil intacto. */
+@media (min-width: 1150px) {
+    .hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        min-height: clamp(235px, 20vw, 310px);
+        height: auto;
+        padding: 28px 24px;
+    }
+    .hero > .becalia-ilustracion {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 76%;
+        max-width: none;
+        height: auto;
+        margin: 0;
+        z-index: 0;
+        transform: translateY(30px);
+    }
+    .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(90deg, #4968B5 0%, #4968B5 25%, rgba(73,104,181,.85) 40%, rgba(73,104,181,.15) 57%, transparent 68%);
+        pointer-events: none;
+    }
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 52%;
+        height: auto;
+        padding: 0;
+    }
+}
+
+/* Detalle móvil: portada compacta y transición continua hacia la foto. */
+@media (max-width: 768px) {
+    .detalle-portada.con-foto#bannerBeca {
+        background: #4968B5;
+        justify-content: flex-start;
+        border-radius: 24px;
+    }
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-info {
+        padding: 18px 18px 0;
+        margin: 0;
+    }
+    .detalle-portada.con-foto#bannerBeca .detalle-kicker-claro { margin-bottom: 8px; }
+    .detalle-portada.con-foto#bannerBeca h1 { margin-bottom: 6px; }
+    .detalle-portada.con-foto#bannerBeca .detalle-institucion { margin-bottom: 9px; }
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-lado {
+        margin: 0;
+        padding: 12px 18px 0;
+        gap: 10px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    .detalle-portada.con-foto#bannerBeca .detalle-cierre {
+        order: 0;
+        text-align: left;
+        flex: 1 1 120px;
+    }
+    .detalle-portada.con-foto#bannerBeca .detalle-guardar {
+        order: 1;
+        flex: 0 0 auto;
+        min-width: 100px;
+        min-height: 44px;
+    }
+    .detalle-portada.con-foto#bannerBeca .detalle-foto-portada {
+        margin-top: 0;
+        aspect-ratio: 16 / 9;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%);
+        mask-image: linear-gradient(to bottom, transparent 0%, #000 24%);
+    }
+}
+@media (max-width: 360px) {
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-info,
+    .detalle-portada.con-foto#bannerBeca .detalle-portada-lado { padding-inline: 14px; }
+    .detalle-portada.con-foto#bannerBeca .detalle-guardar { min-width: 88px; padding-inline: 12px; }
+}

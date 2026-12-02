@@ -34,22 +34,26 @@
 
 /* PORTADA */
 
+
 .comparar-hero {
     position: relative;
     isolation: isolate;
     display: flex;
     align-items: center;
     overflow: hidden;
+
     min-height: 190px;
     padding: 30px 35px;
     border-radius: 25px;
-    background: linear-gradient(
-        110deg,
-        #5979CB 0%,
-        #7596DC 100%
-    );
+
+    background-image: url("../assets/images/banner-comparar.png");
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+
     color: #fff;
 }
+
 
 .comparar-hero-texto {
     position: relative;
@@ -381,14 +385,14 @@
     min-height: 35px;
     padding: 8px 13px;
     border-radius: 99px;
-    background: #5979CB;
+    background: var(--coral);
     color: #fff;
     font-size: 11px;
     font-weight: 900;
 }
 
 .comparar-ver:hover {
-    background: #405EAE;
+    background: #D52C59;
 }
 
 .comparar-quitar {
@@ -477,7 +481,7 @@
 .comparar-ayuda a {
     flex: 0 0 auto;
     padding: 11px 16px;
-    background: #5979CB;
+    background: var(--coral);
     border-radius: 99px;
     color: white;
     font-size: 11px;

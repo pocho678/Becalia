@@ -1,10 +1,46 @@
 
 /*
 * BECALIA - FUNCIONES GENERALES
-* Menú responsive, buscador y configuración.
+* Menú responsive, buscador, configuración
+* y autenticación demostrativa.
 */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+/* ==============================
+    0. VERIFICAR SESIÓN
+============================== */
+
+const rutaActual = window.location.pathname;
+
+const dentroPages = rutaActual.includes("/pages/");
+
+const rutaCuenta = dentroPages
+    ? "cuenta.html"
+    : "pages/cuenta.html";
+
+const rutaExplorar = dentroPages
+    ? "explorar.html"
+    : "pages/explorar.html";
+
+let usuario = null;
+
+try {
+    usuario = JSON.parse(
+        sessionStorage.getItem("becalia_sesion")
+    );
+} catch {
+    usuario = null;
+}
+
+// Si no existe una sesión, ir al login
+
+if (!usuario) {
+
+    window.location.replace(rutaCuenta);
+
+    return;
+}
 
 /* ==============================
     1. MENÚ LATERAL
@@ -127,7 +163,7 @@ if (buscarForm && buscarInput) {
         const texto = buscarInput.value.trim();
 
         const destino = new URL(
-            "pages/explorar.html",
+            rutaExplorar,
             window.location.href
         );
 
@@ -140,11 +176,76 @@ if (buscarForm && buscarInput) {
 }
 
 /* ==============================
-    5. AUTENTICACIÓN
+    5. MOSTRAR USUARIO ACTIVO
 ============================== */
 
-// Los botones "Iniciar sesión" y
-// "Crear cuenta" se conectarán cuando
-// implementemos las pantallas respectivas.
+const saludo = document.querySelector(".saludo");
+if (saludo) saludo.textContent = `Hola, ${usuario.nombre}`;
+
+document.querySelectorAll(
+    "#nombreUsuario, .nombre-usuario, [data-usuario-nombre]"
+).forEach(elemento => {
+
+    elemento.textContent = usuario.nombre;
+
+});
+
+document.querySelectorAll(
+    "#correoUsuario, [data-usuario-correo]"
+).forEach(elemento => {
+
+    elemento.textContent = usuario.correo;
+
+});
+
+/* ==============================
+    6. OPCIONES DE CUENTA
+============================== */
+
+if (opcionesCuenta) {
+
+    opcionesCuenta.innerHTML = `
+        <div class="cuenta-info">
+            <strong>Estudiante Becalia</strong>
+            <small>Sesión activa</small>
+        </div>
+
+        <button type="button" id="btnCerrarSesion"
+                class="opcion-cuenta">
+            Cerrar sesión
+        </button>
+    `;
+}
+
+/* ==============================
+    7. CERRAR SESIÓN
+============================== */
+
+const btnCerrarSesion =
+    document.getElementById("btnCerrarSesion");
+
+if (btnCerrarSesion) {
+
+    btnCerrarSesion.addEventListener("click", () => {
+
+        sessionStorage.removeItem("becalia_sesion");
+
+        window.location.replace(rutaCuenta);
+
+    });
+}
+
+/* ==============================
+    8. COMPROBAR SESIÓN AL REGRESAR
+============================== */
+
+window.addEventListener("pageshow", () => {
+
+    if (!sessionStorage.getItem("becalia_sesion")) {
+
+        window.location.replace(rutaCuenta);
+
+    }
+});
 
 });

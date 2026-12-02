@@ -74,14 +74,21 @@ const BecaliaPreparacion = {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // Sigue funcionando en Inicio.
+    // Actualizar el módulo de Inicio.
+
     BecaliaPreparacion.actualizarInicio();
 
-    // Solo continuar si estamos en Mi preparación.
+    // Solo continuar en Mi preparación.
+
     const grid = document.getElementById("prepGrid");
+
     if (!grid) return;
 
     const $ = id => document.getElementById(id);
+
+    /* =====================================
+       CATÁLOGO DE TODAS LAS BECAS
+    ===================================== */
 
     const catalogo = [
         ...BECALIA_BECAS,
@@ -92,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
         catalogo.map(beca => [beca.id, beca])
     );
 
-    const datosBecas = BECALIA_DATOS_FILTROS;
 
     const formulario = $("prepFormulario");
     const elegir = $("prepElegirBeca");
@@ -111,58 +117,128 @@ document.addEventListener("DOMContentLoaded", () => {
        DOCUMENTOS REGISTRADOS EN DETALLE
     ===================================== */
 
-    // Cantidades según las listas que utiliza
-    // actualmente el módulo Detalle.
+    function leerJSON(clave, alternativa) {
+        try { return JSON.parse(localStorage.getItem(clave)) ?? alternativa; }
+        catch { return alternativa; }
+    }
 
-    const cantidadesDocumentos = {
-        mext: 6,
-        erasmus: 6,
-        alianza: 5,
-        canada: 5,
-        carolina: 5,
-        "talento-peru": 5,
-        "horizonte-escolar": 4,
-        "innovacion-salud": 5,
-        "creatividad-global": 5
-    };
+    const estadosTarea = ["pendiente", "proceso", "completado"];
+    const etiquetasTarea = { pendiente: "Pendiente", proceso: "En proceso", completado: "Completado" };
 
-    function progresoDocumentos(id) {
-
-        const total = cantidadesDocumentos[id] || 0;
-
-        let marcados = [];
-
-        try {
-            const valor = JSON.parse(
-                localStorage.getItem(
-                    "becalia_documentos_" + id
-                ) || "[]"
-            );
-
-            if (Array.isArray(valor)) {
-                marcados = valor;
-            }
-        } catch {
-            marcados = [];
+    function obtenerPlan(id) {
+        const info = BECALIA_INFORMACION[id];
+        const guardado = leerJSON("becalia_plan_" + id, {});
+        const estados = guardado && typeof guardado === "object" ? guardado : {};
+        const documentos = leerJSON("becalia_documentos_" + id, []);
+        const marcados = Array.isArray(documentos) ? documentos : [];
+        const tareas = [];
+        for (const [grupo, lista] of Object.entries({ requisitos: info.requisitos, adicionales: info.adicionales, documentos: info.documentos })) {
+            lista.forEach((texto, indice) => {
+                const clave = grupo + "-" + indice;
+                let estado = estadosTarea.includes(estados[clave]) ? estados[clave] : "pendiente";
+                if (grupo === "documentos") estado = marcados.includes(indice) ? "completado" : estado === "proceso" ? "proceso" : "pendiente";
+                tareas.push({ clave, grupo, indice, texto, estado });
+            });
         }
+        return { info, tareas, estados, marcados };
+    }
 
-        const completos = new Set(
-            marcados.filter(indice =>
-                Number.isInteger(indice) &&
-                indice >= 0 &&
-                indice < total
-            )
-        ).size;
+    function cambiarTarea(id, tarea, estado) {
+        const plan = obtenerPlan(id);
+        plan.estados[tarea.clave] = estado;
+        try {
+            if (tarea.grupo === "documentos") {
+                const marcados = new Set(plan.marcados);
+                if (estado === "completado") marcados.add(tarea.indice);
+                else marcados.delete(tarea.indice);
+                localStorage.setItem("becalia_documentos_" + id, JSON.stringify([...marcados]));
+            }
+            localStorage.setItem("becalia_plan_" + id, JSON.stringify(plan.estados));
+            return true;
+        } catch { return false; }
+    }
 
-        const porcentaje = total
-            ? Math.round(completos / total * 100)
-            : 0;
+    function guiaTarea(tarea) {
+        const texto = tarea.texto.toLowerCase();
+        if (/idioma|inglés|japonés/.test(texto)) return "Consulta el nivel y certificado admitidos por el programa; reserva la evaluación si aún no lo tienes.";
+        if (/pasaporte|identidad|dni/.test(texto)) return "Comprueba la vigencia y que tus datos coincidan con los de la solicitud.";
+        if (/nota|historial|calificaciones|certificad|título|matrícula|estudios previos/.test(texto)) return "Solicita la constancia o certificado a tu institución y verifica el formato y los criterios exigidos.";
+        if (/motivación|recomendación|referencias/.test(texto)) return "Prepara el documento con anticipación y revisa las instrucciones del programa antes de enviarlo.";
+        if (/portafolio|propuesta|plan de/.test(texto)) return "Organiza tus evidencias, prepara un borrador y contrástalo con los criterios de la convocatoria.";
+        if (/formulario|solicitud/.test(texto)) return "Completa los campos solicitados y revisa los datos antes de enviar.";
+        if (tarea.grupo === "documentos") return "Obtén el documento, revisa su vigencia, formato y contenido, y conserva una copia lista para adjuntar.";
+        return "Revisa las condiciones oficiales, reúne una evidencia que demuestre que las cumples y confirma si necesitas algún trámite adicional.";
+    }
 
-        return {
-            completos,
-            total,
-            porcentaje
-        };
+    const planesAbiertos = new Set();
+    function crearPlan(beca) {
+        const panel = crear("section", "preparar-plan");
+        const plan = obtenerPlan(beca.id);
+        const resumen = crear("div", "preparar-documentos");
+        const cabecera = crear("div", "preparar-documentos-cabecera");
+        const contador = crear("span");
+        cabecera.append(crear("strong", "", "Preparación verificada por ti"), contador);
+        const barra = crear("div", "preparar-barra");
+        barra.setAttribute("role", "progressbar");
+        barra.setAttribute("aria-label", "Avance de requisitos y documentos");
+        barra.setAttribute("aria-valuemin", "0");
+        barra.setAttribute("aria-valuemax", "100");
+        const relleno = crear("div", "preparar-barra-relleno");
+        barra.append(relleno);
+        const siguiente = crear("p", "preparar-siguiente");
+        siguiente.setAttribute("aria-live", "polite");
+        const plazo = crear("p", "preparar-plazo");
+        const dias = Math.round((new Date(plan.info.cierre + "T00:00:00") - new Date(hoyISO() + "T00:00:00")) / 86400000);
+        plazo.textContent = `Cierre: ${fechaLegible(plan.info.cierre)} · ${dias < 0 ? "Plazo vencido" : dias === 0 ? "Cierra hoy" : dias + " días restantes"}`;
+        if (dias <= 7) plazo.classList.add("prioritario");
+        resumen.append(cabecera, barra, plazo, siguiente);
+        const detalle = crear("details", "preparar-plan-detalle");
+        detalle.open = planesAbiertos.has(beca.id);
+        const titulo = crear("summary", "", "Revisar requisitos y documentos");
+        detalle.append(titulo);
+        detalle.addEventListener("toggle", () => { if (detalle.open) planesAbiertos.add(beca.id); else planesAbiertos.delete(beca.id); });
+        const grupos = { requisitos: "Requisitos académicos", adicionales: "Condiciones adicionales", documentos: "Documentos de postulación" };
+        const controles = new Map();
+        function refrescar() {
+            const actual = obtenerPlan(beca.id);
+            const listos = actual.tareas.filter(t => t.estado === "completado").length;
+            const total = actual.tareas.length;
+            const porcentaje = Math.round(100 * listos / total);
+            contador.textContent = `${listos}/${total} · ${porcentaje}%`;
+            relleno.style.width = porcentaje + "%";
+            barra.setAttribute("aria-valuenow", String(porcentaje));
+            const pendiente = actual.tareas.find(t => t.estado === "proceso") || actual.tareas.find(t => t.estado === "pendiente");
+            siguiente.textContent = pendiente ? `Siguiente paso: ${pendiente.texto} — ${guiaTarea(pendiente)}` : "¡Todo listo! Revisa la convocatoria oficial antes de enviar tu solicitud.";
+            actual.tareas.forEach(t => { const control = controles.get(t.clave); if (control) { control.value = t.estado; control.closest(".preparar-tarea").dataset.estado = t.estado; } });
+        }
+        for (const [grupo, nombre] of Object.entries(grupos)) {
+            const bloque = crear("div", "preparar-plan-grupo");
+            bloque.append(crear("h4", "", nombre));
+            plan.tareas.filter(t => t.grupo === grupo).forEach(tarea => {
+                const fila = crear("div", "preparar-tarea");
+                const idControl = `tarea-${beca.id}-${tarea.clave}`;
+                const label = crear("label", "", tarea.texto);
+                label.htmlFor = idControl;
+                const guia = crear("p", "", guiaTarea(tarea));
+                guia.id = idControl + "-guia";
+                const selector = crear("select", "preparar-tarea-estado");
+                selector.id = idControl;
+                selector.setAttribute("aria-describedby", guia.id);
+                estadosTarea.forEach(estado => { const opcion = crear("option", "", etiquetasTarea[estado]); opcion.value = estado; selector.append(opcion); });
+                controles.set(tarea.clave, selector);
+                selector.addEventListener("change", () => {
+                    if (!cambiarTarea(beca.id, tarea, selector.value)) mostrarAviso("No se pudieron guardar todos los cambios. Revisa el almacenamiento del navegador.");
+                    else mostrarAviso("Preparación actualizada.");
+                    refrescar();
+                });
+                fila.append(label, guia, selector);
+                bloque.append(fila);
+            });
+            detalle.append(bloque);
+        }
+        panel.append(resumen, detalle);
+        refrescar();
+        return panel;
     }
 
     /* =====================================
@@ -174,9 +250,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const registros = BecaliaPreparacion.obtener();
 
         const normalizados = registros.map(registro => {
-
-            // Compatibilidad con registros guardados
-            // únicamente como identificadores.
 
             if (typeof registro === "string") {
                 return {
@@ -200,6 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             return {
                 becaId,
+
                 estado: ["preparando", "enviada", "resultado"]
                     .includes(registro.estado)
                     ? registro.estado
@@ -212,9 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 resultado: registro.resultado || ""
             };
         });
-
-        // Ignorar identificadores que ya no están
-        // presentes en el catálogo.
 
         const vistos = new Set();
 
@@ -229,6 +300,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             vistos.add(registro.becaId);
+
             return true;
         });
     }
@@ -239,9 +311,13 @@ document.addEventListener("DOMContentLoaded", () => {
             BecaliaPreparacion.guardar(registros);
 
         if (guardado) {
+
             BecaliaPreparacion.actualizarInicio();
+
             renderizar();
+
         } else {
+
             mostrarAviso(
                 "No se pudieron guardar los cambios."
             );
@@ -257,7 +333,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const elemento =
             document.createElement(etiqueta);
 
-        if (clase) elemento.className = clase;
+        if (clase) {
+            elemento.className = clase;
+        }
 
         if (texto !== undefined) {
             elemento.textContent = texto;
@@ -267,6 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function hoyISO() {
+
         const fecha = new Date();
 
         const anio = fecha.getFullYear();
@@ -283,6 +362,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function fechaLegible(fecha) {
+
         if (!fecha) return "";
 
         const [anio, mes, dia] =
@@ -296,6 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function mostrarAviso(texto) {
+
         aviso.textContent = texto;
     }
 
@@ -314,6 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         opcionInicial.value = "";
+
         elegir.appendChild(opcionInicial);
 
         const registros = obtenerPostulaciones();
@@ -325,19 +407,25 @@ document.addEventListener("DOMContentLoaded", () => {
         let guardadas = [];
 
         try {
+
             const valor = JSON.parse(
-                localStorage.getItem("becalia_guardadas") || "[]"
+                localStorage.getItem(
+                    "becalia_guardadas"
+                ) || "[]"
             );
 
             if (Array.isArray(valor)) {
                 guardadas = valor;
             }
+
         } catch {
             guardadas = [];
         }
 
         // Las becas guardadas aparecen primero.
+
         const ordenadas = [...catalogo].sort((a, b) => {
+
             const ag = guardadas.includes(a.id) ? 0 : 1;
             const bg = guardadas.includes(b.id) ? 0 : 1;
 
@@ -356,46 +444,65 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             opcion.value = beca.id;
+
             elegir.appendChild(opcion);
         });
 
         if (elegir.options.length === 1) {
+
             opcionInicial.textContent =
                 "Ya agregaste todas las becas";
         }
     }
+
+    /* =====================================
+       AGREGAR UNA POSTULACIÓN
+    ===================================== */
 
     formulario.addEventListener("submit", evento => {
 
         evento.preventDefault();
 
         const id = elegir.value;
+
         if (!id || !becasPorId.has(id)) return;
 
         const registros = obtenerPostulaciones();
 
         if (registros.some(r => r.becaId === id)) {
+
             mostrarAviso(
                 "Esta beca ya está en tus postulaciones."
             );
+
             return;
         }
 
         registros.push({
+
             becaId: id,
+
             estado: "preparando",
+
             fechaInicio: hoyISO(),
+
             fechaEnvio: "",
+
             fechaResultado: "",
+
             resultado: ""
         });
 
         filtroActual = "todas";
 
         guardarPostulaciones(registros);
-        mostrarAviso("Postulación añadida correctamente.");
+
+        mostrarAviso(
+            "Postulación añadida correctamente."
+        );
 
         llenarSelector();
+
         actualizarFiltros();
     });
 
@@ -411,16 +518,19 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         const etapas = [
+
             {
                 nombre: "Preparación",
                 fecha: registro.fechaInicio,
                 activa: true
             },
+
             {
                 nombre: "Enviada",
                 fecha: registro.fechaEnvio,
                 activa: registro.estado !== "preparando"
             },
+
             {
                 nombre: "Resultado",
                 fecha: registro.fechaResultado,
@@ -445,7 +555,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 etapa.activa ? "✓" : String(indice + 1)
             );
 
-            circulo.setAttribute("aria-hidden", "true");
+            circulo.setAttribute(
+                "aria-hidden",
+                "true"
+            );
 
             const informacion = crear(
                 "div",
@@ -453,10 +566,15 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             informacion.appendChild(
-                crear("strong", "", etapa.nombre)
+                crear(
+                    "strong",
+                    "",
+                    etapa.nombre
+                )
             );
 
             informacion.appendChild(
+
                 crear(
                     "small",
                     "",
@@ -466,7 +584,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 )
             );
 
-            item.append(circulo, informacion);
+            item.append(
+                circulo,
+                informacion
+            );
+
             contenedor.appendChild(item);
         });
 
@@ -480,7 +602,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function crearTarjeta(registro) {
 
         const beca = becasPorId.get(registro.becaId);
-        const progreso = progresoDocumentos(beca.id);
+
 
         const tarjeta = crear(
             "article",
@@ -492,20 +614,67 @@ document.addEventListener("DOMContentLoaded", () => {
             "preparar-tarjeta-cabecera"
         );
 
-        /* CUADRADO PARA FOTO */
+        /* =====================================
+           IMAGEN AUTOMÁTICA DE CADA BECA
+
+           Se obtiene directamente de data.js.
+
+           MEXT: beca-mext.jpg
+           Erasmus: beca-erasmus.png
+           Alianza: beca-alianza.png
+           Canadá: beca-canada.png
+           Carolina: Beca-Fundacion.png
+           Talento: Beca-talento.png
+           Horizonte: Beca-Horizonte.png
+           Salud: Beca-Salud.png
+           Creatividad: Beca-creatividad.png
+        ===================================== */
 
         const imagen = crear(
             "div",
             "preparar-imagen-vacia"
         );
 
-        imagen.setAttribute(
-            "aria-label",
-            `Espacio para imagen de ${beca.nombre}`
-        );
+        function mostrarImagenAlternativa() {
 
-        // Más adelante reemplazaremos este
-        // espacio con el PNG correspondiente.
+            imagen.replaceChildren();
+
+            imagen.classList.add("sin-imagen");
+
+            imagen.textContent = "✦";
+
+            imagen.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+        }
+
+        if (beca.imagen) {
+
+            const foto = document.createElement("img");
+
+            foto.alt = beca.nombre;
+
+            foto.loading = "lazy";
+
+            foto.addEventListener(
+                "error",
+                mostrarImagenAlternativa,
+                { once: true }
+            );
+
+            foto.src = "../assets/images/" + beca.imagen;
+
+            imagen.appendChild(foto);
+
+        } else {
+
+            mostrarImagenAlternativa();
+        }
+
+        /* =====================================
+           INFORMACIÓN DE LA BECA
+        ===================================== */
 
         const informacion = crear(
             "div",
@@ -513,13 +682,19 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         const estadoTexto = {
+
             preparando: "En preparación",
+
             enviada: "Enviada",
+
             resultado:
+
                 registro.resultado === "seleccionada"
                     ? "Seleccionada"
+
                     : registro.resultado === "no-seleccionada"
                         ? "No seleccionada"
+
                         : "Con resultado"
         };
 
@@ -547,59 +722,20 @@ document.addEventListener("DOMContentLoaded", () => {
             institucion
         );
 
-        cabecera.append(imagen, informacion);
-
-        /* PROGRESO DE DOCUMENTOS */
-
-        const documentoCaja = crear(
-            "div",
-            "preparar-documentos"
+        cabecera.append(
+            imagen,
+            informacion
         );
 
-        const progresoCabecera = crear(
-            "div",
-            "preparar-documentos-cabecera"
-        );
+        /* =====================================
+           PROGRESO DE DOCUMENTOS
+        ===================================== */
 
-        progresoCabecera.append(
-            crear("strong", "", "Documentos preparados"),
-            crear(
-                "span",
-                "",
-                `${progreso.completos} de ${progreso.total}`
-            )
-        );
+        const documentoCaja = crearPlan(beca);
 
-        const barra = crear(
-            "div",
-            "preparar-barra"
-        );
-
-        const relleno = crear(
-            "div",
-            "preparar-barra-relleno"
-        );
-
-        relleno.style.width =
-            progreso.porcentaje + "%";
-
-        barra.appendChild(relleno);
-
-        const avanceTexto = crear(
-            "p",
-            "",
-            progreso.porcentaje === 100
-                ? "¡Todos tus documentos están listos!"
-                : `Avance de documentos: ${progreso.porcentaje}%`
-        );
-
-        documentoCaja.append(
-            progresoCabecera,
-            barra,
-            avanceTexto
-        );
-
-        /* LÍNEA DE TIEMPO */
+        /* =====================================
+           LÍNEA DE TIEMPO
+        ===================================== */
 
         const timelineTitulo = crear(
             "h4",
@@ -607,9 +743,12 @@ document.addEventListener("DOMContentLoaded", () => {
             "Historial de mi postulación"
         );
 
-        const timeline = crearLineaTiempo(registro);
+        const timeline =
+            crearLineaTiempo(registro);
 
-        /* ACCIONES */
+        /* =====================================
+           ACCIONES DE LA TARJETA
+        ===================================== */
 
         const acciones = crear(
             "div",
@@ -636,15 +775,20 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             boton.type = "button";
+
             boton.dataset.accion = accion;
+
             boton.dataset.id = beca.id;
 
             return boton;
         }
 
+        /* EN PREPARACIÓN */
+
         if (registro.estado === "preparando") {
 
             acciones.appendChild(
+
                 botonAccion(
                     "enviar",
                     "Marcar como enviada ✓",
@@ -652,9 +796,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 )
             );
 
+        /* ENVIADA */
+
         } else if (registro.estado === "enviada") {
 
             acciones.appendChild(
+
                 botonAccion(
                     "seleccionada",
                     "Seleccionada",
@@ -663,6 +810,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             acciones.appendChild(
+
                 botonAccion(
                     "no-seleccionada",
                     "No seleccionada",
@@ -670,11 +818,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 )
             );
 
+        /* CON RESULTADO */
+
         } else {
 
             const resultado = crear(
                 "p",
                 "preparar-resultado",
+
                 registro.resultado === "seleccionada"
                     ? "¡Felicitaciones por tu resultado!"
                     : "Puedes explorar nuevas oportunidades."
@@ -683,6 +834,7 @@ document.addEventListener("DOMContentLoaded", () => {
             acciones.appendChild(resultado);
 
             acciones.appendChild(
+
                 botonAccion(
                     "editar-resultado",
                     "Cambiar resultado",
@@ -691,13 +843,19 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
+        /* =====================================
+           OPCIONES ADICIONALES
+        ===================================== */
+
         const opciones = crear(
             "div",
             "preparar-tarjeta-opciones"
         );
 
         if (registro.estado === "enviada") {
+
             opciones.appendChild(
+
                 botonAccion(
                     "volver",
                     "Volver a preparación",
@@ -707,6 +865,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         opciones.appendChild(
+
             botonAccion(
                 "eliminar",
                 "Eliminar seguimiento",
@@ -727,12 +886,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* =====================================
-       ESTADÍSTICAS Y FILTROS
+       ESTADÍSTICAS
     ===================================== */
 
     function actualizarEstadisticas(registros) {
 
-        $("prepTotal").textContent = registros.length;
+        $("prepTotal").textContent =
+            registros.length;
 
         $("prepPreparando").textContent =
             registros.filter(r =>
@@ -750,6 +910,10 @@ document.addEventListener("DOMContentLoaded", () => {
             ).length;
     }
 
+    /* =====================================
+       ACTUALIZAR FILTROS
+    ===================================== */
+
     function actualizarFiltros() {
 
         filtroBotones.forEach(boton => {
@@ -757,7 +921,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const activo =
                 boton.dataset.filtro === filtroActual;
 
-            boton.classList.toggle("active", activo);
+            boton.classList.toggle(
+                "active",
+                activo
+            );
 
             boton.setAttribute(
                 "aria-pressed",
@@ -766,36 +933,50 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    /* =====================================
+       RENDERIZAR POSTULACIONES
+    ===================================== */
+
     function renderizar() {
 
         const registros = obtenerPostulaciones();
 
         actualizarEstadisticas(registros);
+
         actualizarFiltros();
 
         const filtrados = registros.filter(registro =>
+
             filtroActual === "todas" ||
+
             registro.estado === filtroActual
         );
 
         grid.replaceChildren();
 
         filtrados.forEach(registro => {
+
             grid.appendChild(
                 crearTarjeta(registro)
             );
         });
 
-        vacio.hidden = registros.length !== 0;
+        vacio.hidden =
+            registros.length !== 0;
 
         sinResultados.hidden =
             registros.length === 0 ||
             filtrados.length !== 0;
 
-        grid.hidden = filtrados.length === 0;
+        grid.hidden =
+            filtrados.length === 0;
 
         llenarSelector();
     }
+
+    /* =====================================
+       EVENTOS DE LOS FILTROS
+    ===================================== */
 
     filtroBotones.forEach(boton => {
 
@@ -804,12 +985,15 @@ document.addEventListener("DOMContentLoaded", () => {
             filtroActual = boton.dataset.filtro;
 
             actualizarFiltros();
+
             renderizar();
         });
     });
 
     $("prepVerTodas").addEventListener("click", () => {
+
         filtroActual = "todas";
+
         renderizar();
     });
 
@@ -826,6 +1010,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!boton) return;
 
         const id = boton.dataset.id;
+
         const accion = boton.dataset.accion;
 
         const registros = obtenerPostulaciones();
@@ -836,73 +1021,123 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!registro) return;
 
+        /* ELIMINAR SEGUIMIENTO */
+
         if (accion === "eliminar") {
 
             const confirmar = window.confirm(
+
                 "¿Eliminar el seguimiento de esta beca? " +
+
                 "No se borrarán sus documentos guardados."
             );
 
             if (!confirmar) return;
 
             guardarPostulaciones(
-                registros.filter(r => r.becaId !== id)
+
+                registros.filter(
+                    r => r.becaId !== id
+                )
             );
 
-            mostrarAviso("Seguimiento eliminado.");
+            mostrarAviso(
+                "Seguimiento eliminado."
+            );
+
             return;
         }
 
-        if (accion === "enviar" &&
-            registro.estado === "preparando") {
+        /* MARCAR COMO ENVIADA */
+
+        if (
+            accion === "enviar" &&
+            registro.estado === "preparando"
+        ) {
+
+            if (obtenerPlan(id).tareas.some(t => t.estado !== "completado") && !window.confirm("Aún tienes requisitos o documentos pendientes. ¿Confirmas que ya enviaste tu postulación?")) return;
 
             registro.estado = "enviada";
+
             registro.fechaEnvio = hoyISO();
 
+        /* REGISTRAR RESULTADO */
+
         } else if (
+
             accion === "seleccionada" ||
+
             accion === "no-seleccionada"
+
         ) {
 
             if (registro.estado !== "enviada") return;
 
             registro.estado = "resultado";
+
             registro.resultado = accion;
+
             registro.fechaResultado = hoyISO();
 
+        /* VOLVER A PREPARACIÓN */
+
         } else if (
+
             accion === "volver" &&
+
             registro.estado === "enviada"
+
         ) {
 
             registro.estado = "preparando";
+
             registro.fechaEnvio = "";
+
             registro.fechaResultado = "";
+
             registro.resultado = "";
 
+        /* EDITAR RESULTADO */
+
         } else if (
+
             accion === "editar-resultado" &&
+
             registro.estado === "resultado"
+
         ) {
 
             registro.estado = "enviada";
+
             registro.fechaResultado = "";
+
             registro.resultado = "";
 
         } else {
+
             return;
         }
 
         guardarPostulaciones(registros);
 
-        mostrarAviso("Estado actualizado correctamente.");
+        mostrarAviso(
+            "Estado actualizado correctamente."
+        );
     });
 
     /* =====================================
        ACTUALIZAR AL VOLVER DESDE DETALLE
     ===================================== */
 
-    window.addEventListener("pageshow", renderizar);
+    window.addEventListener(
+        "pageshow",
+        renderizar
+    );
+
+    window.addEventListener("storage", evento => {
+        if (evento.key?.startsWith("becalia_documentos_") || evento.key?.startsWith("becalia_plan_") || evento.key === BecaliaPreparacion.clave) renderizar();
+    });
 
     renderizar();
+
 });

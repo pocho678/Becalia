@@ -1,153 +1,157 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>Mi cuenta | Becalia</title>
 
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/cuenta.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/imagenes-responsive.css">
 
-    
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/supabase-config.js" defer></script>
     <script src="../js/auth.js" defer></script>
-
 </head>
 
 <body class="cuenta-pagina">
+
     <main class="cuenta-layout">
 
+        <!-- PRESENTACIÓN DE BECALIA -->
+
         <section class="cuenta-presentacion">
+
             <a href="../index.html" class="cuenta-logo">
-                <img src="../assets/images/gatito-sidebar.png" alt="">
+
+                <img
+                    src="../assets/images/gatito-sidebar.png"
+                    alt="">
+
                 Becalia ✦
+
             </a>
 
             <div class="cuenta-presentacion-contenido">
-                <span class="cuenta-kicker">✦ TU FUTURO COMIENZA AQUÍ</span>
-                <h1>Tu próxima oportunidad comienza aquí.</h1>
-                <p>Descubre becas, organiza tus metas y alcanza tus sueños.</p>
+
+                <span class="cuenta-kicker">
+                    ✦ TU FUTURO COMIENZA AQUÍ
+                </span>
+
+                <h1>
+                    Tu próxima oportunidad comienza aquí.
+                </h1>
+
+                <p>
+                    Descubre becas, organiza tus metas
+                    y alcanza tus sueños.
+                </p>
+
             </div>
-        </section>
+
+        
+    <img class="becalia-ilustracion" src="../assets/images/hero-gatito.png" width="1916" height="821" alt="" decoding="async">
+</section>
+
+        <!-- INICIO DE SESIÓN -->
 
         <section class="cuenta-formulario-panel">
-            <a href="../index.html" class="cuenta-volver">
-                ← Volver a Becalia
-            </a>
 
             <div class="cuenta-formulario-caja">
-                <span class="cuenta-etiqueta">MI ESPACIO BECALIA</span>
 
-                <h2 id="cuentaTitulo">¡Qué bueno verte de nuevo!</h2>
-                <p class="cuenta-subtitulo" id="cuentaDescripcion">
+                <span class="cuenta-etiqueta">
+                    MI ESPACIO BECALIA
+                </span>
+
+                <h2 id="cuentaTitulo">
+                    ¡Qué bueno verte de nuevo!
+                </h2>
+
+                <p class="cuenta-subtitulo">
                     Ingresa tus datos para continuar.
                 </p>
 
-                <div class="cuenta-tabs">
-                    <button type="button" id="tabLogin"
-                            class="cuenta-tab active">
-                        Iniciar sesión
-                    </button>
-                    <button type="button" id="tabRegistro"
-                            class="cuenta-tab">
-                        Crear cuenta
-                    </button>
-                </div>
+                <form id="formLogin"
+                    class="cuenta-formulario">
 
-                <form id="formLogin" class="cuenta-formulario">
-                    <label for="loginCorreo">Correo electrónico</label>
-                    <input type="email" id="loginCorreo"
-                           placeholder="tu@correo.com" required>
+                    <label for="loginCorreo">
+                        Correo electrónico
+                    </label>
 
-                    <label for="loginClave">Contraseña</label>
-                    <input type="password" id="loginClave"
-                           placeholder="Tu contraseña" required>
+                    <input
+                        type="email"
+                        id="loginCorreo"
+                        placeholder="tu@correo.com"
+                        autocomplete="username"
+                        required>
 
-                    <button type="submit" id="btnLogin"
-                            class="cuenta-boton">
+                    <label for="loginClave">
+                        Contraseña
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginClave"
+                        placeholder="Tu contraseña"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="submit"
+                        id="btnLogin"
+                        class="cuenta-boton">
+
                         Iniciar sesión →
+
                     </button>
 
-                    <button type="button" id="irRecuperar"
-                            class="cuenta-enlace">
-                        ¿Olvidaste tu contraseña?
-                    </button>
                 </form>
 
-                <form id="formRegistro"
-                      class="cuenta-formulario" hidden>
-                    <label for="registroNombre">Nombre</label>
-                    <input type="text" id="registroNombre"
-                           minlength="2" required>
+                <!-- MENSAJES DEL SISTEMA -->
 
-                    <label for="registroCorreo">Correo electrónico</label>
-                    <input type="email" id="registroCorreo" required>
+                <p
+                    id="cuentaMensaje"
+                    class="cuenta-mensaje"
+                    role="status"
+                    aria-live="polite">
+                </p>
 
-                    <label for="registroClave">Contraseña</label>
-                    <input type="password" id="registroClave"
-                           minlength="8" required>
+                <!-- CUENTA DE DEMOSTRACIÓN -->
 
-                    <label for="registroConfirmar">Confirmar contraseña</label>
-                    <input type="password" id="registroConfirmar"
-                           minlength="8" required>
+                <div class="cuenta-demo">
 
-                    <button type="submit" id="btnRegistro"
-                            class="cuenta-boton">
-                        Crear mi cuenta →
+                    <strong>
+                        Cuenta de demostración
+                    </strong>
+
+                    <p>
+                        Correo: estudiante@becalia.com
+                    </p>
+
+                    <p>
+                        Contraseña: Becalia123
+                    </p>
+
+                    <button
+                        type="button"
+                        id="btnDemo"
+                        class="cuenta-enlace">
+
+                        Usar cuenta de demostración
+
                     </button>
-                </form>
 
-                <form id="formRecuperar"
-                      class="cuenta-formulario" hidden>
-                    <label for="recuperarCorreo">Correo electrónico</label>
-                    <input type="email" id="recuperarCorreo" required>
-
-                    <button type="submit" id="btnRecuperar"
-                            class="cuenta-boton">
-                        Enviar enlace
-                    </button>
-
-                    <button type="button" id="volverLogin"
-                            class="cuenta-enlace">
-                        Volver a iniciar sesión
-                    </button>
-                </form>
-
-                <form id="formNuevaClave"
-                      class="cuenta-formulario" hidden>
-                    <label for="nuevaClave">Nueva contraseña</label>
-                    <input type="password" id="nuevaClave"
-                           minlength="8" required>
-
-                    <button type="submit" id="btnNuevaClave"
-                            class="cuenta-boton">
-                        Actualizar contraseña
-                    </button>
-                </form>
-
-                <div id="cuentaActiva" class="cuenta-activa" hidden>
-                    <div class="cuenta-avatar">✓</div>
-                    <h3 id="cuentaNombreActivo"></h3>
-                    <p id="cuentaCorreoActivo"></p>
-
-                    <a href="../index.html" class="cuenta-boton">
-                        Ir a Becalia →
-                    </a>
-
-                    <button type="button" id="cuentaSalir"
-                            class="cuenta-salir">
-                        Cerrar sesión
-                    </button>
                 </div>
 
-                <p id="cuentaMensaje" class="cuenta-mensaje"
-                   role="status" aria-live="polite"></p>
             </div>
+
         </section>
+
     </main>
+
 </body>
+
 </html>

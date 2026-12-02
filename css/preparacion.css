@@ -1,7 +1,6 @@
 
 /* =========================================
    BECALIA - MI PREPARACIÓN
-   Estilos de escritorio
 ========================================= */
 
 .preparar-contenido {
@@ -33,7 +32,9 @@
     display: none !important;
 }
 
-/* BANNER */
+/* =========================================
+   BANNER
+========================================= */
 
 .preparar-hero {
     position: relative;
@@ -47,11 +48,18 @@
     padding: 30px 35px;
     border-radius: 25px;
 
-    background: linear-gradient(
-        110deg,
-        #5979CB,
-        #7695DD
-    );
+    background-image:
+        url("../assets/images/banner-preparacion.png"),
+        linear-gradient(
+            90deg,
+            #4968B5 0%,
+            #5979CB 50%,
+            #96AFE9 100%
+        );
+
+    background-size: auto 105%, cover;
+    background-position: right center, center;
+    background-repeat: no-repeat;
 
     color: #FFFFFF;
 }
@@ -88,35 +96,12 @@
 }
 
 .preparar-hero-decoracion {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+    display: none;
 }
 
-.preparar-hero-decoracion span {
-    position: absolute;
-    color: rgba(255, 255, 255, .18);
-}
-
-.preparar-hero-decoracion span:nth-child(1) {
-    font-size: 95px;
-    right: 24%;
-    top: -30px;
-}
-
-.preparar-hero-decoracion span:nth-child(2) {
-    font-size: 155px;
-    right: 9%;
-    top: -5px;
-}
-
-.preparar-hero-decoracion span:nth-child(3) {
-    font-size: 90px;
-    right: 28%;
-    bottom: -48px;
-}
-
-/* ESTADÍSTICAS */
+/* =========================================
+   ESTADÍSTICAS
+========================================= */
 
 .preparar-estadisticas {
     display: grid;
@@ -169,7 +154,9 @@
     font-weight: 800;
 }
 
-/* AGREGAR POSTULACIÓN */
+/* =========================================
+   AGREGAR POSTULACIÓN
+========================================= */
 
 .preparar-agregar {
     display: grid;
@@ -249,7 +236,7 @@
     border: 0;
     border-radius: 99px;
 
-    background: #5979CB;
+    background: var(--coral);
     color: #FFFFFF !important;
 
     text-decoration: none;
@@ -261,7 +248,7 @@
 }
 
 .preparar-boton:hover {
-    background: #405EAE;
+    background: #D52C59;
 }
 
 .preparar-aviso {
@@ -276,13 +263,17 @@
     display: none;
 }
 
-/* LISTADO */
+/* =========================================
+   LISTADO
+========================================= */
 
 .preparar-listado-cabecera {
     margin-bottom: 18px;
 }
 
-/* FILTROS */
+/* =========================================
+   FILTROS
+========================================= */
 
 .preparar-filtros {
     display: flex;
@@ -317,7 +308,9 @@
     color: #FFFFFF;
 }
 
-/* GRID DE POSTULACIONES */
+/* =========================================
+   GRID DE POSTULACIONES
+========================================= */
 
 .preparar-grid {
     display: grid;
@@ -326,7 +319,9 @@
     align-items: start;
 }
 
-/* TARJETA */
+/* =========================================
+   TARJETAS DE BECAS
+========================================= */
 
 .preparar-tarjeta {
     min-width: 0;
@@ -350,36 +345,60 @@
     margin-bottom: 21px;
 }
 
-/* ESPACIO PARA IMAGEN */
+/* =========================================
+   IMÁGENES DE TODAS LAS BECAS
+========================================= */
 
 .preparar-imagen-vacia {
     position: relative;
-    flex: 0 0 103px;
 
+    flex: 0 0 103px;
     width: 103px;
     height: 103px;
 
-    background: #EAF0FF;
-    border: 2px dashed #B9CBF1;
-    border-radius: 19px;
+    background-color: #EAF0FF;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 
+    border: none;
+    border-radius: 19px;
     overflow: hidden;
 }
 
-/*
-    Más adelante:
-    aquí podrás colocar una imagen
-    con object-fit: cover.
-*/
+/* Imagen correspondiente a cada beca */
 
 .preparar-imagen-vacia img {
+    display: block;
+
     width: 100%;
     height: 100%;
-    display: block;
+
     object-fit: cover;
+    object-position: center;
+
+    border-radius: inherit;
 }
 
+/* Imagen alternativa cuando no existe fotografía */
+
+.preparar-imagen-vacia.sin-imagen {
+    display: grid;
+    place-items: center;
+
+    background: #EAF0FF;
+    color: #5979CB;
+
+    font-size: 32px;
+    font-weight: 900;
+}
+
+/* =========================================
+   INFORMACIÓN DE LA BECA
+========================================= */
+
 .preparar-tarjeta-informacion {
+    flex: 1;
     min-width: 0;
 }
 
@@ -389,15 +408,20 @@
     font-size: 19px;
     font-weight: 900;
     line-height: 1.25;
+
+    overflow-wrap: break-word;
 }
 
 .preparar-institucion {
     color: #87636F;
     font-size: 12px;
+    font-weight: 600;
     line-height: 1.45;
 }
 
-/* ESTADOS */
+/* =========================================
+   ESTADOS
+========================================= */
 
 .preparar-estado {
     display: inline-flex;
@@ -408,6 +432,7 @@
 
     font-size: 10px;
     font-weight: 900;
+
     background: #EAF0FF;
     color: #405EAE;
 }
@@ -422,7 +447,9 @@
     color: #2A7452;
 }
 
-/* PROGRESO DE DOCUMENTOS */
+/* =========================================
+   PROGRESO DE DOCUMENTOS
+========================================= */
 
 .preparar-documentos {
     border-radius: 17px;
@@ -463,6 +490,8 @@
     height: 100%;
     border-radius: 99px;
     background: #5979CB;
+
+    transition: width .3s ease;
 }
 
 .preparar-documentos p {
@@ -472,7 +501,9 @@
     font-weight: 800;
 }
 
-/* LÍNEA DE TIEMPO */
+/* =========================================
+   LÍNEA DE TIEMPO
+========================================= */
 
 .preparar-timeline-titulo {
     margin-bottom: 18px;
@@ -551,7 +582,9 @@
     font-weight: 800;
 }
 
-/* ACCIONES */
+/* =========================================
+   ACCIONES DE LAS TARJETAS
+========================================= */
 
 .preparar-tarjeta-acciones {
     display: flex;
@@ -616,6 +649,7 @@
     font-size: 11px;
     font-weight: 800;
     text-decoration: underline;
+
     cursor: pointer;
 }
 
@@ -623,7 +657,9 @@
     color: #A36576;
 }
 
-/* ESTADOS VACÍOS */
+/* =========================================
+   ESTADOS VACÍOS
+========================================= */
 
 .preparar-vacio {
     text-align: center;
@@ -662,7 +698,9 @@
     line-height: 1.6;
 }
 
-/* SCROLL VERTICAL SIN BARRA VISIBLE */
+/* =========================================
+   SCROLL VERTICAL SIN BARRA VISIBLE
+========================================= */
 
 html:has(.preparar-contenido),
 body:has(.preparar-contenido) {
@@ -673,3 +711,21 @@ html:has(.preparar-contenido)::-webkit-scrollbar,
 body:has(.preparar-contenido)::-webkit-scrollbar {
     display: none;
 }
+
+/* Plan individual: estados verificables por el estudiante. */
+.preparar-plan { min-width: 0; }
+.preparar-plan-detalle { margin-top: 12px; border: 1px solid #D6E0F7; border-radius: 14px; padding: 12px; }
+.preparar-plan-detalle summary { color: #405EAE; font-weight: 900; cursor: pointer; padding: 8px 0; line-height: 1.5; }
+.preparar-plan-grupo { margin-top: 16px; }
+.preparar-plan-grupo h4 { color: #405EAE; font-size: 14px; margin-bottom: 8px; }
+.preparar-tarea { display: grid; gap: 7px; padding: 12px; margin: 8px 0; border: 1px solid #E5D8D2; border-radius: 12px; background: #FFFDF8; }
+.preparar-tarea label { font-size: 13px; font-weight: 850; line-height: 1.4; }
+.preparar-tarea p, .preparar-siguiente { font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.preparar-tarea p { color: #765C66; }
+.preparar-tarea select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 13px; border: 1px solid #B8C8E8; color: #405EAE; background: #FFFDF8; border-radius: 9px; }
+.preparar-tarea[data-estado="proceso"] { background: #FFF2D8; border-color: #E0C28B; }
+.preparar-tarea[data-estado="completado"] { background: #E4F4EA; border-color: #A9D7C1; }
+.preparar-plazo { margin-top: 10px; font-weight: 850; font-size: 12px; }
+.preparar-plazo.prioritario { color: #A5254C; }
+.preparar-siguiente { margin-top: 8px; }
+.preparar-documentos-cabecera { flex-wrap: wrap; gap: 8px; }

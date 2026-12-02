@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/calendario-pagina.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/imagenes-responsive.css">
 
     <script src="../js/data.js" defer></script>
     <script src="../js/main.js" defer></script>
@@ -93,18 +94,7 @@
             </button>
 
             <div class="topbar-cuenta">
-                <span class="estado-cuenta">Invitado</span>
-               
-        <a href="cuenta.html?modo=login"
-        class="btn-iniciar-sesion">
-            Iniciar sesión
-        </a>
-
-        <a href="cuenta.html?modo=registro"
-        class="btn-crear-cuenta">
-            Crear cuenta
-        </a>
-
+                <span class="estado-cuenta" id="nombreUsuario" data-usuario-nombre>Estudiante Becalia</span>
             </div>
         </header>
 
@@ -125,7 +115,11 @@
                     <span>▦</span>
                     <span>✧</span>
                 </div>
-            </section>
+            
+    <div class="becalia-arte arte-calendario" aria-hidden="true">
+        <img class="becalia-ilustracion" src="../assets/images/banner-calendario.png" width="2172" height="724" alt="" decoding="async">
+    </div>
+</section>
 
             <!-- RESUMEN -->
             <section class="cal-estadisticas"
