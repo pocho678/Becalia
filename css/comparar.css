@@ -530,3 +530,13 @@ html:has(.comparar-contenido)::-webkit-scrollbar,
 body:has(.comparar-contenido)::-webkit-scrollbar {
     display: none;
 }
+
+/* Estados de cobertura: texto explícito y color complementario. */
+.cobertura-estado{display:inline-block;max-width:100%;width:fit-content;padding:5px 10px;border-radius:12px;font-size:.85rem;font-weight:800;line-height:1.4;white-space:normal;}
+.cobertura-estado.positivo{background:#DDF3E8;color:#185C43;}
+.cobertura-estado.financiable{background:#DDF3E8;color:#185C43;}
+.cobertura-estado.condicion{background:#E5EBFC;color:#304E99;}
+.cobertura-estado.neutro{background:#F1EAE5;color:#694C45;}
+.cobertura-explicacion{margin:8px 0 0;font-weight:600;line-height:1.5;overflow-wrap:anywhere;}
+.cobertura-celda{align-content:start;}
+.cobertura-fuente{display:inline-block;color:#304E99;font-weight:800;text-decoration:underline;margin:10px 0;overflow-wrap:anywhere;}

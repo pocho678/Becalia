@@ -729,3 +729,5 @@ body:has(.preparar-contenido)::-webkit-scrollbar {
 .preparar-plazo.prioritario { color: #A5254C; }
 .preparar-siguiente { margin-top: 8px; }
 .preparar-documentos-cabecera { flex-wrap: wrap; gap: 8px; }
+
+.preparar-fuente { color: #405EAE; font-size: 13px; font-weight: 800; text-decoration: underline; overflow-wrap: anywhere; }

@@ -36,6 +36,7 @@ alternar(id) {
     let actualizadas;
 
     if (guardadas.includes(id)) {
+        if (!window.confirm("¿Quitar esta beca de guardadas? Tus notas y avances se conservarán y podrás recuperarlos al guardarla otra vez.")) return;
 
         actualizadas = guardadas.filter(
             becaId => becaId !== id

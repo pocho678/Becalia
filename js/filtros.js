@@ -77,13 +77,15 @@ let paginaActual = 1;
     CATÁLOGO
 ====================================== */
 
-const catalogo = [
+let catalogo = [];
+try { catalogo = [
     ...BECALIA_BECAS,
     ...BECALIA_EXPLORAR_EXTRA
 ].map(beca => ({
     ...beca,
     ...(BECALIA_DATOS_FILTROS[beca.id] || {})
-}));
+})); } catch (error) { cantidadResultados.textContent = "No se pudo cargar el catálogo. Recarga la página."; cantidadResultados.setAttribute("role", "alert"); return; }
+if (!catalogo.length) { cantidadResultados.textContent = "El catálogo no está disponible. Recarga la página."; return; }
 
 /* =====================================
     ESTADO DE LOS FILTROS
@@ -220,8 +222,7 @@ function obtenerFiltradas() {
             filtros.paises.some(pais =>
                 (beca.destinos || []).some(
                     destino =>
-                        normalizar(destino) ===
-                        normalizar(pais)
+                        normalizar(destino) === normalizar(pais) || (pais === "Internacional" && normalizar(destino) !== "peru")
                 )
             );
 
@@ -416,9 +417,9 @@ function crearTarjeta(beca) {
         `explorar-tarjeta-estado ${beca.estado}`;
 
     const nombresEstados = {
-        abierta: "Ejemplo · Abierta",
-        proxima: "Ejemplo · Próxima",
-        cerrada: "Ejemplo · Cerrada",
+        abierta: "Abierta",
+        proxima: "Próxima",
+        cerrada: "Cerrada",
         "sin-confirmar": "Sin estado confirmado"
     };
 
@@ -452,8 +453,10 @@ function crearTarjeta(beca) {
     const datos = [
         `⌖ ${(beca.destinos || [beca.pais]).join(", ")}`,
         `♧ ${(beca.niveles || [beca.nivel]).join(" / ")}`,
+        `Modalidad: ${(beca.modalidades || []).join(", ") || "No especificada"}`,
+        `Apoyos publicados (según condiciones): ${(beca.apoyos || []).join(", ") || "Consultar convocatoria"}`,
         beca.fechaCierre
-            ? `▣ Fecha simulada: ${formatearFecha(beca.fechaCierre)}`
+            ? `▣ Fecha publicada: ${formatearFecha(beca.fechaCierre)}`
             : "▣ Fecha no registrada"
     ];
 
@@ -729,6 +732,8 @@ function mostrarResultados() {
     paginaSiguiente.disabled =
         paginaActual >= totalPaginas;
 
+    if (filtros.plazo) cantidadResultados.textContent += ` · ${catalogo.filter(b => !b.fechaCierre).length} oportunidades del catálogo sin fecha confirmada (excluidas del filtro).`;
+    formFiltros.querySelectorAll('input[name="nivel"]').forEach(input => { let count = input.parentElement.querySelector(".nivel-cantidad"); if (!count) { count = document.createElement("span"); count.className = "nivel-cantidad"; input.parentElement.append(count); } count.textContent = ` (${becas.filter(b => (b.niveles || []).includes(input.value)).length})`; });
     mostrarChips();
 
     // Mantener los corazones sincronizados
@@ -762,8 +767,10 @@ function aplicarFiltros() {
 
     paginaActual = 1;
 
-    filtros = leerFiltros();
-
+    const nuevos = leerFiltros();
+    if (nuevos.plazo === "personalizado" && nuevos.fechaDesde && nuevos.fechaHasta && nuevos.fechaDesde > nuevos.fechaHasta) { fechaHasta.setCustomValidity("La fecha final debe ser igual o posterior a la inicial."); fechaHasta.reportValidity(); return; }
+    fechaHasta.setCustomValidity("");
+    filtros = nuevos;
     mostrarResultados();
 }
 
@@ -801,7 +808,9 @@ ordenar.addEventListener(
     mostrarResultados
 );
 
+[fechaDesde, fechaHasta].forEach(c => c.addEventListener("input", () => fechaHasta.setCustomValidity("")));
 filtroPlazo.addEventListener("change", () => {
+    fechaHasta.setCustomValidity("");
     actualizarIntervalo();
 });
 

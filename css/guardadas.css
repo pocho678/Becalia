@@ -608,3 +608,24 @@ html:has(.guardadas-contenido)::-webkit-scrollbar,
 body:has(.guardadas-contenido)::-webkit-scrollbar {
     display: none;
 }
+
+/* Estado de convocatoria y notas personales */
+.guardadas-convocatoria { align-self: flex-start; border-radius: 12px; padding: 7px 10px; background: #EAF0FF; color: #344F99; font-size: 12px; font-weight: 800; }
+.guardadas-convocatoria.cerrada { background: #FCE5EA; color: #8A2544; }
+.guardadas-nota { background: #FFF4E8; border-radius: 14px; padding: 10px; min-width: 0; }
+.guardadas-nota summary { cursor: pointer; font-weight: 800; color: #4F67C5; min-height: 44px; padding: 10px 0; overflow-wrap: anywhere; }
+.guardadas-nota label { display: block; font-weight: 700; font-size: 12px; margin: 6px 0; }
+.guardadas-nota textarea { display: block; width: 100%; min-width: 0; max-width: 100%; padding: 10px; border: 1px solid #D4C8CE; border-radius: 10px; background: #FFFDF8; color: #4E2333; font: inherit; font-size: 16px; resize: vertical; }
+.guardadas-nota-guardar { min-height: 44px; margin: 8px 0; padding: 9px 15px; border: 0; border-radius: 99px; background: #E93D6C; color: white; font: inherit; font-weight: 800; cursor: pointer; }
+.guardadas-nota-mensaje { color: #76535F; font-size: 12px; overflow-wrap: anywhere; }
+.guardadas-nota :focus-visible, .detalle-orientacion a:focus-visible { outline: 3px solid #4F67C5; outline-offset: 3px; }
+
+/* Notas múltiples */
+.guardadas-notas-lista { display: grid; gap: 8px; margin-bottom: 10px; }
+.guardadas-nota-item { background: #FFFDF8; border: 1px solid #E8D9D0; padding: 10px; border-radius: 12px; min-width: 0; }
+.guardadas-nota-texto { color: #4E2333; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.guardadas-nota-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.guardadas-nota-fecha { color: #76535F; font-size: 11px; flex: 1 1 80px; }
+.guardadas-nota-secundaria { border: 1px solid #D8E1F7; background: #EAF0FF; color: #344F99; font: inherit; font-size: 12px; font-weight: 800; border-radius: 10px; min-height: 44px; padding: 6px 10px; cursor: pointer; }
+.guardadas-nota-secundaria[hidden] { display: none; }
+.guardadas-nota-eliminar { color: #982544; background: #FCE5EA; border-color: #F3CDD9; }

@@ -36,29 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
     /* Fechas de trabajo utilizadas en las
        fichas de Detalle de oportunidad. */
 
-    const fechas = {
-        mext: "2027-01-15",
-        erasmus: "2027-02-20",
-        alianza: "2027-03-12",
-        canada: "2027-03-25",
-        carolina: "2027-03-10",
-        "talento-peru": "2027-02-12",
-        "horizonte-escolar": "2027-03-15",
-        "innovacion-salud": "2027-04-20",
-        "creatividad-global": "2027-04-08"
-    };
+    const fechas = Object.fromEntries(Object.entries(BECALIA_INFORMACION).map(([id, info]) => [id, info.cierre]));
 
-    const duraciones = {
-        mext: "1 a 5 años",
-        erasmus: "6 a 24 meses",
-        alianza: "1 semestre",
-        canada: "1 a 2 años",
-        carolina: "1 a 2 años",
-        "talento-peru": "1 año académico",
-        "horizonte-escolar": "1 año escolar",
-        "innovacion-salud": "2 años",
-        "creatividad-global": "6 meses"
-    };
+    const duraciones = Object.fromEntries(Object.entries(BECALIA_INFORMACION).map(([id, info]) => [id, info.duracion]));
 
     let seleccion = [
         "talento-peru",
@@ -115,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function fechaBonita(iso) {
-        if (!iso) return "—";
+        if (!iso) return "No especificada";
 
         const [anio, mes, dia] =
             iso.split("-").map(Number);
@@ -435,27 +415,34 @@ document.addEventListener("DOMContentLoaded", () => {
             )
         );
 
+        categoria("Requisitos y documentación");
+        fila("Requisitos académicos", becas.map(b => textoLista(BECALIA_INFORMACION[b.id]?.requisitos)));
+        fila("Condiciones adicionales", becas.map(b => textoLista(BECALIA_INFORMACION[b.id]?.adicionales)));
+        fila("Documentos", becas.map(b => textoLista(BECALIA_INFORMACION[b.id]?.documentos)));
         /* BENEFICIOS */
 
         categoria("02 · Beneficios económicos");
 
-        [
-            "Matrícula",
-            "Alojamiento",
-            "Manutención",
-            "Pasajes",
-            "Seguro médico"
-        ].forEach(apoyo => {
-
-            fila(
-                apoyo,
-                becas.map(
-                    b => (b.apoyos || []).includes(apoyo)
-                ),
-                { booleano: true }
-            );
+        const conceptos = ["Matrícula", "Alojamiento", "Manutención", "Pasajes", "Seguro médico"];
+        conceptos.forEach(concepto => {
+            celda("etiqueta", concepto);
+            becas.forEach(b => {
+                const apoyo = BECALIA_COBERTURA[b.id].conceptos[concepto];
+                const caja = celda("valor cobertura-celda", "");
+                caja.appendChild(crearElemento("span", "cobertura-estado " + apoyo.clase, apoyo.estado));
+                caja.appendChild(crearElemento("p", "cobertura-explicacion", apoyo.detalle));
+            });
         });
-
+        fila("Cobertura y condiciones", becas.map(b => BECALIA_INFORMACION[b.id].destacado));
+        fila("Gastos que debes prever", becas.map(b => BECALIA_COBERTURA[b.id].gastos));
+        celda("etiqueta", "Fuente de cobertura");
+        becas.forEach(b => {
+            const caja = celda("valor", "");
+            const enlace = crearElemento("a", "cobertura-fuente", "Consultar información oficial ↗");
+            enlace.href = BECALIA_COBERTURA[b.id].fuente;
+            enlace.target = "_blank"; enlace.rel = "noopener noreferrer";
+            caja.appendChild(enlace);
+        });
         /* FECHAS */
 
         categoria("03 · Postulación");
@@ -467,6 +454,9 @@ document.addEventListener("DOMContentLoaded", () => {
             )
         );
 
+        fila("Apertura", becas.map(b => fechaBonita(BECALIA_INFORMACION[b.id]?.apertura)));
+        fila("Resultados", becas.map(b => fechaBonita(BECALIA_INFORMACION[b.id]?.resultados)));
+        fila("Admisión", becas.map(b => "Consultar institución receptora"));
         fila(
             "Institución",
             becas.map(b => b.institucion)

@@ -189,9 +189,10 @@ document.addEventListener("DOMContentLoaded", () => {
         siguiente.setAttribute("aria-live", "polite");
         const plazo = crear("p", "preparar-plazo");
         const dias = Math.round((new Date(plan.info.cierre + "T00:00:00") - new Date(hoyISO() + "T00:00:00")) / 86400000);
-        plazo.textContent = `Cierre: ${fechaLegible(plan.info.cierre)} · ${dias < 0 ? "Plazo vencido" : dias === 0 ? "Cierra hoy" : dias + " días restantes"}`;
+        plazo.textContent = !plan.info.cierre ? "Cierre: consulta la fuente oficial" : `Cierre: ${fechaLegible(plan.info.cierre)} · ${dias < 0 ? "Plazo vencido" : dias === 0 ? "Cierra hoy" : dias + " días restantes"}`;
         if (dias <= 7) plazo.classList.add("prioritario");
-        resumen.append(cabecera, barra, plazo, siguiente);
+        const pendientes = crear("p", "preparar-siguiente");
+        resumen.append(cabecera, barra, plazo, siguiente, pendientes);
         const detalle = crear("details", "preparar-plan-detalle");
         detalle.open = planesAbiertos.has(beca.id);
         const titulo = crear("summary", "", "Revisar requisitos y documentos");
@@ -203,7 +204,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const actual = obtenerPlan(beca.id);
             const listos = actual.tareas.filter(t => t.estado === "completado").length;
             const total = actual.tareas.length;
-            const porcentaje = Math.round(100 * listos / total);
+            let eventos = []; try { eventos = JSON.parse(BecaliaStorage.getItem("becalia_eventos") || "[]"); } catch {}
+            const actividades = eventos.filter(e => e.becaId === beca.id && !e.completado);
+            pendientes.textContent = `Documentos pendientes: ${actual.tareas.filter(t => t.grupo === "documentos" && t.estado !== "completado").length} · Actividades pendientes: ${actividades.length}`;
+            const porcentaje = total ? Math.round(100 * listos / total) : 0;
             contador.textContent = `${listos}/${total} · ${porcentaje}%`;
             relleno.style.width = porcentaje + "%";
             barra.setAttribute("aria-valuenow", String(porcentaje));
@@ -211,6 +215,8 @@ document.addEventListener("DOMContentLoaded", () => {
             siguiente.textContent = pendiente ? `Siguiente paso: ${pendiente.texto} — ${guiaTarea(pendiente)}` : "¡Todo listo! Revisa la convocatoria oficial antes de enviar tu solicitud.";
             actual.tareas.forEach(t => { const control = controles.get(t.clave); if (control) { control.value = t.estado; control.closest(".preparar-tarea").dataset.estado = t.estado; } });
         }
+        const referencias = organizarGuiasDocumentales(beca.id, plan.tareas.filter(t => t.grupo === "documentos").map(t => t.texto));
+        const porDocumento = new Map(referencias.registros.map(r => [r.nombre, r]));
         for (const [grupo, nombre] of Object.entries(grupos)) {
             const bloque = crear("div", "preparar-plan-grupo");
             bloque.append(crear("h4", "", nombre));
@@ -219,7 +225,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 const idControl = `tarea-${beca.id}-${tarea.clave}`;
                 const label = crear("label", "", tarea.texto);
                 label.htmlFor = idControl;
-                const guia = crear("p", "", guiaTarea(tarea));
+                const referencia = porDocumento.get(tarea.texto) || guiaDocumentalOficial(beca.id, tarea.texto);
+                const guia = crear("p", "", tarea.grupo === "documentos" ? referencia.texto : guiaTarea(tarea));
+                const link = crear("a", "preparar-fuente", referencia.etiqueta + " ↗");
+                link.href = referencia.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
                 guia.id = idControl + "-guia";
                 const selector = crear("select", "preparar-tarea-estado");
                 selector.id = idControl;
@@ -231,11 +242,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     else mostrarAviso("Preparación actualizada.");
                     refrescar();
                 });
-                fila.append(label, guia, selector);
+                fila.append(label, guia);
+                if (grupo === "documentos" && !referencia.compartida) fila.append(link);
+                fila.append(selector);
                 bloque.append(fila);
             });
             detalle.append(bloque);
         }
+        const fuentes = crear("div", "preparar-plan-grupo");
+        fuentes.append(crear("h4", "", "Referencias comunes y bases oficiales"));
+        referencias.compartidas.forEach(ref => {
+            const fila = crear("div", "preparar-tarea");
+            const link = crear("a", "preparar-fuente", ref.etiqueta + " ↗");
+            link.href = ref.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+            fila.append(link);
+            if (ref.documentos.length) fila.append(crear("p", "", "Consultar para: " + ref.documentos.join(" · ") + "."));
+            fuentes.append(fila);
+        });
+        detalle.append(fuentes);
         panel.append(resumen, detalle);
         refrescar();
         return panel;
@@ -274,7 +298,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return {
                 becaId,
 
-                estado: ["preparando", "enviada", "resultado"]
+                estado: ["evaluacion", "preparando", "enviada", "resultado", "desistida"]
                     .includes(registro.estado)
                     ? registro.estado
                     : "preparando",
@@ -283,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 fechaEnvio: registro.fechaEnvio || "",
                 fechaResultado: registro.fechaResultado || "",
 
-                resultado: registro.resultado || ""
+                resultado: registro.resultado || "", notaResultado: registro.notaResultado || "", fechaActualizacion: registro.fechaActualizacion || ""
             };
         });
 
@@ -302,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
             vistos.add(registro.becaId);
 
             return true;
-        });
+        }).sort((a,b) => (b.fechaActualizacion || b.fechaResultado || b.fechaEnvio || b.fechaInicio).localeCompare(a.fechaActualizacion || a.fechaResultado || a.fechaEnvio || a.fechaInicio));
     }
 
     function guardarPostulaciones(registros) {
@@ -522,22 +546,23 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 nombre: "Preparación",
                 fecha: registro.fechaInicio,
-                activa: true
+                activa: registro.estado !== "evaluacion"
             },
 
             {
                 nombre: "Enviada",
                 fecha: registro.fechaEnvio,
-                activa: registro.estado !== "preparando"
+                activa: Boolean(registro.fechaEnvio)
             },
 
             {
                 nombre: "Resultado",
                 fecha: registro.fechaResultado,
-                activa: registro.estado === "resultado"
+                activa: Boolean(registro.fechaResultado)
             }
         ];
 
+        if (registro.estado === "desistida") etapas.push({nombre: "Desistida", fecha: registro.fechaActualizacion?.slice(0,10), activa: true});
         etapas.forEach((etapa, indice) => {
 
             const item = crear(
@@ -683,13 +708,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const estadoTexto = {
 
+            evaluacion: "En evaluación",
+            desistida: "Desistida",
             preparando: "En preparación",
 
             enviada: "Enviada",
 
             resultado:
 
-                registro.resultado === "seleccionada"
+                registro.resultado === "preseleccionada" ? "Preselección" : registro.resultado === "seleccionada"
                     ? "Seleccionada"
 
                     : registro.resultado === "no-seleccionada"
@@ -785,7 +812,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         /* EN PREPARACIÓN */
 
-        if (registro.estado === "preparando") {
+        if (registro.estado === "evaluacion") { acciones.appendChild(botonAccion("preparar", "Iniciar preparación", "preparar-boton")); }
+        else if (registro.estado === "desistida") { acciones.appendChild(botonAccion("preparar", "Retomar preparación", "preparar-boton")); }
+        else if (registro.estado === "preparando") {
 
             acciones.appendChild(
 
@@ -799,7 +828,7 @@ document.addEventListener("DOMContentLoaded", () => {
         /* ENVIADA */
 
         } else if (registro.estado === "enviada") {
-
+            acciones.appendChild(botonAccion("preseleccionada", "Preselección", "preparar-boton-secundario"));
             acciones.appendChild(
 
                 botonAccion(
@@ -832,6 +861,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             acciones.appendChild(resultado);
+            if (registro.notaResultado) acciones.appendChild(crear("p", "preparar-resultado", registro.notaResultado));
 
             acciones.appendChild(
 
@@ -864,6 +894,8 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
+        if (registro.estado !== "desistida") opciones.appendChild(botonAccion("desistir", "Desistir de postulación", "preparar-opcion"));
+        if (registro.estado === "preparando") opciones.appendChild(botonAccion("evaluar", "En evaluación", "preparar-opcion"));
         opciones.appendChild(
 
             botonAccion(
@@ -1050,7 +1082,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         /* MARCAR COMO ENVIADA */
 
-        if (
+        if (accion === "desistir") { if (!confirm("¿Registrar esta postulación como desistida? Se conservará el historial.")) return; registro.estado = "desistida"; }
+        else if (accion === "preparar") { registro.estado = "preparando"; }
+        else if (accion === "evaluar") { registro.estado = "evaluacion"; }
+        else if (
             accion === "enviar" &&
             registro.estado === "preparando"
         ) {
@@ -1065,6 +1100,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } else if (
 
+            accion === "preseleccionada" ||
             accion === "seleccionada" ||
 
             accion === "no-seleccionada"
@@ -1077,7 +1113,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             registro.resultado = accion;
 
-            registro.fechaResultado = hoyISO();
+            const fecha = prompt("Fecha del resultado (AAAA-MM-DD)", hoyISO());
+            if (fecha === null) return;
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || !Number.isFinite(Date.parse(fecha)) || new Date(fecha).toISOString().slice(0,10) !== fecha) { alert("Fecha no válida"); return; }
+            registro.fechaResultado = fecha;
+            registro.notaResultado = prompt("Nota opcional sobre el resultado", registro.notaResultado || "") || "";
 
         /* VOLVER A PREPARACIÓN */
 
@@ -1118,6 +1158,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        registro.fechaActualizacion = new Date().toISOString();
         guardarPostulaciones(registros);
 
         mostrarAviso(

@@ -20,7 +20,7 @@ crearTarjeta(beca) {
 
     const estado = document.createElement("span");
     estado.className = "estado abierta";
-    estado.textContent = "Convocatoria de ejemplo";
+    estado.textContent = "Consulta la fuente oficial";
 
     imagenContenedor.append(imagen, estado);
 

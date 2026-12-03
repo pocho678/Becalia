@@ -142,25 +142,13 @@ document.addEventListener("DOMContentLoaded", () => {
        Se muestran como eventos informativos.
     ===================================== */
 
+    function guardadas() { try { return JSON.parse(BecaliaStorage.getItem("becalia_guardadas") || "[]"); } catch { return []; } }
     function fechasBecas() {
-        return catalogo.flatMap(beca => {
-            const fecha =
-                BECALIA_DATOS_FILTROS[beca.id]?.fechaCierre;
+        return catalogo.filter(b => guardadas().includes(b.id)).flatMap(beca => {
+            const info = BECALIA_INFORMACION[beca.id] || {};
+            const fecha = BECALIA_DATOS_FILTROS[beca.id]?.fechaCierre;
 
-            if (!fecha || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
-                return [];
-            }
-
-            return [{
-                id: "beca-" + beca.id,
-                titulo: "Cierre: " + beca.nombre,
-                fecha,
-                tipo: "cierre",
-                becaId: beca.id,
-                notas: "",
-                completado: false,
-                automatico: true
-            }];
+            return [["Apertura", info.apertura], ["Cierre", fecha], ["Resultados", info.resultados]].filter(([,f]) => typeof f === "string" && /^\d{4}-\d{2}-\d{2}$/.test(f)).map(([etapa,fecha]) => ({ id: "beca-"+beca.id+"-"+etapa, titulo: etapa+": "+beca.nombre, fecha, tipo: "cierre", becaId: beca.id, notas: "", completado:false, automatico:true }));
         });
     }
 
@@ -404,7 +392,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
 
-            acciones.append(completar, editar, borrar);
+            const estado = crear("select", "cal-accion");
+            estado.setAttribute("aria-label", "Estado de actividad");
+            [["pendiente","Pendiente"],["proceso","En curso"],["completado","Completada"]].forEach(([v,t]) => { const o = crear("option", "", t); o.value=v; estado.append(o); });
+            estado.value = evento.completado ? "completado" : evento.estado || "pendiente";
+            estado.addEventListener("change", () => modificarEvento(evento.id, {estado: estado.value, completado: estado.value === "completado"}));
+            const aviso = crear("button", "cal-accion", evento.recordatorio === false ? "Activar recordatorio" : "Desactivar recordatorio");
+            aviso.type="button"; aviso.addEventListener("click", () => modificarEvento(evento.id, {recordatorio: evento.recordatorio === false}));
+            acciones.append(estado, aviso, editar, borrar);
         }
 
         tarjeta.appendChild(acciones);
@@ -525,7 +520,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function llenarBecas() {
         const select = $("calBeca");
 
-        catalogo.forEach(beca => {
+        select.replaceChildren(new Option("Selecciona una beca guardada", ""));
+        catalogo.filter(b => guardadas().includes(b.id)).forEach(beca => {
             const opcion = crear("option", "", beca.nombre);
             opcion.value = beca.id;
             select.appendChild(opcion);
@@ -533,6 +529,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function abrirFormulario(evento = null) {
+        llenarBecas();
+        if (evento?.becaId && !guardadas().includes(evento.becaId)) $("calBeca").append(new Option(obtenerNombreBeca(evento.becaId) + " (ya no guardada)", evento.becaId));
         $("calFormulario").reset();
 
         $("calEditarId").value = evento?.id || "";
@@ -561,6 +559,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const editarId = $("calEditarId").value;
 
         if (!titulo || !fecha) return;
+        if (!becaId || !guardadas().includes(becaId)) { alert("Selecciona una beca guardada. Si aún no tienes ninguna, guarda una desde Explorar."); return; }
+        const cierre = BECALIA_DATOS_FILTROS[becaId]?.fechaCierre;
+        if (cierre && fecha > cierre && !confirm("La actividad es posterior al cierre publicado de la beca. ¿Guardar de todos modos?")) return;
 
         const registros = eventosPersonales();
 
@@ -583,7 +584,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 tipo,
                 becaId,
                 notas,
-                completado: false
+                completado: false, estado: "pendiente", recordatorio: true
             });
         }
 

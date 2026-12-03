@@ -193,6 +193,114 @@ document.addEventListener("DOMContentLoaded", () => {
        TARJETAS DE OPORTUNIDADES
     ===================================== */
 
+    /* HU-35: varias notas por cuenta y oportunidad, con migración de la nota anterior. */
+    function crearNota(beca) {
+        const caja = crear("details", "guardadas-nota");
+        const resumen = crear("summary", "", "Mis notas personales");
+        const lista = crear("div", "guardadas-notas-lista");
+        const etiqueta = crear("label", "", "Nueva nota sobre " + beca.nombre);
+        const campo = crear("textarea");
+        campo.id = "nota-" + beca.id;
+        campo.rows = 3;
+        campo.maxLength = 1000;
+        campo.placeholder = "Escribe tus dudas o próximos pasos…";
+        etiqueta.htmlFor = campo.id;
+        const clave = "becalia_notas_" + beca.id;
+        const antigua = "becalia_nota_" + beca.id;
+        const guardar = crear("button", "guardadas-nota-guardar", "+ Añadir nota");
+        guardar.type = "button";
+        const cancelar = crear("button", "guardadas-nota-secundaria", "Cancelar edición");
+        cancelar.type = "button";
+        cancelar.hidden = true;
+        const mensaje = crear("p", "guardadas-nota-mensaje", "Contenido personal, no oficial.");
+        mensaje.setAttribute("role", "status");
+        let notas = [];
+        let editando = null;
+        const nuevoId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+        try {
+            const valor = BecaliaStorage.getItem(clave);
+            if (valor !== null) {
+                const datos = JSON.parse(valor);
+                if (!Array.isArray(datos)) throw new Error("Formato inválido");
+                notas = datos.filter(n => n && typeof n.id === "string" && typeof n.texto === "string");
+            } else {
+                const previa = BecaliaStorage.getItem(antigua);
+                if (previa?.trim()) {
+                    notas = [{id: nuevoId(), texto: previa.trim(), creada: null}];
+                    BecaliaStorage.setItem(clave, JSON.stringify(notas));
+                }
+            }
+        } catch { mensaje.textContent = "No se pudieron cargar las notas."; }
+        function persistir(siguientes) {
+            try {
+                if (!BecaliaStorage.usuario()) throw new Error("Sin sesión");
+                BecaliaStorage.setItem(clave, JSON.stringify(siguientes));
+                notas = siguientes;
+                return true;
+            } catch { mensaje.textContent = "No se pudo guardar el cambio. Inténtalo nuevamente."; return false; }
+        }
+        function limpiarEditor() {
+            editando = null;
+            campo.value = "";
+            etiqueta.textContent = "Nueva nota sobre " + beca.nombre;
+            guardar.textContent = "+ Añadir nota";
+            cancelar.hidden = true;
+        }
+        function renderizar() {
+            resumen.textContent = `Mis notas personales (${notas.length})`;
+            lista.replaceChildren();
+            if (!notas.length) lista.append(crear("p", "guardadas-nota-mensaje", "Aún no tienes notas."));
+            notas.forEach(nota => {
+                const tarjeta = crear("article", "guardadas-nota-item");
+                const texto = crear("p", "guardadas-nota-texto", nota.texto);
+                const pie = crear("div", "guardadas-nota-pie");
+                const fecha = nota.creada ? new Date(nota.creada) : null;
+                const fechaTexto = fecha && !Number.isNaN(fecha.getTime()) ? fecha.toLocaleDateString("es-PE", {day:"numeric",month:"short",year:"numeric"}) : "Nota anterior";
+                const fechaLabel = crear("span", "guardadas-nota-fecha", fechaTexto + (nota.editada ? " · Editada" : ""));
+                const editar = crear("button", "guardadas-nota-secundaria", "Editar");
+                const eliminar = crear("button", "guardadas-nota-secundaria guardadas-nota-eliminar", "Eliminar");
+                editar.type = eliminar.type = "button";
+                editar.addEventListener("click", () => {
+                    if (campo.value.trim() && !window.confirm("¿Descartar el texto sin guardar?")) return;
+                    editando = nota.id;
+                    campo.value = nota.texto;
+                    etiqueta.textContent = "Editar nota sobre " + beca.nombre;
+                    guardar.textContent = "Guardar cambios";
+                    cancelar.hidden = false;
+                    mensaje.textContent = "Editando nota.";
+                    campo.focus();
+                });
+                eliminar.addEventListener("click", () => {
+                    if (!window.confirm("¿Eliminar esta nota?")) return;
+                    if (!persistir(notas.filter(n => n.id !== nota.id))) return;
+                    if (editando === nota.id) limpiarEditor();
+                    renderizar();
+                    mensaje.textContent = "Nota eliminada.";
+                    guardar.focus();
+                });
+                pie.append(fechaLabel, editar, eliminar);
+                tarjeta.append(texto, pie);
+                lista.append(tarjeta);
+            });
+        }
+        guardar.addEventListener("click", () => {
+            const texto = campo.value.trim();
+            if (!texto) { mensaje.textContent = "Escribe una nota antes de guardar."; campo.focus(); return; }
+            const ahora = new Date().toISOString();
+            const siguientes = editando ? notas.map(n => n.id === editando ? {...n, texto, editada: ahora} : n) : [...notas, {id: nuevoId(), texto, creada: ahora}];
+            if (!persistir(siguientes)) return;
+            const eraEdicion = editando !== null;
+            limpiarEditor();
+            renderizar();
+            mensaje.textContent = eraEdicion ? "Cambios guardados." : "Nota añadida.";
+            campo.focus();
+        });
+        cancelar.addEventListener("click", () => { limpiarEditor(); mensaje.textContent = "Edición cancelada."; campo.focus(); });
+        caja.append(resumen, lista, etiqueta, campo, guardar, cancelar, mensaje);
+        renderizar();
+        return caja;
+    }
+
     function crearTarjeta(beca) {
 
         const tarjeta = crear(
@@ -306,6 +414,10 @@ document.addEventListener("DOMContentLoaded", () => {
             crearDato("▣", "Consultar fechas y requisitos")
         );
 
+        const estado = estadoConvocatoriaDemo(BECALIA_INFORMACION[beca.id]);
+        const estadoTexto = crear("p", "guardadas-convocatoria", estado);
+        if (estado === "Convocatoria cerrada") estadoTexto.classList.add("cerrada");
+
         const acciones = crear(
             "div",
             "guardadas-tarjeta-acciones"
@@ -356,6 +468,8 @@ document.addEventListener("DOMContentLoaded", () => {
             cabecera,
             institucion,
             datosLista,
+            estadoTexto,
+            crearNota(beca),
             acciones,
             seleccion
         );

@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (
                     !evento ||
                     !fechaValida(evento.fecha) ||
-                    evento.completado
+                    evento.completado || evento.recordatorio === false
                 ) return;
 
                 const dias = diasHasta(evento.fecha);
