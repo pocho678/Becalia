@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
         const guardado = JSON.parse(
-            localStorage.getItem(CLAVE) || "null"
+            BecaliaStorage.getItem(CLAVE) || "null"
         );
 
         if (Array.isArray(guardado)) {
@@ -156,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function guardarSeleccion() {
         try {
-            localStorage.setItem(
+            BecaliaStorage.setItem(
                 CLAVE,
                 JSON.stringify(seleccion)
             );

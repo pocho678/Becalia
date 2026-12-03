@@ -11,7 +11,7 @@ const BecaliaPreparacion = {
     obtener() {
         try {
             const datos = JSON.parse(
-                localStorage.getItem(this.clave) || "[]"
+                BecaliaStorage.getItem(this.clave) || "[]"
             );
 
             return Array.isArray(datos) ? datos : [];
@@ -22,7 +22,7 @@ const BecaliaPreparacion = {
 
     guardar(postulaciones) {
         try {
-            localStorage.setItem(
+            BecaliaStorage.setItem(
                 this.clave,
                 JSON.stringify(postulaciones)
             );
@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ===================================== */
 
     function leerJSON(clave, alternativa) {
-        try { return JSON.parse(localStorage.getItem(clave)) ?? alternativa; }
+        try { return JSON.parse(BecaliaStorage.getItem(clave)) ?? alternativa; }
         catch { return alternativa; }
     }
 
@@ -151,9 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 const marcados = new Set(plan.marcados);
                 if (estado === "completado") marcados.add(tarea.indice);
                 else marcados.delete(tarea.indice);
-                localStorage.setItem("becalia_documentos_" + id, JSON.stringify([...marcados]));
+                BecaliaStorage.setItem("becalia_documentos_" + id, JSON.stringify([...marcados]));
             }
-            localStorage.setItem("becalia_plan_" + id, JSON.stringify(plan.estados));
+            BecaliaStorage.setItem("becalia_plan_" + id, JSON.stringify(plan.estados));
             return true;
         } catch { return false; }
     }
@@ -409,7 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             const valor = JSON.parse(
-                localStorage.getItem(
+                BecaliaStorage.getItem(
                     "becalia_guardadas"
                 ) || "[]"
             );
@@ -1135,7 +1135,8 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     window.addEventListener("storage", evento => {
-        if (evento.key?.startsWith("becalia_documentos_") || evento.key?.startsWith("becalia_plan_") || evento.key === BecaliaPreparacion.clave) renderizar();
+        const claveEvento = BecaliaStorage.claveEvento(evento);
+        if (claveEvento?.startsWith("becalia_documentos_") || claveEvento?.startsWith("becalia_plan_") || claveEvento === BecaliaPreparacion.clave) renderizar();
     });
 
     renderizar();

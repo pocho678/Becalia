@@ -10,7 +10,7 @@ clave: "becalia_guardadas",
 obtener() {
     try {
         const datos = JSON.parse(
-            localStorage.getItem(this.clave) || "[]"
+            BecaliaStorage.getItem(this.clave) || "[]"
         );
 
         return Array.isArray(datos) ? datos : [];
@@ -47,7 +47,7 @@ alternar(id) {
     }
 
     try {
-        localStorage.setItem(
+        BecaliaStorage.setItem(
             this.clave,
             JSON.stringify(actualizadas)
         );

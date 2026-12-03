@@ -405,3 +405,11 @@
     }
 
 }
+
+/* Registro e inicio de sesión */
+.cuenta-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin-bottom: 20px; background: #EAF0FF; border-radius: 15px; }
+.cuenta-tab { min-height: 44px; border: 0; border-radius: 11px; background: transparent; color: #405EAE; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.cuenta-tab.active { background: #E93D6C; color: #fff; }
+.cuenta-tab:focus-visible { outline: 2px solid #405EAE; outline-offset: 2px; }
+.cuenta-demo[hidden], .cuenta-formulario[hidden] { display: none; }
+.cuenta-nota { font-size: 12px; line-height: 1.5; color: #87636F; }

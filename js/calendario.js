@@ -11,7 +11,7 @@ const BecaliaCalendario = {
     obtener() {
         try {
             const datos = JSON.parse(
-                localStorage.getItem(this.clave) || "[]"
+                BecaliaStorage.getItem(this.clave) || "[]"
             );
             return Array.isArray(datos) ? datos : [];
         } catch {
@@ -21,7 +21,7 @@ const BecaliaCalendario = {
 
     guardar(eventos) {
         try {
-            localStorage.setItem(
+            BecaliaStorage.setItem(
                 this.clave,
                 JSON.stringify(eventos)
             );

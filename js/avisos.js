@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function leer(clave, valorDefecto = []) {
         try {
             const valor = JSON.parse(
-                localStorage.getItem(clave) || "null"
+                BecaliaStorage.getItem(clave) || "null"
             );
 
             return valor === null
@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function guardar(clave, valor) {
         try {
-            localStorage.setItem(
+            BecaliaStorage.setItem(
                 clave,
                 JSON.stringify(valor)
             );
@@ -676,12 +676,13 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pageshow", renderizar);
 
     window.addEventListener("storage", evento => {
+        const claveEvento = BecaliaStorage.claveEvento(evento);
         if (
-            evento.key === "becalia_eventos" ||
-            evento.key === "becalia_postulaciones" ||
-            evento.key === "becalia_guardadas" ||
-            evento.key === claveEstado ||
-            evento.key?.startsWith("becalia_documentos_")
+            claveEvento === "becalia_eventos" ||
+            claveEvento === "becalia_postulaciones" ||
+            claveEvento === "becalia_guardadas" ||
+            claveEvento === claveEstado ||
+            claveEvento?.startsWith("becalia_documentos_")
         ) {
             renderizar();
         }

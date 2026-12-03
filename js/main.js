@@ -206,7 +206,7 @@ if (opcionesCuenta) {
 
     opcionesCuenta.innerHTML = `
         <div class="cuenta-info">
-            <strong>Estudiante Becalia</strong>
+            <strong id="nombreConfiguracion"></strong>
             <small>Sesión activa</small>
         </div>
 
@@ -216,6 +216,9 @@ if (opcionesCuenta) {
         </button>
     `;
 }
+
+const nombreConfiguracion = document.getElementById("nombreConfiguracion");
+if (nombreConfiguracion) nombreConfiguracion.textContent = usuario.nombre;
 
 /* ==============================
     7. CERRAR SESIÓN
@@ -241,10 +244,12 @@ if (btnCerrarSesion) {
 
 window.addEventListener("pageshow", () => {
 
-    if (!sessionStorage.getItem("becalia_sesion")) {
+    if (!BecaliaStorage.usuario()) {
 
         window.location.replace(rutaCuenta);
 
+    } else if (BecaliaStorage.usuario().correo !== usuario.correo) {
+        window.location.reload();
     }
 });
 
